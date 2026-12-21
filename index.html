@@ -190,7 +190,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.10.1</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.10.2</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil Mylar (PET separa lutsinar) serta tapak dan locator perspeks untuk mesin laser.</p><p class="lead"><a href="#panduan-buat" class="tlink">Panduan buat stensil &rarr;</a> &nbsp;·&nbsp; <a href="#panduan-guna" class="tlink">Panduan guna stensil &rarr;</a> &nbsp;·&nbsp; <a href="#tempah" class="tlink">Tiada mesin laser? Tempah stensil &rarr;</a></p></div></section>
 
 <main class="wrap">
@@ -374,7 +374,7 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="btns"><button type="button" class="btn" id="setOut">Export tetapan</button><label class="btn" for="setIn">Import tetapan</label></div>
       <input type="file" id="setIn" accept=".json,application/json" class="vh">
     </div>
-    <details><summary>Tetapan layer RDWorks</summary><ul><li><b class="lcPad">Biru</b> · PAD_SCAN → <b>Scan</b> (stensil Mylar)</li><li><b class="lcCut">Merah</b> · POTONG → <b>Cut</b> (Edge.Cuts/bingkai, lubang pin, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>Jika pad dan bingkai masih masuk mod yang salah, tandakan <b>Pisahkan Scan dan Cut</b>: import fail <code>_SCAN</code>, pilih semua, tetapkan layer itu <b>Scan</b>; kemudian import <code>_CUT</code> dan tetapkan <b>Cut</b>.</li><li>DXF tidak membawa mod Scan/Cut; RDWorks menetapkan mod mengikut warna layer. Selepas import, semak mod setiap layer dalam panel Layer. Jika terbalik, tukar <b>Warna layer</b> di atas.</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
+    <details><summary>Tetapan layer RDWorks</summary><ul><li><b class="lcPad">Biru</b> · PAD_SCAN → <b>Scan</b> (stensil Mylar)</li><li><b class="lcCut">Merah</b> · POTONG → <b>Cut</b> (Edge.Cuts/bingkai, lubang pin, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>Jika pad dan bingkai masih masuk mod yang salah, tandakan <b>Pisahkan Scan dan Cut</b>: import fail <code>_SCAN</code>, pilih semua, tetapkan layer itu <b>Scan</b>; kemudian import <code>_CUT</code> dan tetapkan <b>Cut</b>.</li><li>Dalam DXF dan PLT, layer <b>POTONG ditulis dahulu</b>, diikuti PAD_SCAN, kerana RDWorks membaca layer pertama sebagai Cut dan layer seterusnya sebagai Scan.</li><li>DXF tidak membawa mod Scan/Cut; RDWorks juga menetapkan mod mengikut warna layer. Selepas import, semak mod setiap layer dalam panel Layer. Jika terbalik, tukar <b>Warna layer</b> di atas.</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
   </section>
   <section class="card">
     <h2 class="ct" data-n="6">Corak ujian</h2>
@@ -465,7 +465,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v2.10.1 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v2.10.2 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -965,7 +965,17 @@ var SK = (function () {
   var OUT = { 1: 5, 5: 1, 3: 3 };
   function setScheme(s) { OUT = s === 'a' ? { 1: 1, 5: 5, 3: 3 } : { 1: 5, 5: 1, 3: 3 }; }
   function oc(c) { return OUT[c] || c; }
+  // RDWorks membaca layer pertama sebagai Cut dan seterusnya sebagai Scan: tulis POTONG dahulu.
+  var ORDER = { POTONG: 0, PAD_SCAN: 1, RUJUKAN_PCB: 2 };
+  function rdOrder(layers) {
+    return layers.map(function (l, i) { return [l, i]; }).sort(function (a, b) {
+      var x = ORDER[a[0].name], y = ORDER[b[0].name];
+      x = x === undefined ? 9 : x; y = y === undefined ? 9 : y;
+      return x - y || a[1] - b[1];
+    }).map(function (p) { return p[0]; });
+  }
   function writeDXF(layers) {
+    layers = rdOrder(layers);
     var o = [];
     function p(c, v) { o.push(String(c), String(v)); }
     function f(n) { return (Math.round(n * 1e5) / 1e5).toString(); }
@@ -1027,6 +1037,7 @@ var SK = (function () {
   // HPGL: 40 unit = 1 mm. Pen 1 = PAD_SCAN, 2 = POTONG, 3 = RUJUKAN_PCB
   var PEN = { 1: 1, 5: 2, 3: 3 };
   function writePLT(layers) {
+    layers = rdOrder(layers);
     var b = layerBounds(layers), o = ['IN;', 'PA;'];
     function u(n) { return Math.round(n * 40); }
     function poly(p, dx) {
@@ -1572,7 +1583,7 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v2.10.1';
+const VERSION = 'v2.10.2';
 // ---- tempahan: tetapan pembuat ----
 const ORDER_URL = '';   // URL web app Google Apps Script (berakhir /exec). Lihat apps-script/PASANG.md
 const PRICE = { stensil:{base:10, cm2:0.10, pad:0.05}, tapak:{base:2, cm2:0.05}, locator:{base:2, cm2:0.05}, min:15, pos:8 };

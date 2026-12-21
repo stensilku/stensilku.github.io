@@ -1,7 +1,7 @@
 {
-  "version": "v2.10.1",
+  "version": "v2.10.2",
   "date": "2026-12-21",
   "notes": [
-    "Pilihan baharu: Pisahkan Scan dan Cut (stensil jadi fail _SCAN dan _CUT)"
+    "DXF/PLT: layer POTONG (Cut) kini ditulis dahulu, diikuti PAD_SCAN (Scan), ikut cara RDWorks membaca layer"
   ]
 }

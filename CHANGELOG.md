@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.10.2 — 2026-12-21
+- DXF dan PLT: susunan layer ditukar. POTONG (Edge.Cuts/bingkai, lubang, poket) kini layer pertama, diikuti PAD_SCAN dan RUJUKAN_PCB. RDWorks membaca layer pertama sebagai Cut dan layer seterusnya sebagai Scan.
+
 ## v2.10.1 — 2026-12-21
 - Pilihan baharu **Pisahkan Scan dan Cut** di bahagian Export: plat stensil dieksport sebagai dua fail, `_SCAN` (pad sahaja) dan `_CUT` (Edge.Cuts/bingkai dan lubang sahaja), supaya mod setiap fail boleh ditetapkan berasingan dalam RDWorks.
 
