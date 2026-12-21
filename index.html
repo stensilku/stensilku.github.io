@@ -190,8 +190,8 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.3.0</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
-<section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p><p class="lead"><a href="#panduan" class="tlink">Baca panduan penggunaan &rarr;</a> &nbsp;·&nbsp; <a href="#tempah" class="tlink">Tiada mesin laser? Tempah stensil &rarr;</a></p></div></section>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.4.0</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p><p class="lead"><a href="#panduan-buat" class="tlink">Panduan buat stensil &rarr;</a> &nbsp;·&nbsp; <a href="#panduan-guna" class="tlink">Panduan guna stensil &rarr;</a> &nbsp;·&nbsp; <a href="#tempah" class="tlink">Tiada mesin laser? Tempah stensil &rarr;</a></p></div></section>
 
 <main class="wrap">
 <section id="view" aria-label="Pratonton">
@@ -439,15 +439,31 @@ document.documentElement.setAttribute('data-theme',t)})();
 @media(max-width:640px){.fix div{grid-template-columns:1fr;gap:4px}.fix .hd{display:none}.fix i{font-style:normal;font-weight:600;color:var(--faint);font-size:12.5px;display:block}}
 @media(min-width:641px){.fix i{display:none}}
 </style>
+<style>
+.gpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:18px 0 6px}
+.gpick a{display:grid;gap:4px;text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.gpick a:hover{border-color:var(--accent)}
+.gpick b{font:600 21px/1.2 var(--display)}.gpick span{font-size:14.5px;color:var(--muted)}.gpick em{font-style:normal;font-weight:600;color:var(--accent);font-size:13px}
+.gpart{margin-top:36px;padding-top:26px;border-top:1px dashed var(--line)}
+.gpart h2{font-size:clamp(26px,4vw,36px)}
+.gh3{font-size:21px}
+.top{scroll-margin-top:0}#panduan,#panduan-buat,#panduan-guna{scroll-margin-top:70px}
+.warn{background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent);border-radius:12px;padding:10px 14px;font-size:14.5px;margin:12px 0 0}
+</style>
 <div class="wrap">
-  <h2>Panduan penggunaan</h2>
-  <p class="gl">Dari fail KiCad hingga PCB siap dipateri: cara membuat, memasang dan menggunakan stensil, tapak dan locator dari StensilKu.</p>
-  <nav class="gnav" aria-label="Kandungan panduan"><a href="#p-sedia">Sediakan</a><a href="#p-pasang">Pasang jig</a><a href="#p-guna">Sapu paste</a><a href="#p-tips">Tips</a><a href="#p-masalah">Masalah &amp; penyelesaian</a></nav>
+  <h2>Panduan</h2>
+  <p class="gl">Dua panduan bergambar: satu untuk membuat stensil sendiri dengan mesin laser, satu untuk menggunakannya bagi menyapu solder paste dan reflow.</p>
+  <div class="gpick">
+    <a href="#panduan-buat"><em>Panduan 1</em><b>Buat stensil sendiri</b><span>Untuk pemilik mesin laser: dari fail KiCad hingga stensil, tapak dan locator siap dipasang.</span></a>
+    <a href="#panduan-guna"><em>Panduan 2</em><b>Guna stensil: paste &amp; reflow</b><span>Sapu solder paste, letak komponen, reflow dan jaga stensil.</span></a>
+  </div>
 
-  <h3 class="gh3" id="p-sedia">A. Sediakan plat</h3>
-  <ol class="steps">
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Fail PCB KiCad ditukar menjadi stensil">
+  <div class="gpart" id="panduan-buat">
+    <h2>Panduan 1: Buat stensil sendiri</h2>
+    <p class="gl">Untuk mesin laser CO₂ (RDWorks, LightBurn) atau laser diod (LaserGRBL, G-code).</p>
+    <p class="warn"><b>Keselamatan:</b> jangan potong PVC atau vinil (asap klorin beracun). Sentiasa hidupkan ekzos dan jangan tinggalkan mesin semasa memotong.</p>
+    <nav class="gnav" aria-label="Kandungan panduan 1"><a href="#b-fail">Fail</a><a href="#b-mesin">Plat &amp; mesin</a><a href="#b-potong">Potong &amp; pasang</a><a href="#b-tips">Tips</a><a href="#b-masalah">Masalah</a></nav>
+    <h3 class="gh3" id="b-fail">A. Sediakan fail</h3><ol class="steps" start="1"><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Fail PCB KiCad ditukar menjadi stensil">
         <rect class="bg k" x="18" y="30" width="120" height="80" rx="6"/><path class="k" d="M8 122h140l-8 10H16z"/>
         <rect class="pcb" x="34" y="44" width="88" height="54" rx="4"/>
         <g class="cu"><rect x="44" y="54" width="10" height="6"/><rect x="44" y="66" width="10" height="6"/><rect x="66" y="60" width="22" height="22"/><rect x="100" y="54" width="8" height="12"/><rect x="100" y="74" width="8" height="12"/></g>
@@ -455,38 +471,53 @@ document.documentElement.setAttribute('data-theme',t)})();
         <rect class="mica k" x="208" y="34" width="96" height="84" rx="3"/>
         <g class="pad"><rect x="226" y="54" width="8" height="5"/><rect x="226" y="66" width="8" height="5"/><rect x="246" y="60" width="18" height="18"/><rect x="276" y="54" width="7" height="10"/><rect x="276" y="72" width="7" height="10"/></g>
         <text class="t" x="44" y="156">.kicad_pcb</text><text class="t" x="222" y="156">StensilKu</text>
-      </svg>
-      <h4><span>1</span>Import dan semak</h4>
-      <ul><li>Seret fail <b>.kicad_pcb</b> (atau DXF F.Paste + Edge.Cuts).</li><li>Semak pratonton: pad merah, bayang PCB hijau. Klik pad yang tidak perlu untuk membuangnya.</li><li>Kecilkan pad 0.03–0.08 mm setiap sisi; window-pane untuk pad besar.</li></ul>
-    </li>
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Angkup mengukur segi empat ujian kerf">
+      </svg><h4><span>1</span>Import dan semak</h4><ul><li>Seret fail <b>.kicad_pcb</b> (atau DXF F.Paste + Edge.Cuts) ke bahagian 1.</li><li>Semak pratonton: pad merah, bayang PCB hijau.</li><li>Untuk sisi bawah, pilih B.Paste sebagai Pad; Cermin ditanda sendiri.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Pad sebelum dan selepas dikecilkan, dan pad besar dengan window-pane">
+<rect class="mica k th" x="14" y="24" width="292" height="122" rx="6"/>
+<rect class="k th" x="40" y="52" width="60" height="60" stroke-dasharray="4 3"/><rect class="pad" x="46" y="58" width="48" height="48"/>
+<path class="ac" d="M70 120v12m-6-6 6 6 6-6"/><text class="tm" x="44" y="166">kecilkan</text>
+<rect class="k th" x="128" y="52" width="16" height="60" stroke-dasharray="4 3"/><rect class="pad" x="131" y="55" width="10" height="54"/>
+<rect class="k th" x="152" y="52" width="16" height="60" stroke-dasharray="4 3"/><rect class="pad" x="155" y="55" width="10" height="54"/>
+<text class="tm" x="124" y="166">pic halus</text>
+<rect class="k th" x="206" y="44" width="76" height="76" stroke-dasharray="4 3"/>
+<g class="pad"><rect x="212" y="50" width="18" height="18"/><rect x="235" y="50" width="18" height="18"/><rect x="258" y="50" width="18" height="18"/><rect x="212" y="73" width="18" height="18"/><rect x="235" y="73" width="18" height="18"/><rect x="258" y="73" width="18" height="18"/><rect x="212" y="96" width="18" height="18"/><rect x="235" y="96" width="18" height="18"/><rect x="258" y="96" width="18" height="18"/></g>
+<text class="tm" x="210" y="166">window-pane 60%</text></svg><h4><span>2</span>Laraskan pad</h4><ul><li><b>Kecilkan setiap sisi</b> 0.03–0.08 mm; tetapkan <b>bukaan minimum</b> dari ujian.</li><li><b>Window-pane</b> untuk pad ≥ 2 mm (50–70%).</li><li>Klik pad yang tidak perlu untuk buang; <b>pin-in-paste</b> untuk lubang THT.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Angkup mengukur segi empat ujian kerf">
         <rect class="mica k" x="24" y="40" width="120" height="96" rx="3"/>
         <rect class="cut" x="46" y="62" width="40" height="40"/><g class="pad"><rect x="100" y="60" width="3" height="3"/><rect x="110" y="60" width="4" height="4"/><rect x="121" y="59" width="6" height="6"/></g>
         <rect class="bg k" x="172" y="58" width="44" height="44"/>
         <path class="k" d="M160 40h130v14H182v72h-10V54h-12z"/><path class="k" d="M226 54v40h-10V54"/><path class="k th" d="M190 46h8m8 0h8m8 0h8m8 0h8m8 0h8"/>
         <text class="t" x="164" y="152">ukur lubang &amp; kepingan</text><text class="tm" x="26" y="172">kerf = (lubang − kepingan) ÷ 2</text>
-      </svg>
-      <h4><span>2</span>Kalibrasi sekali</h4>
-      <ul><li>Potong <b>Corak ujian</b> (bahagian 6) pada mika.</li><li>Saiz pad terkecil yang tembus bersih = <b>bukaan minimum</b>.</li><li>Ukur segi empat 10 mm dan masukkan nilai <b>kerf</b>.</li></ul>
-    </li>
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Kepala laser memotong stensil: pad di-scan, bingkai dipotong">
+      </svg><h4><span>3</span>Kalibrasi mesin sekali</h4><ul><li>Potong <b>Corak ujian</b> (bahagian 6) pada mika yang akan digunakan.</li><li>Saiz pad terkecil yang tembus bersih = bukaan minimum; jambatan pic halus terbakar = naikkan pengecilan.</li><li>Ukur ujian 10 mm dan masukkan <b>kerf</b>.</li></ul></li></ol>
+    <h3 class="gh3" id="b-mesin">B. Plat, export dan bahan</h3><ol class="steps" start="4"><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Plat dengan margin, lubang pin dan bucu atas tajam">
+<path class="mica k" d="M40 22h240v124a12 12 0 0 1-12 12H52a12 12 0 0 1-12-12z"/>
+<rect class="pcb" x="104" y="58" width="112" height="64" rx="4" opacity=".35"/><rect class="k th" x="104" y="58" width="112" height="64" rx="4" stroke-dasharray="4 3"/>
+<g class="k"><circle cx="58" cy="40" r="6"/><circle cx="246" cy="40" r="6"/><circle cx="58" cy="140" r="6"/><circle cx="262" cy="140" r="6"/></g>
+<path class="ac" d="M216 90h48m-8-6 8 6-8 6M104 90H56m8-6-8 6 8 6"/><text class="t" x="226" y="82">margin</text>
+<path class="ac" d="M246 40h16"/><text class="tm" x="182" y="15">lubang dianjak</text>
+<text class="tm" x="78" y="174">bucu atas tajam · bucu bawah bulat</text></svg><h4><span>4</span>Tetapkan plat dan jig</h4><ul><li><b>Margin</b> 15–25 mm keliling PCB, atau saiz tetap ikut bingkai.</li><li>Bucu atas <b>tajam</b> untuk engsel pita.</li><li>Lubang pin 3.2 mm; <b>kelegaan poket</b> 0.2 mm; panel jika buat banyak.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Senarai layer perisian laser: merah Scan, biru Cut">
+<rect class="bg k" x="20" y="18" width="280" height="146" rx="8"/><path class="k th" d="M20 44h280"/>
+<text class="t" x="34" y="36">Layer</text><text class="t" x="110" y="36">Mod</text><text class="t" x="170" y="36">Laju</text><text class="t" x="236" y="36">Kuasa</text>
+<rect class="pad" x="34" y="58" width="22" height="16" rx="3"/><text class="t" x="110" y="70">Scan</text><text class="tm" x="170" y="70">ikut ujian</text><text class="tm" x="236" y="70">rendah</text>
+<rect x="34" y="88" width="22" height="16" rx="3" style="fill:var(--cut)"/><text class="t" x="110" y="100">Cut</text><text class="tm" x="170" y="100">perlahan</text><text class="tm" x="236" y="100">tinggi</text>
+<rect x="34" y="118" width="22" height="16" rx="3" style="fill:var(--ok)"/><text class="t" x="110" y="130">Scan</text><text class="tm" x="170" y="130">laju</text><text class="tm" x="236" y="130">minima</text>
+<text class="tm" x="34" y="155">PLT: pen 1 / 2 / 3</text></svg><h4><span>5</span>Export dan tetapkan layer</h4><ul><li><b>Mika</b> → pilih Stensil; <b>perspeks</b> → Tapak + Locator.</li><li>DXF/PLT untuk RDWorks, SVG untuk LightBurn, G-code untuk GRBL.</li><li>Import pada <b>1:1, unit mm</b>. Merah = Scan, biru = Cut, hijau = ukir ringan atau padam.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Filem mika dilekat rata pada katil laser dan jarak fokus">
+<rect class="k bg" x="96" y="14" width="64" height="30" rx="5"/><path class="acf" d="M122 44h12l-6 40z" opacity=".75"/>
+<path class="k th" d="M180 44v40m-5-34 5-6 5 6m-10 28 5 6 5-6"/><text class="t" x="192" y="68">jarak fokus</text>
+<path class="k" d="M20 100h280l-20 40H0z" transform="translate(10 0)"/><g class="k th"><path d="M40 116h270M30 128h270" stroke-dasharray="2 6"/></g>
+<path class="mica k" d="M70 92h170l-12 24H58z"/>
+<g class="tape"><rect x="56" y="88" width="26" height="10" transform="rotate(-8 69 93)"/><rect x="226" y="88" width="26" height="10" transform="rotate(8 239 93)"/></g>
+<text class="tm" x="64" y="166">lekat bucu dengan pita · rata tanpa berkedut</text></svg><h4><span>6</span>Sediakan bahan</h4><ul><li>Lekat mika <b>rata</b> pada katil dengan pita di bucu; tiada kedutan.</li><li>Laraskan <b>fokus</b> pada permukaan bahan.</li><li>Air assist <b>rendah</b> untuk filem nipis supaya tidak berkibar.</li></ul></li></ol>
+    <h3 class="gh3" id="b-potong">C. Potong dan pasang</h3><ol class="steps" start="7"><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Kepala laser memotong stensil: pad di-scan, bingkai dipotong">
         <rect class="k bg" x="118" y="14" width="70" height="34" rx="6"/><path class="acf" d="M146 48h14l-7 30z" opacity=".75"/>
         <rect class="mica k" x="40" y="82" width="230" height="74" rx="3" transform="skewX(-20) translate(40 0)"/>
         <g class="pad" transform="skewX(-20) translate(40 0)"><rect x="110" y="98" width="12" height="7"/><rect x="110" y="112" width="12" height="7"/><rect x="136" y="100" width="26" height="22"/><rect x="176" y="98" width="9" height="16"/><rect x="176" y="122" width="9" height="16"/></g>
         <path class="cut" d="M80 82h230l-27 74H53z" transform="translate(-6 0)"/>
         <text class="t" x="232" y="34">Merah = Scan</text><text class="t" x="232" y="52" style="fill:var(--cut)">Biru = Cut</text>
-      </svg>
-      <h4><span>3</span>Potong plat</h4>
-      <ul><li><b>Stensil</b> pada mika 0.1–0.15 mm: pad di-<b>scan</b>, bingkai dan lubang di-<b>cut</b>.</li><li><b>Locator</b> pada perspeks <b>setebal PCB</b> (cth 1.6 mm). <b>Tapak</b> pada perspeks ≥ 3 mm.</li><li>Jangan alih bahan semasa memotong supaya lubang pin sejajar.</li></ul>
-    </li>
-  </ol>
-
-  <h3 class="gh3" id="p-pasang">B. Pasang jig</h3>
-  <ol class="steps" start="4">
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 200" role="img" aria-label="Susunan jig: tapak, pin, locator dengan PCB, dan stensil di atas">
+      </svg><h4><span>7</span>Potong</h4><ul><li>Stensil: <b>scan pad dahulu</b>, kemudian potong bingkai dan lubang.</li><li>Perspeks: potong beberapa laluan; lubang dan poket dahulu, bingkai terakhir.</li><li>Jangan alih bahan antara laluan.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Menyemak stensil di hadapan cahaya">
+<circle class="acf" cx="248" cy="64" r="26" opacity=".25"/><circle class="k" cx="248" cy="64" r="16"/><path class="ac" d="M248 30v-12m0 92v-12m34-34h12m-92 0h12m50-24 8-8m-68 68 8-8m60 8-8-8m-60-60 8 8"/>
+<rect class="mica k" x="40" y="40" width="130" height="100" rx="3"/>
+<g class="bg"><rect x="64" y="66" width="12" height="8"/><rect x="64" y="82" width="12" height="8"/><rect x="92" y="68" width="30" height="30"/><rect x="134" y="66" width="8" height="16"/><rect x="134" y="92" width="8" height="16"/></g>
+<g class="k th"><rect x="64" y="66" width="12" height="8"/><rect x="64" y="82" width="12" height="8"/><rect x="92" y="68" width="30" height="30"/><rect x="134" y="66" width="8" height="16"/><rect x="134" y="92" width="8" height="16"/></g>
+<text class="tm" x="40" y="164">setiap bukaan tembus cahaya dan bersih</text></svg><h4><span>8</span>Kemas dan semak</h4><ul><li>Tanggalkan sisa dan lap dengan IPA.</li><li>Angkat ke arah cahaya: setiap bukaan mesti tembus dan bersih.</li><li>Bandingkan dengan <b>PDF 1:1</b> atau terus atas PCB.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 200" role="img" aria-label="Susunan jig: tapak, pin, locator dengan PCB, dan stensil di atas">
         <g transform="translate(0 0)">
           <path class="mica k" d="M70 26h170l40 24H110z"/><g class="pad"><path d="M150 36h14l4 3h-14z"/><path d="M172 36h22l5 4h-22z"/><path d="M158 42h12l4 3h-12z"/></g>
           <path class="acr k" d="M70 78h170l40 24H110z"/><path class="pcb" d="M128 84h82l22 13h-82z"/>
@@ -495,40 +526,35 @@ document.documentElement.setAttribute('data-theme',t)})();
         <g class="k th"><path d="M84 40v104M266 40v104M108 54v104" stroke-dasharray="4 4"/></g>
         <g class="cu"><rect x="81" y="120" width="6" height="22" rx="2"/><rect x="263" y="120" width="6" height="22" rx="2"/><rect x="105" y="134" width="6" height="22" rx="2"/></g>
         <text class="t" x="196" y="18">Stensil (mika)</text><text class="t" x="6" y="118">Locator + PCB</text><text class="t" x="120" y="190">Tapak + pin dowel</text>
-      </svg>
-      <h4><span>4</span>Susun dengan pin dowel</h4>
-      <ul><li>Tekan <b>pin dowel keluli 3 mm</b> ke lubang tapak (padat).</li><li>Sarung locator pada pin, <b>baru</b> lekatkan pada tapak (pita dua muka atau gam akrilik).</li><li>Lubang yang dianjak memastikan plat tidak terbalik.</li></ul>
-    </li>
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Stensil dilekat dengan pita di tepi atas sebagai engsel">
-        <rect class="acr k" x="40" y="54" width="240" height="110" rx="4"/>
-        <rect class="pcb" x="118" y="92" width="84" height="48" rx="3"/>
-        <path class="mica k" d="M48 54h224l-10-40H58z" opacity=".95"/>
-        <rect class="tape" x="44" y="46" width="232" height="14" rx="2"/><path class="k th" d="M44 46h232M44 60h232"/>
-        <path class="ac" d="M296 70c14-20 10-44-6-58m1 14-1-14 13 4"/>
-        <text class="t" x="98" y="40">pita kapton = engsel</text><text class="tm" x="160" y="176" text-anchor="middle">tepi atas tajam, mudah dilekat</text>
-      </svg>
-      <h4><span>5</span>Jadikan stensil engsel</h4>
-      <ul><li>Jajarkan stensil dengan pin, kemudian lekat <b>tepi atas</b> pada tapak dengan pita kapton.</li><li>Stensil dibuka dan ditutup seperti kulit buku, kembali ke kedudukan sama setiap kali.</li></ul>
-    </li>
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Keratan rentas: permukaan PCB rata dengan locator">
+      </svg><h4><span>9</span>Pasang jig</h4><ul><li>Tekan <b>pin dowel 3 mm</b> ke tapak.</li><li>Sarung locator pada pin, <b>baru</b> lekatkan pada tapak.</li><li>Jajarkan stensil dengan pin dan lekat tepi atas dengan pita kapton sebagai engsel.</li></ul></li></ol>
+    <h3 class="gh3" id="b-tips">Tips membuat stensil</h3><ul class="tips"><li><b>Bahan stensil</b>Filem polyimide (Kapton) atau PET 0.1–0.15 mm. <b>Jangan potong PVC</b>: asapnya beracun dan merosakkan mesin.</li><li><b>Pengudaraan</b>Hidupkan ekzos; filem dan akrilik mengeluarkan asap.</li><li><b>Laluan ringan</b>Dua laluan scan ringan lebih kemas daripada satu laluan kuat yang mencairkan tepi.</li><li><b>Perspeks tuang</b>Akrilik tuang (cast) memberi tepi lebih licin daripada extruded.</li><li><b>Laser diod</b>Laser diod biru tidak memotong akrilik lutsinar; guna akrilik berwarna/legap.</li><li><b>Simpan fail</b>Export tetapan .json bersama projek supaya stensil boleh dibuat semula.</li></ul>
+    <h3 class="gh3" id="b-masalah">Masalah &amp; penyelesaian</h3><div class="fix"><div class="hd"><span>Masalah</span><span>Punca biasa</span><span>Penyelesaian</span></div><div><b><i>Masalah</i>Pad kecil tidak tembus</b><span><i>Punca</i>Kuasa scan rendah, bawah had mesin</span><span><i>Penyelesaian</i>Naikkan kuasa atau laluan; naikkan bukaan minimum.</span></div><div><b><i>Masalah</i>Pad bercantum / cair</b><span><i>Punca</i>Kuasa terlalu tinggi, pic halus</span><span><i>Penyelesaian</i>Kurangkan kuasa, naikkan laju; naikkan pengecilan pad.</span></div><div><b><i>Masalah</i>Filem melengkung</b><span><i>Punca</i>Haba terkumpul, air assist kuat</span><span><i>Penyelesaian</i>Laluan lebih ringan; lekat lebih banyak bucu; air assist rendah.</span></div><div><b><i>Masalah</i>Lubang tidak sejajar</b><span><i>Punca</i>Bahan berganjak, kerf salah</span><span><i>Penyelesaian</i>Lekat bahan; masukkan kerf; potong tanpa alih bahan.</span></div><div><b><i>Masalah</i>Perspeks tidak putus</b><span><i>Punca</i>Laluan kurang, fokus salah</span><span><i>Penyelesaian</i>Tambah laluan; fokus di tengah ketebalan; laju lebih perlahan.</span></div><div><b><i>Masalah</i>PCB longgar / ketat</b><span><i>Punca</i>Kelegaan atau kerf tidak tepat</span><span><i>Penyelesaian</i>Laraskan kelegaan poket; semak kerf dengan corak ujian.</span></div></div>
+  </div>
+
+  <div class="gpart" id="panduan-guna">
+    <h2>Panduan 2: Guna stensil untuk paste &amp; reflow</h2>
+    <p class="gl">Untuk stensil dari StensilKu, sama ada dibuat sendiri atau ditempah.</p>
+    <nav class="gnav" aria-label="Kandungan panduan 2"><a href="#g-sedia">Sediakan</a><a href="#g-sapu">Sapu paste</a><a href="#g-reflow">Reflow</a><a href="#g-tips">Tips</a><a href="#g-masalah">Masalah</a></nav>
+    <h3 class="gh3" id="g-sedia">A. Sediakan</h3><ol class="steps" start="1"><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Bekas solder paste pada suhu bilik dan dikacau">
+<rect class="k bg" x="60" y="70" width="90" height="74" rx="8"/><rect class="k" x="54" y="56" width="102" height="18" rx="6"/>
+<path class="gr" d="M66 84h78v52H66z" opacity=".8"/><path class="k" d="M118 40l-14 86" stroke-width="4"/>
+<circle class="k bg" cx="236" cy="92" r="40"/><path class="k" d="M236 92V66m0 26 18 12"/><path class="ac" d="M276 92a40 40 0 0 1-40 40"/>
+<text class="t" x="196" y="158">2–4 jam</text><text class="tm" x="52" y="166">kacau perlahan 1 minit</text></svg><h4><span>1</span>Sediakan paste</h4><ul><li>Keluarkan dari peti sejuk <b>2–4 jam</b> sebelum guna.</li><li>Kacau perlahan kira-kira 1 minit sehingga licin.</li><li>Sediakan penyapu, IPA, kain bebas serabut dan penyepit.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Keratan rentas: permukaan PCB rata dengan locator">
         <rect class="acr k" x="20" y="120" width="280" height="26"/>
         <rect class="acr k" x="20" y="96" width="70" height="24"/><rect class="acr k" x="230" y="96" width="70" height="24"/>
         <rect class="pcb" x="94" y="96" width="132" height="24"/><g class="cu"><rect x="110" y="92" width="16" height="4"/><rect x="152" y="92" width="22" height="4"/><rect x="196" y="92" width="16" height="4"/></g>
         <path class="k" d="M20 86h280" stroke-dasharray="0"/><path class="mica" d="M20 82h280v4H20z"/>
         <path class="ac" d="M90 70v18m-5-6 5 6 5-6M230 70v18m-5-6 5 6 5-6"/>
         <text class="t" x="24" y="62">rata: tebal locator = tebal PCB</text><text class="tm" x="96" y="164">kelegaan poket 0.1–0.35 mm</text>
-      </svg>
-      <h4><span>6</span>Masukkan PCB</h4>
-      <ul><li>PCB mesti <b>rata</b> dengan permukaan locator. Jika locator lebih tebal, alas PCB dengan pita/kad nipis.</li><li>Sukar masuk? Naikkan <b>kelegaan poket</b> (bahagian 4). Angkat PCB melalui takuk jari.</li></ul>
-    </li>
-  </ol>
-
-  <h3 class="gh3" id="p-guna">C. Sapu solder paste</h3>
-  <ol class="steps" start="7">
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Penyapu pada sudut 45 darjah menolak paste merentasi stensil">
+      </svg><h4><span>2</span>Pasang PCB dalam jig</h4><ul><li>PCB bersih (lap dengan IPA) dan kering.</li><li>PCB mesti <b>rata</b> dengan permukaan locator.</li><li>Alas dengan kad nipis jika PCB lebih nipis daripada locator.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Stensil dilekat dengan pita di tepi atas sebagai engsel">
+        <rect class="acr k" x="40" y="54" width="240" height="110" rx="4"/>
+        <rect class="pcb" x="118" y="92" width="84" height="48" rx="3"/>
+        <path class="mica k" d="M48 54h224l-10-40H58z" opacity=".95"/>
+        <rect class="tape" x="44" y="46" width="232" height="14" rx="2"/><path class="k th" d="M44 46h232M44 60h232"/>
+        <path class="ac" d="M296 70c14-20 10-44-6-58m1 14-1-14 13 4"/>
+        <text class="t" x="98" y="40">pita kapton = engsel</text><text class="tm" x="160" y="176" text-anchor="middle">tepi atas tajam, mudah dilekat</text>
+      </svg><h4><span>3</span>Turunkan stensil</h4><ul><li>Tutup stensil engsel; ia jatuh pada kedudukan yang sama.</li><li>Semak bukaan tepat di atas pad; laraskan sekali sahaja jika perlu.</li><li>Pastikan stensil <b>rata</b> dan menyentuh PCB.</li></ul></li></ol>
+    <h3 class="gh3" id="g-sapu">B. Sapu paste</h3><ol class="steps" start="4"><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Penyapu pada sudut 45 darjah menolak paste merentasi stensil">
         <rect class="acr k" x="10" y="126" width="300" height="20"/><rect class="pcb" x="60" y="110" width="200" height="16"/>
         <path class="mica k th" d="M10 104h300v6H10z"/>
         <g class="bg"><rect x="96" y="104" width="18" height="6"/><rect x="150" y="104" width="24" height="6"/><rect x="210" y="104" width="18" height="6"/></g>
@@ -536,72 +562,41 @@ document.documentElement.setAttribute('data-theme',t)})();
         <path class="k bg" d="M214 102l46-62 12 9-46 62z"/>
         <path class="ac" d="M200 80h-60m12-9-12 9 12 9"/><path class="k th" d="M240 104a26 26 0 0 0-14-22"/>
         <text class="t" x="244" y="96">45°</text><text class="t" x="96" y="66">satu sapuan, tekan rata</text>
-      </svg>
-      <h4><span>7</span>Sapu sekali</h4>
-      <ul><li>Letak paste sepanjang tepi atas bukaan.</li><li>Penyapu (squeegee/kad plastik) pada <b>45°</b>, satu sapuan dengan tekanan sekata.</li><li>Sapuan kedua yang ringan ke arah sama jika perlu; jangan sapu bolak-balik.</li></ul>
-    </li>
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Stensil diangkat lurus ke atas meninggalkan paste pada pad">
+      </svg><h4><span>4</span>Sapu paste</h4><ul><li>Letak paste sepanjang tepi atas bukaan.</li><li>Penyapu pada <b>45°</b>, satu sapuan dengan tekanan sekata.</li><li>Jangan sapu bolak-balik; sapuan kedua yang ringan ke arah sama sahaja.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Stensil diangkat lurus ke atas meninggalkan paste pada pad">
         <rect class="acr k" x="10" y="132" width="300" height="20"/><rect class="pcb" x="60" y="116" width="200" height="16"/>
         <g class="cu"><rect x="96" y="112" width="18" height="4"/><rect x="150" y="112" width="24" height="4"/><rect x="210" y="112" width="18" height="4"/></g>
         <g class="gr"><rect x="97" y="104" width="16" height="8" rx="2"/><rect x="151" y="104" width="22" height="8" rx="2"/><rect x="211" y="104" width="16" height="8" rx="2"/></g>
         <path class="mica k th" d="M10 54h300v6H10z"/>
         <path class="ac" d="M60 98V70m-7 9 7-9 7 9M260 98V70m-7 9 7-9 7 9"/>
         <text class="t" x="100" y="40">angkat lurus, perlahan</text>
-      </svg>
-      <h4><span>8</span>Angkat stensil</h4>
-      <ul><li>Angkat <b>lurus ke atas</b> dengan perlahan, tanpa menggelongsor.</li><li>Semak setiap pad: paste penuh, bentuk tepat, tiada jambatan.</li><li>Tidak sempurna? Lap PCB dengan IPA dan ulang.</li></ul>
-    </li>
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="PCB dengan komponen di atas plat pemanas">
-        <rect class="k bg" x="40" y="112" width="240" height="30" rx="4"/><circle class="acf" cx="262" cy="127" r="5"/>
-        <rect class="pcb" x="80" y="96" width="160" height="16" rx="2"/>
-        <rect class="k bg" x="108" y="80" width="40" height="16" rx="2"/><rect class="k bg" x="170" y="86" width="16" height="10"/><rect class="k bg" x="198" y="86" width="16" height="10"/>
-        <path class="ac" d="M100 64c-6-8 6-14 0-22m60 22c-6-8 6-14 0-22m60 22c-6-8 6-14 0-22"/>
-        <text class="tm" x="104" y="162">plat pemanas / ketuhar reflow</text>
-      </svg>
-      <h4><span>9</span>Letak komponen &amp; reflow</h4>
-      <ul><li>Letak komponen dengan penyepit; paste memegangnya sementara.</li><li>Reflow ikut profil paste (cth SAC305 ~245 °C, Sn63 ~215 °C puncak).</li></ul>
-    </li>
-    <li class="step">
-      <svg class="il" viewBox="0 0 320 180" role="img" aria-label="Membersih stensil dengan IPA dan menyimpannya rata">
+      </svg><h4><span>5</span>Angkat stensil</h4><ul><li>Pegang PCB dan angkat stensil <b>lurus ke atas</b> perlahan-lahan.</li><li>Jangan gelongsor; paste mudah comot.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Kanta pembesar menyemak paste pada pad">
+<rect class="pcb" x="30" y="70" width="200" height="70" rx="4"/>
+<g class="gr"><rect x="50" y="88" width="14" height="10" rx="2"/><rect x="50" y="106" width="14" height="10" rx="2"/><rect x="90" y="86" width="40" height="40" rx="3"/><rect x="150" y="88" width="10" height="24" rx="2"/><rect x="170" y="88" width="10" height="24" rx="2"/><rect x="190" y="88" width="10" height="24" rx="2"/></g>
+<circle class="k" cx="182" cy="96" r="38" style="fill:var(--surface);fill-opacity:.25"/><path class="k" d="M210 122l42 36" stroke-width="7"/>
+<path class="ac" d="M262 40l12 12 22-26"/><text class="tm" x="30" y="164">penuh · bentuk tepat · tiada jambatan</text></svg><h4><span>6</span>Semak paste</h4><ul><li>Setiap pad: paste penuh, bentuk tepat, tiada jambatan.</li><li>Tidak sempurna? Lap PCB dengan IPA dan ulang.</li></ul></li></ol>
+    <h3 class="gh3" id="g-reflow">C. Komponen dan reflow</h3><ol class="steps" start="7"><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Penyepit meletak komponen di atas paste">
+<rect class="pcb" x="30" y="110" width="260" height="34" rx="4"/>
+<g class="gr"><rect x="70" y="104" width="16" height="6"/><rect x="104" y="104" width="16" height="6"/><rect x="190" y="104" width="12" height="6"/><rect x="230" y="104" width="12" height="6"/></g>
+<rect class="k bg" x="186" y="92" width="60" height="12" rx="2"/>
+<rect class="k bg" x="68" y="64" width="54" height="14" rx="2"/><path class="ac" d="M95 84v14m-6-6 6 6 6-6"/>
+<path class="k" d="M92 62L160 8M98 62L178 14" stroke-width="3"/>
+<text class="tm" x="30" y="166">letak lurus, tekan sedikit; jangan gelongsor</text></svg><h4><span>7</span>Letak komponen</h4><ul><li>Mulakan dengan komponen kecil, kemudian IC.</li><li>Letak lurus dan tekan sedikit; jangan gelongsor.</li><li>Semak orientasi IC, diod dan kapasitor elektrolitik.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Graf profil suhu reflow: pemanasan, rendaman, puncak, penyejukan">
+<path class="k th" d="M34 150h270M34 150V18"/><text class="tm" x="250" y="168">masa</text><text class="tm" x="40" y="16">°C</text>
+<path class="k th" d="M34 46h270" stroke-dasharray="3 4"/><text class="tm" x="236" y="42">puncak</text>
+<path class="ac" d="M34 146C60 140 74 100 92 92s50-6 78-8 32-36 46-38 24 10 34 30 30 56 50 66"/>
+<g class="tm"><text x="44" y="122">panaskan</text><text x="110" y="110">rendam</text><text x="178" y="70">reflow</text><text x="246" y="118">sejukkan</text></g></svg><h4><span>8</span>Reflow</h4><ul><li>Ikut profil pada lembaran data paste.</li><li>Puncak lazim: <b>Sn63/Pb37 ~215 °C</b>, <b>SAC305 ~245 °C</b>.</li><li>Biarkan sejuk tanpa digerakkan; semak dan baiki jambatan dengan fluks dan besi pateri.</li></ul></li><li class="step"><svg class="il" viewBox="0 0 320 180" role="img" aria-label="Membersih stensil dengan IPA dan menyimpannya rata">
         <rect class="mica k" x="40" y="62" width="150" height="90" rx="3"/>
         <g class="pad"><rect x="74" y="88" width="14" height="8"/><rect x="104" y="84" width="30" height="26"/><rect x="146" y="88" width="10" height="18"/></g>
         <path class="k bg" d="M222 70h40v82h-40z"/><path class="k" d="M230 70v-14h24v14M236 56v-10h12v10"/><text class="t" x="230" y="118">IPA</text>
         <path class="k bg" d="M118 38l46-10 10 26-46 10z"/><path class="ac" d="M102 70c18 6 40 6 60-2"/>
-      </svg>
-      <h4><span>10</span>Cuci &amp; simpan</h4>
-      <ul><li>Lap kedua-dua belah dengan <b>IPA</b> segera selepas guna; korek bukaan halus dengan berus lembut.</li><li>Simpan <b>rata</b> di antara dua keping kertas, bersama tapak dan locator.</li></ul>
-    </li>
-  </ol>
-
-  <h3 class="gh3" id="p-tips">Tips</h3>
-  <ul class="tips">
-    <li><b>Paste pada suhu bilik</b>Keluarkan dari peti sejuk 2–4 jam sebelum guna dan kacau perlahan.</li>
-    <li><b>Ketebalan mika</b>0.1–0.12 mm untuk pic halus (0.5 mm); 0.15 mm untuk komponen besar.</li>
-    <li><b>Window-pane</b>Pad besar QFN/regulator 50–70% liputan supaya cip tidak terapung.</li>
-    <li><b>Pin-in-paste</b>Kaki USB-C dan penyambung: besarkan bukaan 0.2–0.3 mm untuk paste mencukupi.</li>
-    <li><b>Simpan tetapan</b>Export tetapan atau buka dari Projek terkini untuk ulang buat stensil yang sama.</li>
-    <li><b>Semak dahulu</b>Cetak PDF 1:1 dan letak atas PCB sebelum memotong bahan.</li>
-    <li><b>Pin dowel, bukan skru</b>Pin keluli 3 mm tidak bergoyang seperti bebenang skru M3.</li>
-    <li><b>Penyapu</b>Kad plastik keras atau squeegee keluli; tepi mesti lurus dan tidak sumbing.</li>
-  </ul>
-
-  <h3 class="gh3" id="p-masalah">Masalah &amp; penyelesaian</h3>
-  <div class="fix">
-    <div class="hd"><span>Masalah</span><span>Punca biasa</span><span>Penyelesaian</span></div>
-    <div><b><i>Masalah</i>Jambatan antara pin</b><span><i>Punca</i>Paste berlebihan, bukaan terlalu besar</span><span><i>Penyelesaian</i>Naikkan "Kecilkan setiap sisi" 0.02–0.03 mm; sapu sekali sahaja.</span></div>
-    <div><b><i>Masalah</i>Paste tidak cukup</b><span><i>Punca</i>Bukaan kecil, mika tebal, paste kering</span><span><i>Penyelesaian</i>Kurangkan pengecilan; guna mika lebih nipis; paste baru.</span></div>
-    <div><b><i>Masalah</i>Paste comot / meleleh</b><span><i>Punca</i>Stensil tidak rata atas PCB</span><span><i>Penyelesaian</i>Pastikan locator setebal PCB; tekan stensil rata semasa menyapu.</span></div>
-    <div><b><i>Masalah</i>Bukaan tidak sejajar</b><span><i>Punca</i>Lubang pin longgar, bahan berganjak semasa potong</span><span><i>Penyelesaian</i>Guna pin dowel; masukkan kerf; potong semua plat tanpa alih bahan.</span></div>
-    <div><b><i>Masalah</i>Pad kecil tidak tembus</b><span><i>Punca</i>Kuasa scan rendah, bukaan bawah had mesin</span><span><i>Penyelesaian</i>Naikkan kuasa/laluan scan; tetapkan bukaan minimum dari corak ujian.</span></div>
-    <div><b><i>Masalah</i>Cip terapung / senget</b><span><i>Punca</i>Paste terlalu banyak pada pad tengah</span><span><i>Penyelesaian</i>Aktifkan window-pane dengan liputan 50–60%.</span></div>
-    <div><b><i>Masalah</i>PCB sukar masuk poket</b><span><i>Punca</i>Kelegaan terlalu ketat</span><span><i>Penyelesaian</i>Pilih Sederhana 0.2 atau Longgar 0.35 mm.</span></div>
+      </svg><h4><span>9</span>Cuci dan simpan</h4><ul><li>Lap stensil kedua-dua belah dengan <b>IPA</b> segera selepas guna.</li><li>Korek bukaan halus dengan berus lembut.</li><li>Simpan rata bersama tapak dan locator.</li></ul></li></ol>
+    <h3 class="gh3" id="g-tips">Tips penggunaan</h3><ul class="tips"><li><b>Paste segar</b>Paste yang kering atau lama berpasir dan tidak mengalir; guna sebelum tarikh luput.</li><li><b>Jumlah paste</b>Sedikit lebih daripada cukup untuk satu sapuan; lebihan dikembalikan ke bekas.</li><li><b>Penyapu</b>Kad plastik keras atau squeegee keluli dengan tepi lurus.</li><li><b>Pin-in-paste</b>Untuk kaki USB-C, tambah sedikit paste dengan picagari jika lubang belum penuh.</li><li><b>Pemanas</b>Plat pemanas sesuai untuk PCB satu sisi; ketuhar reflow untuk PCB besar.</li><li><b>Keselamatan</b>Basuh tangan selepas mengendali paste; gunakan pengudaraan semasa reflow.</li></ul>
+    <h3 class="gh3" id="g-masalah">Masalah &amp; penyelesaian</h3><div class="fix"><div class="hd"><span>Masalah</span><span>Punca biasa</span><span>Penyelesaian</span></div><div><b><i>Masalah</i>Jambatan antara pin</b><span><i>Punca</i>Paste berlebihan, sapuan berulang</span><span><i>Penyelesaian</i>Satu sapuan sahaja; naikkan pengecilan pad.</span></div><div><b><i>Masalah</i>Paste tidak cukup</b><span><i>Punca</i>Paste kering, stensil terangkat</span><span><i>Penyelesaian</i>Paste baru; tekan stensil rata; kurangkan pengecilan.</span></div><div><b><i>Masalah</i>Paste comot</b><span><i>Punca</i>Stensil tergelongsor semasa diangkat</span><span><i>Penyelesaian</i>Angkat lurus; pastikan engsel dan pin kukuh.</span></div><div><b><i>Masalah</i>Bebola pateri (solder balls)</b><span><i>Punca</i>Paste di luar pad, lembapan</span><span><i>Penyelesaian</i>Bersihkan bawah stensil; paste suhu bilik; kurangkan paste.</span></div><div><b><i>Masalah</i>Komponen berdiri (tombstone)</b><span><i>Punca</i>Paste tidak sama rata, pemanasan tidak sekata</span><span><i>Penyelesaian</i>Semak paste kedua-dua pad; panaskan lebih perlahan.</span></div><div><b><i>Masalah</i>Cip terapung / senget</b><span><i>Punca</i>Paste terlalu banyak pada pad tengah</span><span><i>Penyelesaian</i>Window-pane 50–60%.</span></div></div>
   </div>
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v2.3.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v2.4.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1704,7 +1699,7 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v2.3.0';
+const VERSION = 'v2.4.0';
 // ---- tempahan: tetapan pembuat ----
 const ORDER_URL = '';   // URL web app Google Apps Script (berakhir /exec). Lihat apps-script/PASANG.md
 const PRICE = { stensil:{base:10, cm2:0.10, pad:0.05}, tapak:{base:8, cm2:0.08}, locator:{base:8, cm2:0.08}, min:15, pos:8 };

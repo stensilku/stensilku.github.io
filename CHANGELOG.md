@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.4.0 — 2026-12-21
+- Panduan dipecahkan kepada dua, setiap satu dengan 9 langkah bergambar, tips dan jadual masalah sendiri:
+  - Panduan 1: Buat stensil sendiri (fail, laraskan pad, kalibrasi, plat, layer laser, bahan, potong, semak, pasang jig) dengan nota keselamatan.
+  - Panduan 2: Guna stensil (sediakan paste, pasang PCB, sapu, angkat, semak, letak komponen, profil reflow, cuci).
+- 8 ilustrasi baharu.
+
 ## v2.3.0 — 2026-12-21
 - Panduan penggunaan bergambar (pautan "Panduan" di header): 10 langkah dari import hingga cuci stensil, dengan ilustrasi gaya manual produk.
 - Tips penggunaan dan jadual masalah & penyelesaian.
