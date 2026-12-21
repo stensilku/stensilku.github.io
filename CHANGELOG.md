@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.6.0 — 2026-12-21
+- Butang Export tetapan dan Import tetapan (fail `.json`): semua tetapan, pad yang dibuang dan pilihan pin-in-paste.
+
 ## v1.5.0 — 2026-12-21
 - Pilih bucu plat yang dibulatkan (atas kiri/kanan, bawah kiri/kanan). Lalai: bucu atas tajam supaya stensil mudah dilekat dengan pita, bucu bawah bulat.
 
