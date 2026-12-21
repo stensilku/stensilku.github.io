@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.11.0 — 2026-12-21
+- Pilihan baharu **Pendekkan sahaja (lebar pad kekal)** di bahagian 2. Untuk komponen yang dipilih (lalai `U*, Q*, J*, USB*`), pad hanya dipendekkan di kedua-dua hujung sepanjang paksi panjangnya; lebar tidak dikecilkan. Pad yang dipusing juga disokong.
+- Menggunakan nilai pengecilan yang sama (mm setiap hujung atau % panjang) dan menghormati bukaan minimum. Pad hampir segi empat (nisbah < 1.2) dikecilkan seperti biasa.
+- Memerlukan fail .kicad_pcb kerana perlu rujukan komponen.
+
 ## v2.10.3 — 2026-12-21
 - Berdasarkan tangkapan skrin RDWorks V8.01.54 (RDC6442S): layer merah = Laser Scan, biru = Laser Cut. Lalai kini pad **merah** dan ditulis dahulu; POTONG (Edge.Cuts, lubang, poket) **biru**.
 - Tetapan Warna layer yang tersimpan daripada v2.10.0–v2.10.2 ditukar sekali kepada lalai baharu.

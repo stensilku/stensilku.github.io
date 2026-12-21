@@ -1,7 +1,7 @@
 {
-  "version": "v2.10.3",
+  "version": "v2.11.0",
   "date": "2026-12-21",
   "notes": [
-    "DXF: pad merah (Laser Scan) di atas, Edge.Cuts dan lubang biru (Laser Cut) di bawah, ikut panel Layer RDWorks"
+    "Pendekkan sahaja: pad IC (U), transistor (Q) dan penyambung (J, USB) hanya dipendekkan, lebar kekal"
   ]
 }
