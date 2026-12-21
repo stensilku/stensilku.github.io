@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.11.1 — 2026-12-21
+- Pendekkan sahaja: pad kini dipendekkan dari **hujung luar** sahaja (arah keluar dari pusat komponen); hujung dalam dan lebar kekal.
+- Tetapan baharu **Pendekkan (%)** khusus untuk komponen ini, lalai 20% panjang pad, berasingan daripada nilai pengecilan umum.
+
 ## v2.11.0 — 2026-12-21
 - Pilihan baharu **Pendekkan sahaja (lebar pad kekal)** di bahagian 2. Untuk komponen yang dipilih (lalai `U*, Q*, J*, USB*`), pad hanya dipendekkan di kedua-dua hujung sepanjang paksi panjangnya; lebar tidak dikecilkan. Pad yang dipusing juga disokong.
 - Menggunakan nilai pengecilan yang sama (mm setiap hujung atau % panjang) dan menghormati bukaan minimum. Pad hampir segi empat (nisbah < 1.2) dikecilkan seperti biasa.
