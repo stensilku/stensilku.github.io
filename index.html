@@ -105,6 +105,11 @@ input:focus,select:focus{border-color:var(--accent)}
 .presets button{min-height:44px;line-height:1.25;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13px;font-weight:600;cursor:pointer}
 .presets button:hover,.presets button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .psize{font-size:13.5px;color:var(--muted)}.psize b{color:var(--text);font-variant-numeric:tabular-nums}
+.exbox{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.exbox b{font:600 15.5px/1.3 var(--display)}.exbox p{font-size:13.5px;color:var(--muted)}
+.exinfo:empty{display:none}.exinfo{color:var(--text)!important;font-weight:600}
+#hov{position:absolute;left:10px;top:10px;max-width:calc(100% - 80px);font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 10px;box-shadow:var(--shadow);pointer-events:none}
+#hov:empty{display:none}
 #drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;display:block;background:var(--surface-2)}
 #drop.over,#drop:hover{border-color:var(--accent);background:var(--accent-soft)}
 #drop b{color:var(--accent);font-family:var(--display);font-size:17px;font-weight:600}
@@ -145,7 +150,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.2.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.3.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
 
 <main class="wrap">
@@ -158,6 +163,7 @@ document.documentElement.setAttribute('data-theme',t)})();
   </div>
   <div id="stage">
     <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <span id="hov"></span>
     <div class="zoom"><button id="zin" aria-label="Zum masuk">+</button><button id="zout" aria-label="Zum keluar">−</button><button id="zfit" class="fit" aria-label="Muat skrin">Muat</button></div>
     <span id="sample">Contoh — import PCB anda</span>
   </div>
@@ -199,6 +205,13 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="row hid" id="rowPct"><label for="shrinkPct">Saiz baharu<small>% daripada saiz asal</small></label><input type="number" id="shrinkPct" value="90" step="1" min="10" max="100"></div>
     <div class="row"><label for="minOpen">Bukaan minimum<small>pad tidak dikecilkan melebihi ini</small></label><input type="number" id="minOpen" value="0.2" step="0.05" min="0"></div>
     <label class="chk"><input type="checkbox" id="showOrig" checked> Tunjuk saiz pad asal</label>
+    <div class="exbox">
+      <b>Buang pad yang tidak perlu</b>
+      <p>Klik pad pada pratonton untuk buang atau pulihkan.</p>
+      <div class="row"><label for="exRefs">Abaikan komponen<small>rujukan KiCad, cth: J1, TP*</small></label><input type="text" id="exRefs" placeholder="J1, TP*" autocomplete="off"></div>
+      <p id="exInfo" class="exinfo"></p>
+      <button type="button" class="btn" id="exReset" hidden>Pulihkan semua pad</button>
+    </div>
   </fieldset>
 
   <fieldset>
@@ -243,7 +256,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v1.2.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v1.3.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -510,11 +523,12 @@ var SK = (function () {
   // groups: array of layer objects (from extract) assigned role 'pad'
   function buildPads(groups) {
     var paths = [], info = { stray: 0 };
-    var opens = [];
+    var opens = [], srcs = [];
     groups.forEach(function (g) {
       g.circles.forEach(function (c) { paths.push(toC(circlePts(c.x, c.y, c.r))); });
       g.closed.forEach(function (c) {
         if (c.pts.length < 3 && !(c.width > 0)) return;
+        if (c.meta) { var sb = bboxP([c.pts]); srcs.push({ x: (sb[0] + sb[2]) / 2, y: (sb[1] + sb[3]) / 2, meta: c.meta }); }
         var cp = [toC(c.pts)];
         if (c.width > 0) {
           if (Math.abs(areaP(c.pts)) < 1e-9 && c.pts.length < 3) cp = offset(cp, c.width / 2, ClipperLib.JoinType.jtRound, ClipperLib.EndType.etOpenRound);
@@ -536,8 +550,18 @@ var SK = (function () {
     // ensure orientation consistent (positive) before NonZero union, so overlapping shapes merge
     paths = paths.map(function (p) { return ClipperLib.Clipper.Orientation(p) ? p : p.slice().reverse(); });
     var tree = union(paths);
-    // after union, holes come from shapes nested? (with all positive, holes only arise from closed-line rings) fine
-    return { pads: treeGroups(tree), stray: info.stray };
+    var groups = treeGroups(tree);
+    if (srcs.length) {
+      groups.forEach(function (g) {
+        var b = bboxC([g[0]]), metas = [];
+        srcs.forEach(function (sc) {
+          if (sc.x < b[0] || sc.x > b[2] || sc.y < b[1] || sc.y > b[3]) return;
+          if (ClipperLib.Clipper.PointInPolygon({ X: Math.round(sc.x * S), Y: Math.round(sc.y * S) }, g[0]) !== 0) metas.push(sc.meta);
+        });
+        if (metas.length) g.meta = metas[0];
+      });
+    }
+    return { pads: groups, stray: info.stray };
   }
 
   function buildEdge(groups) {
@@ -584,7 +608,8 @@ var SK = (function () {
         }
       }
       if (flag === 1) limited++;
-      res.push({ paths: out.map(fromC), orig: g.map(fromC), flag: flag, w: w, h: h });
+      res.push({ paths: out.map(fromC), orig: g.map(fromC), flag: flag, w: w, h: h, meta: g.meta || null,
+        key: ((b[0] + b[2]) / 2).toFixed(2) + ',' + ((b[1] + b[3]) / 2).toFixed(2) });
     });
     return { pads: res, limited: limited, lost: lost };
   }
@@ -624,7 +649,8 @@ var SK = (function () {
     if (!outline && edgeGroups.length) outline = [[board[0], board[1]], [board[2], board[1]], [board[2], board[3]], [board[0], board[3]]];
 
     var sh = shrinkPads(P.pads, { mode: st.shrinkMode, amount: st.shrink, minOpen: st.minOpen });
-    var pads = sh.pads;
+    var pads = sh.pads, ex = st.exclude || null, nEx = 0;
+    pads.forEach(function (pd) { pd.excluded = !!(ex && ex.has(pd.key)); if (pd.excluded) nEx++; });
     if (sh.lost) warnings.push(sh.lost + ' pad terlalu kecil untuk dikecilkan; disimpan pada 50%.');
 
     var bw = board[2] - board[0], bh = board[3] - board[1];
@@ -670,7 +696,8 @@ var SK = (function () {
 
     return {
       W: W, H: H, board: { w: bw, h: bh, x0: bx0, y0: by0 }, outline: outl,
-      pads: pads, limited: sh.limited, lost: sh.lost, frame: frame, holes: holes, pocket: pocket,
+      pads: pads, limited: pads.filter(function (p) { return p.flag === 1 && !p.excluded; }).length, lost: sh.lost,
+      padCount: pads.length - nEx, excluded: nEx, frame: frame, holes: holes, pocket: pocket,
       warnings: warnings
     };
   }
@@ -702,7 +729,7 @@ var SK = (function () {
     return o.join('\r\n') + '\r\n';
   }
 
-  function padPolys(r) { var a = []; r.pads.forEach(function (pd) { pd.paths.forEach(function (q) { a.push(q); }); }); return a; }
+  function padPolys(r) { var a = []; r.pads.forEach(function (pd) { if (pd.excluded) return; pd.paths.forEach(function (q) { a.push(q); }); }); return a; }
 
   function layersFor(r, which, st, dx) {
     dx = dx || 0;
@@ -943,6 +970,9 @@ var SK = (function () {
       if (n[0] === 'footprint' || n[0] === 'module') {
         var at = kid(n, 'at') || ['at', 0, 0], fx = parseFloat(at[1]), fy = parseFloat(at[2]), fa = at[3] !== undefined ? parseFloat(at[3]) : 0;
         var fxf = function (p) { var r = rot(p, fa); return [r[0] + fx, r[1] + fy]; };
+        var ref = '';
+        kids(n, 'property').forEach(function (pp) { if (pp[1] === 'Reference') ref = pp[2]; });
+        if (!ref) kids(n, 'fp_text').forEach(function (pp) { if (pp[1] === 'reference') ref = pp[2]; });
         var fM = kv(n, 'solder_paste_margin', null), fR = kv(n, 'solder_paste_ratio', kv(n, 'solder_paste_margin_ratio', null));
         for (var j = 1; j < n.length; j++) {
           var c = n[j];
@@ -964,8 +994,9 @@ var SK = (function () {
           var shapes = padShape(c, margin);
           shapes.forEach(function (poly) {
             var pts = poly.map(function (q) { var rq = rot(q, pa); return flip([rq[0] + pos[0], rq[1] + pos[1]]); });
-            if (front) L['F.Paste'].closed.push({ pts: pts, width: 0 });
-            if (back) L['B.Paste'].closed.push({ pts: pts, width: 0 });
+            var meta = { ref: ref, num: String(c[1] || ''), type: String(c[2] || '') };
+            if (front) L['F.Paste'].closed.push({ pts: pts, width: 0, meta: meta });
+            if (back) L['B.Paste'].closed.push({ pts: pts, width: 0, meta: meta });
           });
           if (front) L['F.Paste'].count++;
           if (back) L['B.Paste'].count++;
@@ -1036,9 +1067,10 @@ if (typeof module !== 'undefined') module.exports = SK;
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
+let exclude = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v1.2.0';
-const KEYS = ['ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
+const VERSION = 'v1.3.0';
+const KEYS = ['exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
@@ -1051,7 +1083,7 @@ function settings(){
     sizeMode:$('szFixed').checked?'fixed':'margin',margin:num('margin',20),fixW:num('fixW',100),fixH:num('fixH',80),
     cornerR:num('cornerR',0),mirror:$('mirror').checked,kerf:num('kerf',0),holes:$('holes').checked,holeD:num('holeD',3.2),
     holeInset:num('holeInset',6),asym:$('asym').checked,asymOff:num('asymOff',6),clearance:num('clearance',0.15),
-    notch:$('notch').checked,notchR:num('notchR',5),refStencil:$('refStencil').checked,refBase:$('refBase').checked};
+    notch:$('notch').checked,notchR:num('notchR',5),exclude,refStencil:$('refStencil').checked,refBase:$('refBase').checked};
 }
 function toggles(){
   const mm=$('smMm').checked,fx=$('szFixed').checked;
@@ -1089,7 +1121,7 @@ function renderFiles(){
     [['pad','Pad'],['edge','Edge.Cuts'],['abai','Abaikan']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)});
     sel.value=g.role;sel.onchange=()=>{g.role=sel.value;if(f.kicad&&g.layer==='B.Paste'&&g.role==='pad'){f.groups.forEach(x=>{if(x.layer==='F.Paste')x.role='abai'});$('mirror').checked=true;renderFiles()}else if(f.kicad&&g.layer==='F.Paste'&&g.role==='pad'){f.groups.forEach(x=>{if(x.layer==='B.Paste')x.role='abai'});$('mirror').checked=false;renderFiles()}rebuild(true)};
     const del=document.createElement('button');del.textContent='×';del.setAttribute('aria-label','Buang '+f.name);
-    del.onclick=()=>{files=files.filter(x=>x!==f);renderFiles();rebuild(true)};
+    del.onclick=()=>{files=files.filter(x=>x!==f);exclude.clear();renderFiles();rebuild(true)};
     row.append(n,sel,gi===0?del:document.createElement('span'));box.append(row);
   }));
   $('sample').classList.toggle('hid',!files.some(f=>f.isSample));
@@ -1097,19 +1129,24 @@ function renderFiles(){
 async function readFiles(list){
   const arr=[...list].filter(f=>/\.(dxf|kicad_pcb)$/i.test(f.name));
   if(!arr.length){msg('Sila pilih fail .kicad_pcb atau .dxf');return}
-  files=files.filter(f=>!f.isSample);
+  files=files.filter(f=>!f.isSample);exclude.clear();
   for(const f of arr){addFile(f.name,await f.text(),false)}
   renderFiles();rebuild(true);
 }
 function loadDemo(){
-  files=[];addFile('contoh-F_Paste.dxf',SK.sampleDXF('pad'),true);addFile('contoh-Edge_Cuts.dxf',SK.sampleDXF('edge'),true);
+  files=[];exclude.clear();addFile('contoh-F_Paste.dxf',SK.sampleDXF('pad'),true);addFile('contoh-Edge_Cuts.dxf',SK.sampleDXF('edge'),true);
   renderFiles();rebuild(true);
 }
 
+function refRegex(){
+  const pats=$('exRefs').value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean);
+  if(!pats.length)return null;
+  return new RegExp('^('+pats.map(p=>p.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')).join('|')+')$','i');
+}
 function scaleGroup(d,k){
   if(k===1)return d;
   const sp=p=>p.map(q=>[q[0]*k,q[1]*k]);
-  return {closed:d.closed.map(c=>({pts:sp(c.pts),width:c.width*k})),open:d.open.map(c=>({pts:sp(c.pts),width:c.width*k})),
+  return {closed:d.closed.map(c=>({pts:sp(c.pts),width:c.width*k,meta:c.meta})),open:d.open.map(c=>({pts:sp(c.pts),width:c.width*k})),
     circles:d.circles.map(c=>({x:c.x*k,y:c.y*k,r:c.r*k})),count:d.count};
 }
 function unitScale(f){if(f.kicad)return 1;const u=$('units').value;if(u==='in')return 25.4;if(u==='mm')return 1;return f.insunits===1?25.4:1}
@@ -1118,10 +1155,10 @@ function rebuild(fit){
   clearTimeout(timer);
   timer=setTimeout(()=>{
     toggles();save();
-    const pad=[],edge=[];
-    files.forEach(f=>{const k=unitScale(f);f.groups.forEach(g=>{if(g.role==='pad')pad.push(scaleGroup(g.data,k));else if(g.role==='edge')edge.push(scaleGroup(g.data,k))})});
+    const pad=[],edge=[],re=refRegex();let refHits=0;
+    files.forEach(f=>{const k=unitScale(f);f.groups.forEach(g=>{if(g.role==='pad'){let dd=g.data;if(re&&dd.closed.some(c=>c.meta)){const kept=dd.closed.filter(c=>!(c.meta&&re.test(c.meta.ref)));refHits+=dd.closed.length-kept.length;dd=Object.assign({},dd,{closed:kept})}pad.push(scaleGroup(dd,k))}else if(g.role==='edge')edge.push(scaleGroup(g.data,k))})});
     if(!pad.length&&!edge.length){result=null;draw();stats();return}
-    try{result=SK.build(pad,edge,settings())}catch(e){result=null;msg('Ralat: '+e.message)}
+    try{result=SK.build(pad,edge,settings());result.refHits=refHits;result.pads.forEach(p=>{p.bb=SK.bboxP(p.orig)})}catch(e){result=null;msg('Ralat: '+e.message)}
     if(fit)vb=null;
     draw();stats();
   },fit?0:120);
@@ -1149,7 +1186,9 @@ function draw(){
   const ref=()=>r.outline&&el('path',Object.assign({d:d(r.outline),fill:'none',stroke:C('--ok'),'stroke-width':1.2,'stroke-dasharray':'5 4'},stroke),g);
   const pads=(op)=>{
     const norm=[],lim=[],orig=[];
-    r.pads.forEach(p=>{(p.flag?lim:norm).push(p.paths.map(d).join(''));orig.push(p.orig.map(d).join(''))});
+    const exd=[];
+    r.pads.forEach(p=>{if(p.excluded){exd.push(p.orig.map(d).join(''));return}(p.flag?lim:norm).push(p.paths.map(d).join(''));orig.push(p.orig.map(d).join(''))});
+    if(exd.length)el('path',Object.assign({d:exd.join(''),fill:'none',stroke:C('--faint'),'stroke-width':1,'stroke-dasharray':'3 2'},stroke),g);
     if($('showOrig').checked&&op===1)el('path',Object.assign({d:orig.join(''),fill:'none',stroke:C('--muted'),'stroke-width':0.8,'stroke-dasharray':'2 2'},stroke),g);
     el('path',{d:norm.join(''),fill:C('--pad'),'fill-rule':'evenodd',opacity:op},g);
     if(lim.length)el('path',{d:lim.join(''),fill:C('--warn'),'fill-rule':'evenodd',opacity:op},g);
@@ -1168,9 +1207,11 @@ function stats(){
   const r=result,w=$('warn');w.textContent='';
   $('sPcb').textContent=r?r.board.w.toFixed(1)+' × '+r.board.h.toFixed(1):'–';
   $('sPlate').textContent=r?r.W.toFixed(1)+' × '+r.H.toFixed(1):'–';
-  $('sPads').textContent=r?r.pads.length:'–';
+  $('sPads').textContent=r?r.padCount:'–';
   $('sLim').textContent=r?r.limited:'–';
   if(r){const c=num('clearance',0);$('pSize').textContent=(r.board.w+2*c).toFixed(2)+' × '+(r.board.h+2*c).toFixed(2)+' mm (PCB '+r.board.w.toFixed(2)+' × '+r.board.h.toFixed(2)+')'}else $('pSize').textContent='–';
+  const parts=[];if(r&&r.excluded)parts.push(r.excluded+' pad dibuang dengan klik');if(r&&r.refHits)parts.push(r.refHits+' pad daripada komponen diabaikan');
+  $('exInfo').textContent=parts.join(' · ');$('exReset').hidden=!(r&&r.excluded);
   if(!r)return;
   const list=r.warnings.slice();
   if(r.limited)list.push(r.limited+' pad hanya dikecilkan sehingga bukaan minimum '+num('minOpen',0)+' mm (oren).');
@@ -1192,7 +1233,30 @@ stage.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId)||!vb)return;c
   if(ptrs.size===2){const [a,b]=[...ptrs.values()],dd=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch){zoomAt(pinch/dd,(a[0]+b[0])/2,(a[1]+b[1])/2)}pinch=dd;return}
   const bb=$('svg').getBoundingClientRect(),s=Math.max(vb.w/bb.width,vb.h/bb.height);
   vb.x-=(e.clientX-prev[0])*s;vb.y+=(e.clientY-prev[1])*s;draw()});
-const up=e=>{ptrs.delete(e.pointerId);pinch=0};
+let down=null;
+function padAt(cx,cy){
+  if(!result||!vb||!(view==='stensil'||view==='lapis'))return null;
+  const [x,y]=toWorld(cx,cy),b=$('svg').getBoundingClientRect(),tol=Math.max(0.05,vb.w/b.width*4);
+  let best=null,ba=Infinity;
+  result.pads.forEach(p=>{const q=p.bb;if(x<q[0]-tol||x>q[2]+tol||y<q[1]-tol||y>q[3]+tol)return;const a=(q[2]-q[0])*(q[3]-q[1]);if(a<ba){ba=a;best=p}});
+  return best;
+}
+function hoverInfo(p){
+  if(!p)return '';
+  const name=p.meta?(p.meta.ref||'?')+' · pad '+p.meta.num:'Pad '+p.w.toFixed(2)+' × '+p.h.toFixed(2)+' mm';
+  return name+(p.excluded?' — dibuang, klik untuk pulihkan':' — klik untuk buang');
+}
+stage.addEventListener('pointerdown',e=>{down=ptrs.size===0?[e.clientX,e.clientY]:null},true);
+stage.addEventListener('pointermove',e=>{if(ptrs.size)return;const p=padAt(e.clientX,e.clientY);$('hov').textContent=hoverInfo(p);stage.style.cursor=p?'pointer':''});
+stage.addEventListener('pointerleave',()=>{$('hov').textContent=''});
+const up=e=>{
+  const wasOne=ptrs.size===1;ptrs.delete(e.pointerId);pinch=0;
+  if(e.type==='pointerup'&&wasOne&&down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6&&!e.target.closest('button')){
+    const p=padAt(e.clientX,e.clientY);
+    if(p){if(exclude.has(p.key))exclude.delete(p.key);else exclude.add(p.key);rebuild();setTimeout(()=>{const q=padAt(e.clientX,e.clientY);$('hov').textContent=e.pointerType==='mouse'?hoverInfo(q):''},160)}
+  }
+  down=null;
+};
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 $('zin').onclick=()=>zoomAt(1/1.4);$('zout').onclick=()=>zoomAt(1.4);$('zfit').onclick=()=>{vb=null;draw()};
 new ResizeObserver(()=>draw()).observe(stage);
@@ -1246,6 +1310,7 @@ drop.addEventListener('drop',e=>readFiles(e.dataTransfer.files));
 $('demo').onclick=loadDemo;
 document.querySelectorAll('#ctl input:not([type=file]),#ctl select').forEach(e=>{e.addEventListener('input',()=>rebuild(e.id==='units'||e.id==='mirror'||e.name==='sz'));e.addEventListener('change',()=>rebuild(e.name==='sz'))});
 $('showOrig').addEventListener('change',draw);
+$('exReset').onclick=()=>{exclude.clear();rebuild()};
 function syncClear(){const v=num('clearance',0);$('clearRange').value=Math.min(1,v);document.querySelectorAll('.presets button').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.c-v)<1e-9))}
 $('clearRange').addEventListener('input',e=>{e.stopPropagation();$('clearance').value=(+$('clearRange').value).toFixed(2);syncClear();rebuild()});
 $('clearance').addEventListener('input',syncClear);

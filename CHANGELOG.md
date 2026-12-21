@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.0 — 2026-12-21
+- Buang pad yang tidak perlu: klik pad pada pratonton Stensil atau Susunan untuk buang/pulihkan, dengan butang "Pulihkan semua pad".
+- Abaikan komponen ikut rujukan KiCad, contohnya `J1, J2, TP*` (sokong `*`).
+- Label pada pratonton menunjukkan rujukan dan nombor pad bila tetikus di atas pad.
+
 ## v1.2.0 — 2026-12-21
 - Kelegaan poket locator lebih mudah dilaraskan: slider, pratetap Ketat 0.1 / Sederhana 0.2 / Longgar 0.35 mm, dan paparan saiz poket sebenar.
 - Kelegaan lalai dinaikkan kepada 0.2 mm setiap sisi supaya PCB lebih mudah masuk.
