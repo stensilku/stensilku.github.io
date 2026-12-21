@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.3.0 — 2026-12-21
+- Panduan penggunaan bergambar (pautan "Panduan" di header): 10 langkah dari import hingga cuci stensil, dengan ilustrasi gaya manual produk.
+- Tips penggunaan dan jadual masalah & penyelesaian.
+
 ## v2.2.0 — 2026-12-21
 - Bahagian 7 "Tempah stensil": pilih stensil, tapak dan/atau locator, kuantiti, anggaran harga langsung (saiz plat, bilangan pad, item, caj minimum, pos), dan borang pelanggan.
 - Tempahan dihantar ke Google Apps Script (apps-script/Code.gs): ZIP DXF disimpan ke Drive, direkod dalam Google Sheet dan diemel dengan lampiran. Pasang: apps-script/PASANG.md.
