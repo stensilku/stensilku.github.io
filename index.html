@@ -6,52 +6,127 @@
 <title>StensilKu</title>
 <meta name="claude:search" content="StensilKu ialah alat web untuk menjana stensil solder paste daripada fail .kicad_pcb atau DXF KiCad. Import PCB atau DXF F.Paste dan Edge.Cuts, kecilkan pad, jana stensil mika, tapak perspeks dan locator PCB, kemudian muat turun DXF untuk mesin laser RDWorks. Pratonton plat dengan pad merah dan garisan potong biru.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d6170,#9a9db0);--line:light-dark(#dfe1e8,#262a3d);--panel:light-dark(#f4f5f8,#151726);--acc:light-dark(#1d2bd8,#8c96ff);--pad:light-dark(#d1202e,#ff5a64);--warn:light-dark(#c2600a,#ffa04d);--ok:light-dark(#18864b,#4cd38a);--mica:light-dark(#fbf3dc,#2a2618);--acr:light-dark(#e6f0f7,#18212c);--on:light-dark(#fff,#0d0e18)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Tema ala Murai Net: Poppins + Fredoka, kad putih berbayang, bar atas melekit. Warna tembaga untuk StensilKu. */
+:root{
+  --bg:#f6f4f2;--surface:#fff;--surface-2:#f1ece8;--line:#e6dfd9;
+  --text:#221a15;--muted:#66594f;--faint:#94877c;
+  --accent:#b5501c;--accent-ink:#fff;--accent-soft:rgba(181,80,28,.10);
+  --pad:#d43a2f;--cut:#2f6fd6;--ok:#17964a;--ok-soft:rgba(23,150,74,.12);--warn:#b98900;--warn-soft:rgba(185,137,0,.13);
+  --mica:#fbf1dc;--acr:#e8f1f6;
+  --shadow:0 8px 24px rgba(34,26,21,.07);--radius:16px;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--display:"Fredoka","Poppins",system-ui,sans-serif;
+  color-scheme:light}
+[data-theme=dark]{
+  --bg:#15100d;--surface:#1e1814;--surface-2:#271f1a;--line:#3a2e26;
+  --text:#f1e9e3;--muted:#b3a497;--faint:#7f7166;
+  --accent:#ff9558;--accent-ink:#1f0f05;--accent-soft:rgba(255,149,88,.14);
+  --pad:#ff6257;--cut:#6ea2ff;--ok:#40dc60;--ok-soft:rgba(64,220,96,.14);--warn:#ffbe28;--warn-soft:rgba(255,190,40,.14);
+  --mica:#2b241a;--acr:#18222b;--shadow:0 10px 30px rgba(0,0,0,.30);color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+[hidden],.hid{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p{margin:0}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1240px,100% - 32px);margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-header{border-bottom:1px solid var(--line)}
-header .in{max-width:1240px;margin:0 auto;padding:18px 16px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
-header h1{font-size:clamp(32px,5vw,44px)}
-header p{margin:0;color:var(--mute);font-size:15px}
-</style>
-<header><div class="in"><h1>StensilKu</h1><p>KiCad → stensil mika, tapak dan locator perspeks untuk RDWorks</p></div></header>
 
-<style>
-main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){main{grid-template-columns:380px minmax(0,1fr)}#view{position:sticky;top:12px;align-self:start;order:2}#ctl{order:1}}
-#view{display:flex;flex-direction:column;gap:10px}
-.tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs button{border:1px solid var(--line);background:none;border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:500}
-.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
-#stage{position:relative;border:1px solid var(--line);border-radius:12px;background:repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,var(--panel) 0 23px,var(--line) 23px 24px);height:min(62vh,600px);min-height:320px;overflow:hidden;touch-action:none;cursor:grab}
-@media(max-width:600px){#stage{height:48vh}}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;color:inherit;text-decoration:none}
+.brand svg{width:32px;height:32px;border-radius:8px;flex:none}
+.wordmark{font:700 25px/1 var(--display)}
+.badge{font:600 12px/1 var(--font);letter-spacing:.1em;color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:3px 6px}
+.tools{margin-left:auto;display:flex;gap:6px}
+.chip{display:grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero{padding:26px 0 8px;background:radial-gradient(900px 280px at 12% 0%,var(--accent-soft),transparent 70%)}
+.hero h1{font:700 clamp(32px,5vw,46px)/1.05 var(--display)}
+.lead{margin-top:8px;color:var(--muted);font-size:16px;max-width:720px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:13px;margin-bottom:12px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+
+main{padding:18px 0 10px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){main{grid-template-columns:380px minmax(0,1fr)}#view{position:sticky;top:76px;align-self:start;order:2}#ctl{order:1}}
+#view{display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600;font-size:14.5px}
+.tabs button:hover{border-color:var(--accent);color:var(--accent)}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#stage{position:relative;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,var(--surface-2) 0 23px,var(--line) 23px 24px);height:min(62vh,600px);min-height:320px;overflow:hidden;touch-action:none;cursor:grab}
+@media(max-width:600px){#stage{height:48vh}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs button{padding:8px 4px;font-size:13.5px}}
 #svg{width:100%;height:100%;display:block}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
-.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:20px;cursor:pointer}
+.zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
 .zoom button.fit{font-size:13px;font-weight:600}
-#sample{position:absolute;left:10px;bottom:10px;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--mute)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
-.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.stats div{border-top:2px solid var(--ink);padding-top:6px}
-.stats b{display:block;font:600 24px/1.1 Spectral,Georgia,serif}
-.stats span{font-size:13px;color:var(--mute)}
-#warn{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-#warn li{border-left:3px solid var(--warn);padding:4px 10px;font-size:14px;background:var(--panel)}
-#warn li.ok{border-color:var(--ok)}
+#sample{position:absolute;left:10px;bottom:10px;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}@media(max-width:600px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px 12px}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow)}
+.stat b{display:block;font:600 clamp(19px,5vw,26px)/1.15 var(--display);white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+#warn{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+#warn li{padding:10px 14px;font-size:14px;border-radius:12px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+#warn li.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+
+#ctl{display:flex;flex-direction:column;gap:14px}
+fieldset{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 18px;margin:0;display:grid;gap:12px}
+legend{float:left;width:100%;padding:0;margin-bottom:2px;font:600 20px/1.2 var(--display);display:flex;align-items:center;gap:10px}
+legend::before{content:attr(data-n);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:600 15px/1 var(--display)}
+legend small{font:500 13px var(--font);color:var(--faint)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center}
+.row label{font-size:14.5px}
+.row label small{display:block;color:var(--faint);font-size:12.5px;line-height:1.3}
+input[type=number],input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+input:focus,select:focus{border-color:var(--accent)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14.5px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--accent)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+.seg label{text-align:center;padding:8px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);min-height:40px;display:grid;place-items:center}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.seg label:has(input:focus-visible){outline:2px solid var(--accent)}
+#drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;display:block;background:var(--surface-2)}
+#drop.over,#drop:hover{border-color:var(--accent);background:var(--accent-soft)}
+#drop b{color:var(--accent);font-family:var(--display);font-size:17px;font-weight:600}
+#drop span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+#fileIn{position:absolute;width:1px;height:1px;opacity:0}
+#files{display:flex;flex-direction:column;gap:8px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 124px 44px;gap:8px;align-items:center;font-size:14px}
+.f .n{overflow-wrap:anywhere;font-weight:600}
+.f .n small{display:block;color:var(--faint);font-weight:400}
+.f button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-size:18px}
+.f button:hover{border-color:var(--pad);color:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08);color:var(--accent-ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+#msg{font-size:13.5px;color:var(--muted)}
+details{font-size:14px;color:var(--muted);background:var(--surface-2);border-radius:12px;padding:0 14px}
+details summary{cursor:pointer;color:var(--text);font-weight:600;padding:10px 0;list-style:none;display:flex;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--accent);font:600 20px/1 var(--display)}
+details[open] summary::after{content:"\2212"}
+details ol,details ul{padding-left:20px;margin:0 0 12px}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding:20px 0 28px;color:var(--faint);font-size:13.5px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
-<main>
+<script>
+(function(){var t=null;try{t=localStorage.getItem('stensilku.theme')}catch(e){}
+if(t!=='dark'&&t!=='light')t=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+document.documentElement.setAttribute('data-theme',t)})();
+</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M120 136h272a24 24 0 0 1 24 24v192a24 24 0 0 1-24 24H120a24 24 0 0 1-24-24V160a24 24 0 0 1 24-24ZM150 186v40h40v-40ZM236 186v40h40v-40ZM322 186v40h40v-40ZM150 286v40h40v-40ZM236 286v40h40v-40ZM322 286v40h40v-40Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
+
+<main class="wrap">
 <section id="view" aria-label="Pratonton">
   <div class="tabs" role="tablist">
     <button role="tab" data-v="stensil" aria-selected="true">Stensil</button>
@@ -66,58 +141,23 @@ main{max-width:1240px;margin:0 auto;padding:16px;display:grid;gap:20px;grid-temp
   </div>
   <div class="legend">
     <span><i style="background:var(--pad)"></i>Pad (Scan)</span>
-    <span><i style="background:var(--acc)"></i>Potong (Cut)</span>
+    <span><i style="background:var(--cut)"></i>Potong (Cut)</span>
     <span><i style="background:var(--ok)"></i>Rujukan PCB</span>
     <span><i style="background:var(--warn)"></i>Pad dihadkan</span>
-    <span><i style="border:1.5px dashed var(--mute)"></i>Saiz pad asal</span>
+    <span><i style="border:1.5px dashed var(--muted)"></i>Saiz pad asal</span>
   </div>
   <div class="stats">
-    <div><b id="sPcb">–</b><span>Saiz PCB (mm)</span></div>
-    <div><b id="sPlate">–</b><span>Saiz plat (mm)</span></div>
-    <div><b id="sPads">–</b><span>Bilangan pad</span></div>
-    <div><b id="sLim">–</b><span>Pad dihadkan</span></div>
+    <div class="stat"><b id="sPcb">–</b><span>Saiz PCB (mm)</span></div>
+    <div class="stat"><b id="sPlate">–</b><span>Saiz plat (mm)</span></div>
+    <div class="stat"><b id="sPads">–</b><span>Bilangan pad</span></div>
+    <div class="stat"><b id="sLim">–</b><span>Pad dihadkan</span></div>
   </div>
   <ul id="warn"></ul>
 </section>
 
-<style>
-#ctl{display:flex;flex-direction:column;gap:14px}
-fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;display:grid;gap:12px}
-legend{font:600 20px/1.1 Spectral,Georgia,serif;padding:0 6px}
-legend small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center}
-.row label{font-size:15px}
-.row label small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
-input[type=number],input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
-.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px;cursor:pointer}
-.chk input{width:22px;height:22px;accent-color:var(--acc)}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg label{text-align:center;padding:10px;cursor:pointer;font-size:15px;min-height:44px}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:var(--acc);color:var(--on)}
-.seg label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:-3px}
-#drop{border:2px dashed var(--line);border-radius:10px;padding:16px;text-align:center;cursor:pointer;display:block}
-#drop.over{border-color:var(--acc);background:var(--panel)}
-#drop b{color:var(--acc)}
-#drop span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
-#fileIn{position:absolute;width:1px;height:1px;opacity:0}
-#files{display:flex;flex-direction:column;gap:8px}
-.f{display:grid;grid-template-columns:minmax(0,1fr) 130px 44px;gap:8px;align-items:center;font-size:14px}
-.f .n{overflow-wrap:anywhere}
-.f .n small{display:block;color:var(--mute)}
-.f button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;cursor:pointer;font-size:18px}
-.btn{min-height:48px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:var(--on);font-weight:600;cursor:pointer;padding:10px 16px}
-.btn.ghost{background:none;color:var(--acc)}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-#msg{font-size:14px;color:var(--mute);margin:0}
-details{font-size:14px;color:var(--mute)}
-details summary{cursor:pointer;color:var(--ink);font-weight:500;min-height:32px}
-details ol,details ul{padding-left:20px;margin:6px 0}
-.hid{display:none!important}
-</style>
 <section id="ctl" aria-label="Tetapan">
   <fieldset>
-    <legend>1. Import PCB</legend>
+    <legend data-n="1">Import PCB</legend>
     <label id="drop" for="fileIn"><b>Pilih atau seret fail .kicad_pcb</b><span>Atau fail DXF F.Paste dan Edge.Cuts yang dieksport dari KiCad</span></label>
     <input type="file" id="fileIn" accept=".kicad_pcb,.dxf" multiple>
     <div id="files"></div>
@@ -127,7 +167,7 @@ details ol,details ul{padding-left:20px;margin:6px 0}
   </fieldset>
 
   <fieldset>
-    <legend>2. Kecilkan pad</legend>
+    <legend data-n="2">Kecilkan pad</legend>
     <div class="seg" role="radiogroup" aria-label="Cara kecilkan">
       <label><input type="radio" name="sm" id="smMm" value="mm" checked> Ikut jarak (mm)</label>
       <label><input type="radio" name="sm" id="smPct" value="pct"> Ikut peratus</label>
@@ -139,7 +179,7 @@ details ol,details ul{padding-left:20px;margin:6px 0}
   </fieldset>
 
   <fieldset>
-    <legend>3. Saiz stensil <small>ikut Edge.Cuts</small></legend>
+    <legend data-n="3">Saiz stensil <small>ikut Edge.Cuts</small></legend>
     <div class="seg" role="radiogroup" aria-label="Saiz plat">
       <label><input type="radio" name="sz" id="szMargin" value="margin" checked> PCB + margin</label>
       <label><input type="radio" name="sz" id="szFixed" value="fixed"> Saiz tetap</label>
@@ -152,7 +192,7 @@ details ol,details ul{padding-left:20px;margin:6px 0}
   </fieldset>
 
   <fieldset>
-    <legend>4. Tapak &amp; locator <small>perspeks</small></legend>
+    <legend data-n="4">Tapak &amp; locator <small>perspeks</small></legend>
     <label class="chk"><input type="checkbox" id="holes" checked> Lubang penjajaran (4 bucu)</label>
     <div class="row"><label for="holeD">Diameter lubang<small>mm, 3.2 untuk pin/skru M3</small></label><input type="number" id="holeD" value="3.2" step="0.1" min="0.5"></div>
     <div class="row"><label for="holeInset">Jarak lubang dari tepi (mm)</label><input type="number" id="holeInset" value="6" step="0.5" min="1"></div>
@@ -166,14 +206,15 @@ details ol,details ul{padding-left:20px;margin:6px 0}
   </fieldset>
 
   <fieldset>
-    <legend>5. Export</legend>
+    <legend data-n="5">Export</legend>
     <div class="row"><label for="pname">Nama projek</label><input type="text" id="pname" value="stensil" autocomplete="off"></div>
-    <div class="btns"><button class="btn" id="dl">Muat turun ZIP (4 DXF)</button><button class="btn ghost" id="demo">Muat contoh</button></div>
+    <div class="btns"><button class="btn primary" id="dl">Muat turun ZIP (4 DXF)</button><button class="btn" id="demo">Muat contoh</button></div>
     <p id="msg">ZIP mengandungi stensil, tapak, locator, semua-dalam-satu dan BACA.txt.</p>
-    <details><summary>Tetapan layer RDWorks</summary><ul><li><b style="color:var(--pad)">Merah · PAD_SCAN</b> → Scan (stensil mika)</li><li><b style="color:var(--acc)">Biru · POTONG</b> → Cut (bingkai, lubang, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
+    <details><summary>Tetapan layer RDWorks</summary><ul><li><b style="color:var(--pad)">Merah · PAD_SCAN</b> → Scan (stensil mika)</li><li><b style="color:var(--cut)">Biru · POTONG</b> → Cut (bingkai, lubang, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
   </fieldset>
 </section>
 </main>
+<footer class="foot"><div class="wrap"><span>StensilKu &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1070,12 +1111,12 @@ function draw(){
   const r=result,C=n=>'var('+n+')';
   const stroke={'vector-effect':'non-scaling-stroke'};
   const holesD=r.holes.map(h=>`M${h.x+h.r} ${h.y}a${h.r} ${h.r} 0 1 0 ${-2*h.r} 0a${h.r} ${h.r} 0 1 0 ${2*h.r} 0Z`).join('');
-  const plate=(fill,extra)=>el('path',Object.assign({d:d(r.frame)+(extra||'')+holesD,fill,'fill-rule':'evenodd',stroke:C('--acc'),'stroke-width':1.5},stroke),g);
+  const plate=(fill,extra)=>el('path',Object.assign({d:d(r.frame)+(extra||'')+holesD,fill,'fill-rule':'evenodd',stroke:C('--cut'),'stroke-width':1.5},stroke),g);
   const ref=()=>r.outline&&el('path',Object.assign({d:d(r.outline),fill:'none',stroke:C('--ok'),'stroke-width':1.2,'stroke-dasharray':'5 4'},stroke),g);
   const pads=(op)=>{
     const norm=[],lim=[],orig=[];
     r.pads.forEach(p=>{(p.flag?lim:norm).push(p.paths.map(d).join(''));orig.push(p.orig.map(d).join(''))});
-    if($('showOrig').checked&&op===1)el('path',Object.assign({d:orig.join(''),fill:'none',stroke:C('--mute'),'stroke-width':0.8,'stroke-dasharray':'2 2'},stroke),g);
+    if($('showOrig').checked&&op===1)el('path',Object.assign({d:orig.join(''),fill:'none',stroke:C('--muted'),'stroke-width':0.8,'stroke-dasharray':'2 2'},stroke),g);
     el('path',{d:norm.join(''),fill:C('--pad'),'fill-rule':'evenodd',opacity:op},g);
     if(lim.length)el('path',{d:lim.join(''),fill:C('--warn'),'fill-rule':'evenodd',opacity:op},g);
   };
@@ -1084,7 +1125,7 @@ function draw(){
   else if(view==='locator'){plate(C('--acr'),r.pocket?d(r.pocket):'')}
   else{
     plate(C('--acr'));
-    if(r.pocket)el('path',Object.assign({d:d(r.pocket),fill:'none',stroke:C('--acc'),'stroke-width':1},stroke),g);
+    if(r.pocket)el('path',Object.assign({d:d(r.pocket),fill:'none',stroke:C('--cut'),'stroke-width':1},stroke),g);
     if(r.outline)el('path',Object.assign({d:d(r.outline),fill:'#1f6b3a',opacity:.55,stroke:C('--ok'),'stroke-width':1},stroke),g);
     pads(0.9);
   }
@@ -1171,6 +1212,7 @@ $('demo').onclick=loadDemo;
 document.querySelectorAll('#ctl input:not([type=file]),#ctl select').forEach(e=>{e.addEventListener('input',()=>rebuild(e.id==='units'||e.id==='mirror'||e.name==='sz'));e.addEventListener('change',()=>rebuild(e.name==='sz'))});
 $('showOrig').addEventListener('change',draw);
 
+$('theme').onclick=()=>{const r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('stensilku.theme',t)}catch(e){}draw()};
 load();toggles();
 if(window.ClipperLib)loadDemo();else{msg('Pustaka geometri gagal dimuatkan. Semak sambungan internet dan muat semula.')}
 }
