@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.0 — 2026-12-21
+- Window-pane: pad besar (lalai ≥ 2 mm) dipecahkan kepada grid petak ikut liputan % (lalai 60%) dan saiz petak.
+- Panel: susun N × M salinan PCB dengan jarak boleh diubah dalam satu stensil, tapak dan locator.
+- Corak ujian kalibrasi (tab Ujian): pad 0.2–1.0 mm segi empat dan bulat, pin pic halus 0.4–0.8 mm, ujian kerf 10 mm, dengan label ukiran.
+
 ## v1.9.0 — 2026-12-21
 - Pilih plat untuk dimuat turun (stensil, tapak, locator, semua-dalam-satu) dengan butang pantas Mika / Perspeks / Semua.
 - Jika hanya satu fail dipilih, ia dimuat turun terus tanpa ZIP.

@@ -64,7 +64,7 @@ main{padding:18px 0 10px;display:grid;gap:20px;grid-template-columns:minmax(0,1f
 .tabs button:hover{border-color:var(--accent);color:var(--accent)}
 .tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 #stage{position:relative;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,var(--surface-2) 0 23px,var(--line) 23px 24px);height:min(62vh,600px);min-height:320px;overflow:hidden;touch-action:none;cursor:grab}
-@media(max-width:600px){#stage{height:48vh}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs button{padding:8px 4px;font-size:13.5px}}
+@media(max-width:600px){#stage{height:48vh}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tabs button{padding:8px 4px;font-size:13.5px}}
 #svg{width:100%;height:100%;display:block}
 .zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:20px;cursor:pointer;box-shadow:var(--shadow)}
@@ -129,6 +129,7 @@ label.btn:has(+ .vh:focus-visible),label.btn:focus-visible{outline:2px solid var
 .gch{font-weight:600;font-size:14px;margin-top:6px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .g3 label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}.g3 input{color:var(--text)}
+.lead2{font-size:14px;color:var(--muted)}.tlist{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);display:grid;gap:6px}.tlist b{color:var(--text)}
 #drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;display:block;background:var(--surface-2)}
 #drop.over,#drop:hover{border-color:var(--accent);background:var(--accent-soft)}
 #drop b{color:var(--accent);font-family:var(--display);font-size:17px;font-weight:600}
@@ -169,7 +170,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.9.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.0.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
 
 <main class="wrap">
@@ -179,6 +180,7 @@ document.documentElement.setAttribute('data-theme',t)})();
     <button role="tab" data-v="tapak" aria-selected="false">Tapak</button>
     <button role="tab" data-v="locator" aria-selected="false">Locator</button>
     <button role="tab" data-v="lapis" aria-selected="false">Susunan</button>
+    <button role="tab" data-v="ujian" aria-selected="false">Ujian</button>
   </div>
   <div id="stage">
     <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -225,6 +227,13 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="row"><label for="minOpen">Bukaan minimum<small>pad tidak dikecilkan melebihi ini</small></label><input type="number" id="minOpen" value="0.2" step="0.05" min="0"></div>
     <label class="chk"><input type="checkbox" id="showOrig" checked> Tunjuk saiz pad asal</label>
     <div class="exbox">
+      <b>Window-pane untuk pad besar</b>
+      <p>Pad besar (cth pad tengah QFN, pad haba) dipecahkan kepada grid petak supaya paste tidak berlebihan dan cip tidak terapung.</p>
+      <label class="chk"><input type="checkbox" id="wpOn" checked><span>Aktifkan window-pane</span></label>
+      <div class="g3"><label>Pad ≥ mm<input type="number" id="wpMin" value="2" min="0.5" step="0.1"></label><label>Liputan %<input type="number" id="wpCov" value="60" min="20" max="90" step="5"></label><label>Saiz petak mm<input type="number" id="wpCell" value="1.2" min="0.4" step="0.1"></label></div>
+      <p id="wpInfo" class="exinfo"></p>
+    </div>
+    <div class="exbox">
       <b>Buang pad yang tidak perlu</b>
       <p>Klik pad pada pratonton untuk buang atau pulihkan.</p>
       <div class="row"><label for="exRefs">Abaikan komponen<small>rujukan KiCad, cth: J1, TP*</small></label><input type="text" id="exRefs" placeholder="J1, TP*" autocomplete="off"></div>
@@ -260,6 +269,12 @@ document.documentElement.setAttribute('data-theme',t)})();
         <label class="cc bl"><input type="checkbox" id="cBL" checked><span>Bawah kiri</span></label>
         <label class="cc br"><input type="checkbox" id="cBR" checked><span>Bawah kanan</span></label>
       </div>
+    </div>
+    <div class="exbox">
+      <b>Panel: berbilang PCB</b>
+      <p>Susun beberapa salinan PCB dalam satu stensil, tapak dan locator. Pad yang dibuang dengan klik berlaku pada semua salinan.</p>
+      <div class="g3"><label>Lajur<input type="number" id="pCols" value="1" min="1" max="20" step="1"></label><label>Baris<input type="number" id="pRows" value="1" min="1" max="20" step="1"></label><label>Jarak mm<input type="number" id="pGap" value="5" min="0" step="0.5"></label></div>
+      <p id="panelInfo" class="exinfo"></p>
     </div>
     <label class="chk"><input type="checkbox" id="refStencil"> Garisan rujukan PCB pada stensil</label>
   </fieldset>
@@ -326,10 +341,20 @@ document.documentElement.setAttribute('data-theme',t)})();
     </div>
     <details><summary>Tetapan layer RDWorks</summary><ul><li><b style="color:var(--pad)">Merah · PAD_SCAN</b> → Scan (stensil mika)</li><li><b style="color:var(--cut)">Biru · POTONG</b> → Cut (bingkai, lubang, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
   </fieldset>
+  <fieldset>
+    <legend data-n="6">Corak ujian</legend>
+    <p class="lead2">Potong sekali pada mika untuk mencari tetapan terbaik mesin anda, sebelum membuat stensil sebenar.</p>
+    <ul class="tlist">
+      <li><b>Saiz pad:</b> segi empat dan bulat 0.2 hingga 1.0 mm. Pilih saiz terkecil yang tembus bersih sebagai <i>bukaan minimum</i>.</li>
+      <li><b>Pic halus:</b> 10 pin pada pic 0.4, 0.5, 0.65 dan 0.8 mm. Jika jambatan antara pin terbakar, besarkan <i>Kecilkan setiap sisi</i>.</li>
+      <li><b>Ujian kerf:</b> segi empat dan bulatan 10 mm. Ukur lubang dan kepingan: kerf = lubang − kepingan ÷ 2.</li>
+    </ul>
+    <div class="btns"><button type="button" class="btn" id="tpView">Lihat corak ujian</button><button type="button" class="btn primary" id="tpDl">Muat turun corak ujian</button></div>
+  </fieldset>
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v1.9.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v2.0.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -682,8 +707,24 @@ var SK = (function () {
           out = g.map(function (p) { return p.map(function (q) { return { X: Math.round(cx2 + (q.X - cx2) * 0.5), Y: Math.round(cy2 + (q.Y - cy2) * 0.5) }; }); });
         }
       }
+      var wp = false;
+      if (opt.wp && opt.wp.on && !(g.meta && g.meta.pip) && out.length) {
+        var ob = bboxC(out), ow = ob[2] - ob[0], oh = ob[3] - ob[1];
+        if (Math.min(ow, oh) >= opt.wp.min) {
+          var cell = Math.max(0.3, opt.wp.cell), nx = Math.max(2, Math.round(ow / cell)), ny = Math.max(2, Math.round(oh / cell));
+          var sq = Math.sqrt(Math.max(0.1, Math.min(0.95, opt.wp.cov / 100))), pw = ow / nx, ph = oh / ny, rects = [];
+          for (var ix = 0; ix < nx; ix++) for (var iy = 0; iy < ny; iy++) {
+            var ccx = ob[0] + pw * (ix + 0.5), ccy = ob[1] + ph * (iy + 0.5), hx = pw * sq / 2, hy = ph * sq / 2;
+            rects.push(toC([[ccx - hx, ccy - hy], [ccx + hx, ccy - hy], [ccx + hx, ccy + hy], [ccx - hx, ccy + hy]]));
+          }
+          var ci = new ClipperLib.Clipper(), sol = new ClipperLib.Paths();
+          ci.AddPaths(rects, ClipperLib.PolyType.ptSubject, true); ci.AddPaths(out, ClipperLib.PolyType.ptClip, true);
+          ci.Execute(ClipperLib.ClipType.ctIntersection, sol, ClipperLib.PolyFillType.pftNonZero, ClipperLib.PolyFillType.pftNonZero);
+          if (sol.length) { out = sol; wp = true; }
+        }
+      }
       if (flag === 1) limited++;
-      res.push({ paths: out.map(fromC), orig: g.map(fromC), flag: flag, w: w, h: h, meta: g.meta || null,
+      res.push({ paths: out.map(fromC), orig: g.map(fromC), flag: flag, wp: wp, w: w, h: h, meta: g.meta || null,
         key: ((b[0] + b[2]) / 2).toFixed(2) + ',' + ((b[1] + b[3]) / 2).toFixed(2) });
     });
     return { pads: res, limited: limited, lost: lost };
@@ -728,7 +769,7 @@ var SK = (function () {
     if (!board) board = padBox;
     if (!outline && edgeGroups.length) outline = [[board[0], board[1]], [board[2], board[1]], [board[2], board[3]], [board[0], board[3]]];
 
-    var sh = shrinkPads(P.pads, { mode: st.shrinkMode, amount: st.shrink, minOpen: st.minOpen, pipGrow: st.pipGrow || 0 });
+    var sh = shrinkPads(P.pads, { mode: st.shrinkMode, amount: st.shrink, minOpen: st.minOpen, pipGrow: st.pipGrow || 0, wp: st.wp });
     var pads = sh.pads, ex = st.exclude || null, nEx = 0;
     var nPip = 0;
     pads.forEach(function (pd) {
@@ -746,18 +787,28 @@ var SK = (function () {
 
     var bw = board[2] - board[0], bh = board[3] - board[1];
     var bcx = (board[0] + board[2]) / 2, bcy = (board[1] + board[3]) / 2;
+    var pn = st.panel || {}, cols = Math.max(1, Math.min(20, Math.round(pn.cols || 1))), rows = Math.max(1, Math.min(20, Math.round(pn.rows || 1))), gap = Math.max(0, pn.gap || 0);
+    var pw = cols * bw + (cols - 1) * gap, ph = rows * bh + (rows - 1) * gap;
     var W, H;
     if (st.sizeMode === 'fixed') { W = st.fixW; H = st.fixH; }
-    else { W = bw + 2 * st.margin; H = bh + 2 * st.margin; }
-    if (W < bw || H < bh) warnings.push('Saiz stensil lebih kecil daripada PCB.');
-    // transform: board center -> plate center; mirror optional
-    var mir = !!st.mirror;
-    function T(p) { return [(mir ? -(p[0] - bcx) : p[0] - bcx) + W / 2, (p[1] - bcy) + H / 2]; }
-    function TP(pts) { var o = pts.map(T); return mir ? o.reverse() : o; }
+    else { W = pw + 2 * st.margin; H = ph + 2 * st.margin; }
+    if (W < pw || H < ph) warnings.push(cols * rows > 1 ? 'Saiz stensil lebih kecil daripada panel PCB.' : 'Saiz stensil lebih kecil daripada PCB.');
+    // transform: board center -> its slot in the panel, panel centred on plate; mirror optional
+    var mir = !!st.mirror, px0 = W / 2 - pw / 2, py0 = H / 2 - ph / 2;
+    var slots = [];
+    for (var sj = 0; sj < rows; sj++) for (var si = 0; si < cols; si++) slots.push([px0 + bw / 2 + si * (bw + gap), py0 + bh / 2 + sj * (bh + gap)]);
+    function TPs(pts, c) { var o = pts.map(function (p) { return [(mir ? -(p[0] - bcx) : p[0] - bcx) + c[0], (p[1] - bcy) + c[1]]; }); return mir ? o.reverse() : o; }
 
-    pads.forEach(function (pd) { pd.paths = pd.paths.map(TP); pd.orig = pd.orig.map(TP); });
-    var outl = outline ? TP(outline) : null;
-    var bx0 = W / 2 - bw / 2, by0 = H / 2 - bh / 2;
+    var padsOut = [];
+    slots.forEach(function (c, si2) {
+      pads.forEach(function (pd) {
+        padsOut.push({ paths: pd.paths.map(function (q) { return TPs(q, c); }), orig: pd.orig.map(function (q) { return TPs(q, c); }),
+          flag: pd.flag, wp: pd.wp, w: pd.w, h: pd.h, meta: pd.meta, key: pd.key, cand: pd.cand, excluded: pd.excluded, copy: si2 });
+      });
+    });
+    var outlines = outline ? slots.map(function (c) { return TPs(outline, c); }) : [];
+    var outl = outlines[0] || null;
+    var bx0 = px0, by0 = py0, nWp = pads.filter(function (p) { return p.wp && !p.excluded && !p.cand; }).length;
 
     var k = st.kerf / 2;
     var frame = roundRect(-k, -k, W + k, H + k, st.cornerR + k, st.corners);
@@ -766,29 +817,33 @@ var SK = (function () {
       .map(function (p) { return { x: p[0], y: p[1], r: hr }; });
     if (!st.holes) holes = [];
     holes.forEach(function (h) {
-      if (h.x + st.holeD / 2 > bx0 - 1 && h.x - st.holeD / 2 < bx0 + bw + 1 && h.y + st.holeD / 2 > by0 - 1 && h.y - st.holeD / 2 < by0 + bh + 1) {
+      if (h.x + st.holeD / 2 > bx0 - 1 && h.x - st.holeD / 2 < bx0 + pw + 1 && h.y + st.holeD / 2 > by0 - 1 && h.y - st.holeD / 2 < by0 + ph + 1) {
         warnings.push('Lubang penjajaran bertindih dengan PCB. Besarkan margin atau kurangkan jarak lubang.');
       }
     });
     warnings = warnings.filter(function (w, i) { return warnings.indexOf(w) === i; });
 
-    var pocket = null;
-    if (outl) {
-      var cl = st.clearance - k;
-      var shapes = [toC(offsetPts(outl, cl, true))];
-      if (st.notch && st.notchR > 0) {
-        var ny = by0 + bh / 2;
-        shapes.push(toC(circlePts(bx0, ny, st.notchR - k)));
-        shapes.push(toC(circlePts(bx0 + bw, ny, st.notchR - k)));
-      }
-      var u = treeGroups(union(shapes.map(function (p) { return ClipperLib.Clipper.Orientation(p) ? p : p.slice().reverse(); })));
-      pocket = u.length ? fromC(u.sort(function (a, b) { return Math.abs(ClipperLib.Clipper.Area(b[0])) - Math.abs(ClipperLib.Clipper.Area(a[0])); })[0][0]) : null;
+    var pockets = [];
+    if (outlines.length) {
+      var cl = st.clearance - k, shapes = [];
+      outlines.forEach(function (ol, oi) {
+        shapes.push(toC(offsetPts(ol, cl, true)));
+        if (st.notch && st.notchR > 0) {
+          var c = slots[oi], ny = c[1], col = oi % cols, roomy = gap >= 2 * st.notchR + 1;
+          if (col === 0 || roomy) shapes.push(toC(circlePts(c[0] - bw / 2, ny, st.notchR - k)));
+          if (col === cols - 1 || roomy) shapes.push(toC(circlePts(c[0] + bw / 2, ny, st.notchR - k)));
+        }
+      });
+      treeGroups(union(shapes.map(function (p) { return ClipperLib.Clipper.Orientation(p) ? p : p.slice().reverse(); })))
+        .forEach(function (g) { pockets.push(fromC(g[0])); });
     }
 
     return {
-      W: W, H: H, board: { w: bw, h: bh, x0: bx0, y0: by0 }, outline: outl,
-      pads: pads, limited: pads.filter(function (p) { return p.flag === 1 && !p.excluded && !p.cand; }).length, lost: sh.lost,
-      padCount: pads.length - nEx - nCand, excluded: nEx, pip: nPip, pipCand: nCand, frame: frame, holes: holes, pocket: pocket,
+      W: W, H: H, board: { w: bw, h: bh, x0: bx0, y0: by0 }, panel: { cols: cols, rows: rows, n: cols * rows, w: pw, h: ph },
+      outline: outl, outlines: outlines, wpCount: nWp,
+      pads: padsOut, limited: pads.filter(function (p) { return p.flag === 1 && !p.excluded && !p.cand; }).length, lost: sh.lost,
+      padCount: (pads.length - nEx - nCand) * cols * rows, excluded: nEx, pip: nPip, pipCand: nCand, frame: frame, holes: holes,
+      pockets: pockets, pocket: pockets[0] || null,
       warnings: warnings
     };
   }
@@ -960,16 +1015,16 @@ var SK = (function () {
     var cut = { name: 'POTONG', color: 5, polys: [r.frame], circles: r.holes, dx: dx };
     if (which === 'stensil') {
       var ls = [{ name: 'PAD_SCAN', color: 1, polys: padPolys(r), dx: dx }, cut];
-      if (st.refStencil && r.outline) ls.push({ name: 'RUJUKAN_PCB', color: 3, polys: [r.outline], dx: dx });
+      if (st.refStencil && r.outlines.length) ls.push({ name: 'RUJUKAN_PCB', color: 3, polys: r.outlines, dx: dx });
       return ls;
     }
     if (which === 'tapak') {
       var lb = [cut];
-      if (st.refBase && r.outline) lb.push({ name: 'RUJUKAN_PCB', color: 3, polys: [r.outline], dx: dx });
+      if (st.refBase && r.outlines.length) lb.push({ name: 'RUJUKAN_PCB', color: 3, polys: r.outlines, dx: dx });
       return lb;
     }
     if (which === 'locator') {
-      return [{ name: 'POTONG', color: 5, polys: r.pocket ? [r.frame, r.pocket] : [r.frame], circles: r.holes, dx: dx }];
+      return [{ name: 'POTONG', color: 5, polys: [r.frame].concat(r.pockets || []), circles: r.holes, dx: dx }];
     }
     return [];
   }
@@ -1233,6 +1288,58 @@ var SK = (function () {
     return { layers: L, insunits: 4, boardMargin: bM, boardRatio: bR };
   }
 
+  // ---------- corak ujian kalibrasi ----------
+  // 7-segment digits drawn as thin filled bars (engrave layer)
+  var SEG = { '0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcfgd', '-': 'g' };
+  function digitText(str, x, y, h) { // x,y = bottom-left; returns polys
+    var w = h * 0.55, t = h * 0.12, o = [], cx = x;
+    function bar(x0, y0, x1, y1) { o.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); }
+    String(str).split('').forEach(function (ch) {
+      if (ch === '.') { bar(cx, y, cx + t * 1.4, y + t * 1.4); cx += t * 3; return; }
+      var sg = SEG[ch] || '', m = y + h / 2;
+      if (sg.indexOf('a') >= 0) bar(cx, y + h - t, cx + w, y + h);
+      if (sg.indexOf('g') >= 0) bar(cx, m - t / 2, cx + w, m + t / 2);
+      if (sg.indexOf('d') >= 0) bar(cx, y, cx + w, y + t);
+      if (sg.indexOf('f') >= 0) bar(cx, m, cx + t, y + h);
+      if (sg.indexOf('b') >= 0) bar(cx + w - t, m, cx + w, y + h);
+      if (sg.indexOf('e') >= 0) bar(cx, y, cx + t, m);
+      if (sg.indexOf('c') >= 0) bar(cx + w - t, y, cx + w, m);
+      cx += w + h * 0.25;
+    });
+    return o;
+  }
+  function textWidth(str, h) { var n = 0; String(str).split('').forEach(function (ch) { n += ch === '.' ? h * 0.12 * 3 : h * 0.8; }); return n; }
+  function testPattern(st) {
+    st = st || {};
+    var k = (st.kerf || 0) / 2, W = 90, H = 64, pads = [], ref = [], cuts = [], circles = [];
+    var sizes = [0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0], x0 = 10, dx = 10, th = 2.2;
+    function rect(cx, cy, w, h) { return [[cx - w / 2, cy - h / 2], [cx + w / 2, cy - h / 2], [cx + w / 2, cy + h / 2], [cx - w / 2, cy + h / 2]]; }
+    sizes.forEach(function (sz, i) {
+      var cx = x0 + i * dx;
+      pads.push(rect(cx, 54, sz, sz));                   // square
+      pads.push(circlePts(cx, 47, sz / 2));              // round
+      var lab = sz < 1 ? String(sz).replace(/^0/, '') : '1.0';
+      digitText(lab, cx - textWidth(lab, th) / 2, 40, th).forEach(function (p) { ref.push(p); });
+    });
+    // fine pitch rows: width @ pitch
+    [[0.2, 0.4], [0.25, 0.5], [0.3, 0.65], [0.4, 0.8]].forEach(function (pp, r) {
+      var y = 30 - r * 6.5, lab = String(pp[1]).replace(/^0/, '');
+      for (var j = 0; j < 10; j++) pads.push(rect(14 + j * pp[1], y, pp[0], 1.4));
+      digitText(lab, 8 - textWidth(lab, th) / 2 - 1, y - th / 2, th).forEach(function (p) { ref.push(p); });
+    });
+    // kerf test: 10 mm square + 10 mm circle cut out (no kerf compensation)
+    cuts.push(rect(62, 22, 10, 10));
+    circles.push({ x: 78, y: 22, r: 5 });
+    digitText('10', 62 - textWidth('10', th) / 2, 10, th).forEach(function (p) { ref.push(p); });
+    digitText('10', 78 - textWidth('10', th) / 2, 10, th).forEach(function (p) { ref.push(p); });
+    var frame = roundRect(-k, -k, W + k, H + k, 3 + k, { tl: false, tr: false, bl: true, br: true });
+    return {
+      W: W, H: H, sizes: sizes, frame: frame, pads: pads, ref: ref, cuts: cuts, circles: circles,
+      layers: [{ name: 'PAD_SCAN', color: 1, polys: pads }, { name: 'POTONG', color: 5, polys: [frame].concat(cuts), circles: circles },
+        { name: 'RUJUKAN_PCB', color: 3, polys: ref }]
+    };
+  }
+
   // ---------- sample KiCad-like DXF ----------
   function sampleDXF(kind) {
     var o = [];
@@ -1283,7 +1390,7 @@ var SK = (function () {
 
   return {
     parseDXF: parseDXF, extract: extract, build: build, writeDXF: writeDXF, layersFor: layersFor,
-    mergeLayers: mergeLayers, zip: zip, writeSVG: writeSVG, writePLT: writePLT, writeGCODE: writeGCODE, hatch: hatch, parseKicad: parseKicad, sampleDXF: sampleDXF, padPolys: padPolys, bboxP: bboxP, areaP: areaP
+    mergeLayers: mergeLayers, zip: zip, writeSVG: writeSVG, writePLT: writePLT, writeGCODE: writeGCODE, hatch: hatch, testPattern: testPattern, parseKicad: parseKicad, sampleDXF: sampleDXF, padPolys: padPolys, bboxP: bboxP, areaP: areaP
   };
 })();
 if (typeof module !== 'undefined') module.exports = SK;
@@ -1296,8 +1403,8 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v1.9.0';
-const KEYS = ['pSt','pTp','pLc','pAll','fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
+const VERSION = 'v2.0.0';
+const KEYS = ['wpOn','wpMin','wpCov','wpCell','pCols','pRows','pGap','pSt','pTp','pLc','pAll','fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
@@ -1310,7 +1417,7 @@ function settings(){
     sizeMode:$('szFixed').checked?'fixed':'margin',margin:num('margin',20),fixW:num('fixW',100),fixH:num('fixH',80),
     cornerR:num('cornerR',0),corners:{tl:$('cTL').checked,tr:$('cTR').checked,bl:$('cBL').checked,br:$('cBR').checked},mirror:$('mirror').checked,kerf:num('kerf',0),holes:$('holes').checked,holeD:num('holeD',3.2),
     holeInset:num('holeInset',6),asym:$('asym').checked,asymOff:num('asymOff',6),clearance:num('clearance',0.15),
-    notch:$('notch').checked,notchR:num('notchR',5),exclude,pipKeys,pipAll:$('pipAll').checked,pipRe:refRegex('pipRefs'),pipGrow:num('pipGrow',0),refStencil:$('refStencil').checked,refBase:$('refBase').checked};
+    notch:$('notch').checked,notchR:num('notchR',5),exclude,wp:{on:$('wpOn').checked,min:num('wpMin',2),cov:num('wpCov',60),cell:num('wpCell',1.2)},panel:{cols:num('pCols',1),rows:num('pRows',1),gap:num('pGap',5)},pipKeys,pipAll:$('pipAll').checked,pipRe:refRegex('pipRefs'),pipGrow:num('pipGrow',0),refStencil:$('refStencil').checked,refBase:$('refBase').checked};
 }
 function toggles(){
   $('gcBox').classList.toggle('hid',!$('fGC').checked);
@@ -1387,7 +1494,8 @@ function rebuild(fit){
     const pad=[],edge=[],re=refRegex();let refHits=0;files.forEach(f=>f._thtAdded=0);
     files.forEach(f=>{const k=unitScale(f);f.groups.forEach(g=>{if(g.role==='pad'){let dd=g.data;if(re&&dd.closed.some(c=>c.meta)){const kept=dd.closed.filter(c=>!(c.meta&&re.test(c.meta.ref)));refHits+=dd.closed.length-kept.length;dd=Object.assign({},dd,{closed:kept})}pad.push(scaleGroup(dd,k));if(f.tht&&f.tht.count&&!f._thtAdded){f._thtAdded=1;pad.push(f.tht)}}else if(g.role==='edge')edge.push(scaleGroup(g.data,k))})});
     if(!pad.length&&!edge.length){result=null;draw();stats();return}
-    try{result=SK.build(pad,edge,settings());result.refHits=refHits;result.pads.forEach(p=>{p.bb=SK.bboxP(p.orig)})}catch(e){result=null;msg('Ralat: '+e.message)}
+    const prevWH=result?result.W+'x'+result.H:'';
+    try{result=SK.build(pad,edge,settings());if(prevWH&&prevWH!==result.W+'x'+result.H&&view!=='ujian')vb=null;result.refHits=refHits;result.pads.forEach(p=>{p.bb=SK.bboxP(p.orig)})}catch(e){result=null;msg('Ralat: '+e.message)}
     if(fit)vb=null;
     draw();stats();
   },fit?0:120);
@@ -1397,8 +1505,19 @@ function rebuild(fit){
 function d(pts){return 'M'+pts.map(p=>p[0].toFixed(4)+' '+p[1].toFixed(4)).join('L')+'Z'}
 function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs){if(k==='fill'||k==='stroke')e.style[k]=attrs[k];else e.setAttribute(k,attrs[k])}parent&&parent.append(e);return e}
 function fitBox(){if(!result)return{x:0,y:0,w:100,h:80};const p=Math.max(result.W,result.H)*0.06;return{x:-p,y:-p,w:result.W+2*p,h:result.H+2*p}}
+function testPat(){return SK.testPattern({kerf:num('kerf',0)})}
+function drawTest(svg){
+  const t=testPat(),p=Math.max(t.W,t.H)*0.06;if(!vb)vb={x:-p,y:-p,w:t.W+2*p,h:t.H+2*p};
+  svg.setAttribute('viewBox',vb.x+' '+(-vb.y-vb.h)+' '+vb.w+' '+vb.h);svg.setAttribute('preserveAspectRatio','xMidYMid meet');
+  const g=el('g',{transform:'scale(1,-1)'},svg),C=n=>'var('+n+')',stroke={'vector-effect':'non-scaling-stroke'};
+  const circ=t.circles.map(h=>`M${h.x+h.r} ${h.y}a${h.r} ${h.r} 0 1 0 ${-2*h.r} 0a${h.r} ${h.r} 0 1 0 ${2*h.r} 0Z`).join('');
+  el('path',Object.assign({d:d(t.frame)+t.cuts.map(d).join('')+circ,fill:C('--mica'),'fill-rule':'evenodd',stroke:C('--cut'),'stroke-width':1.5},stroke),g);
+  el('path',{d:t.ref.map(d).join(''),fill:C('--ok')},g);
+  el('path',{d:t.pads.map(d).join(''),fill:C('--pad')},g);
+}
 function draw(){
   const svg=$('svg');svg.textContent='';
+  if(view==='ujian')return drawTest(svg);
   if(!result){svg.removeAttribute('viewBox');return}
   if(!vb)vb=fitBox();
   svg.setAttribute('viewBox',vb.x+' '+(-vb.y-vb.h)+' '+vb.w+' '+vb.h);
@@ -1408,11 +1527,11 @@ function draw(){
   const stroke={'vector-effect':'non-scaling-stroke'};
   const holesD=r.holes.map(h=>`M${h.x+h.r} ${h.y}a${h.r} ${h.r} 0 1 0 ${-2*h.r} 0a${h.r} ${h.r} 0 1 0 ${2*h.r} 0Z`).join('');
   const plate=(fill,extra)=>el('path',Object.assign({d:d(r.frame)+(extra||'')+holesD,fill,'fill-rule':'evenodd',stroke:C('--cut'),'stroke-width':1.5},stroke),g);
-  const ghost=()=>{if(!r.outline||!$('ghost').checked)return;
-    el('path',Object.assign({d:d(r.outline),fill:C('--ok'),'fill-opacity':.16,stroke:C('--ok'),'stroke-width':1,'stroke-dasharray':'4 3'},stroke),g);
+  const ghost=()=>{if(!r.outlines.length||!$('ghost').checked)return;
+    el('path',Object.assign({d:r.outlines.map(d).join(''),fill:C('--ok'),'fill-opacity':.16,stroke:C('--ok'),'stroke-width':1,'stroke-dasharray':'4 3'},stroke),g);
     const o=[];r.pads.forEach(p=>o.push(p.orig.map(d).join('')));
     el('path',{d:o.join(''),fill:C('--ok'),'fill-opacity':.35,'fill-rule':'evenodd'},g)};
-  const ref=()=>r.outline&&el('path',Object.assign({d:d(r.outline),fill:'none',stroke:C('--ok'),'stroke-width':1.2,'stroke-dasharray':'5 4'},stroke),g);
+  const ref=()=>r.outlines.length&&el('path',Object.assign({d:r.outlines.map(d).join(''),fill:'none',stroke:C('--ok'),'stroke-width':1.2,'stroke-dasharray':'5 4'},stroke),g);
   const pads=(op)=>{
     const norm=[],lim=[],orig=[];
     const exd=[],cand=[];
@@ -1425,11 +1544,11 @@ function draw(){
   };
   if(view==='stensil'){plate(C('--mica'));ghost();if($('refStencil').checked)ref();pads(1)}
   else if(view==='tapak'){plate(C('--acr'));ghost();if($('refBase').checked)ref()}
-  else if(view==='locator'){plate(C('--acr'),r.pocket?d(r.pocket):'');ghost()}
+  else if(view==='locator'){plate(C('--acr'),r.pockets.map(d).join(''));ghost()}
   else{
     plate(C('--acr'));
-    if(r.pocket)el('path',Object.assign({d:d(r.pocket),fill:'none',stroke:C('--cut'),'stroke-width':1},stroke),g);
-    if(r.outline)el('path',Object.assign({d:d(r.outline),fill:'#1f6b3a',opacity:.55,stroke:C('--ok'),'stroke-width':1},stroke),g);
+    if(r.pockets.length)el('path',Object.assign({d:r.pockets.map(d).join(''),fill:'none',stroke:C('--cut'),'stroke-width':1},stroke),g);
+    if(r.outlines.length)el('path',Object.assign({d:r.outlines.map(d).join(''),fill:'#1f6b3a',opacity:.55,stroke:C('--ok'),'stroke-width':1},stroke),g);
     pads(0.9);
   }
 }
@@ -1442,6 +1561,8 @@ function stats(){
   if(r){const c=num('clearance',0);$('pSize').textContent=(r.board.w+2*c).toFixed(2)+' × '+(r.board.h+2*c).toFixed(2)+' mm (PCB '+r.board.w.toFixed(2)+' × '+r.board.h.toFixed(2)+')'}else $('pSize').textContent='–';
   const parts=[];if(r&&r.excluded)parts.push(r.excluded+' pad dibuang dengan klik');if(r&&r.refHits)parts.push(r.refHits+' pad daripada komponen diabaikan');
   $('exInfo').textContent=parts.join(' · ');
+  $('wpInfo').textContent=r&&$('wpOn').checked?(r.wpCount?r.wpCount+' pad dipecahkan kepada grid':'Tiada pad cukup besar'):'';
+  $('panelInfo').textContent=r&&r.panel.n>1?r.panel.n+' PCB · panel '+r.panel.w.toFixed(1)+' × '+r.panel.h.toFixed(1)+' mm · plat '+r.W.toFixed(1)+' × '+r.H.toFixed(1)+' mm':'';
   $('pipInfo').textContent=r&&(r.pip||r.pipCand)?r.pip+' lubang THT diisi paste · '+r.pipCand+' lagi boleh dipilih':(r?'Tiada pad THT dalam PCB ini (hanya untuk fail .kicad_pcb).':'');$('exReset').hidden=!(r&&r.excluded);
   if(!r)return;
   const list=r.warnings.slice();
@@ -1495,7 +1616,7 @@ new ResizeObserver(()=>draw()).observe(stage);
 
 // ---- tabs ----
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-  view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
+  const was=view;view=b.dataset.v;if((was==='ujian')!==(view==='ujian'))vb=null;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
 
 // ---- export ----
 function msg(t){$('msg').textContent=t}
@@ -1506,6 +1627,8 @@ function readme(r,st){
   'Saiz plat: '+r.W.toFixed(2)+' x '+r.H.toFixed(2)+' mm',
   'Pad: '+r.pads.length+' (dihadkan '+r.limited+')',
   'Kecilkan pad: '+(st.shrinkMode==='mm'?st.shrink+' mm setiap sisi':st.shrink+' %')+', bukaan minimum '+st.minOpen+' mm',
+  (r.panel.n>1?'Panel: '+r.panel.cols+' x '+r.panel.rows+' PCB, jarak '+st.panel.gap+' mm\r\n':'')+
+  'Window-pane: '+(st.wp.on?'pad >= '+st.wp.min+' mm, liputan '+st.wp.cov+'%, petak '+st.wp.cell+' mm ('+r.wpCount+' pad)':'tidak'),
   'Lubang: '+(st.holes?st.holeD+' mm, '+st.holeInset+' mm dari tepi'+(st.asym?', satu dianjak '+st.asymOff+' mm':''):'tiada'),
   'Kelegaan poket: '+st.clearance+' mm, kerf: '+st.kerf+' mm'+(st.mirror?', DICERMIN':''),'',
   'Layer / warna:','  Merah  PAD_SCAN    -> Scan (stensil mika)   [PLT: pen 1]','  Biru   POTONG      -> Cut                   [PLT: pen 2]','  Hijau  RUJUKAN_PCB -> Scan ringan atau padam [PLT: pen 3]','',
@@ -1559,6 +1682,21 @@ document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{
   const q=b.dataset.q;$('pSt').checked=q!=='perspek';$('pTp').checked=q!=='mika';$('pLc').checked=q!=='mika';$('pAll').checked=q==='semua';save();
   msg(q==='mika'?'Dipilih: stensil mika sahaja.':q==='perspek'?'Dipilih: tapak dan locator perspeks sahaja.':'Dipilih: semua plat.');
 });
+$('tpView').onclick=()=>{document.querySelector('.tabs button[data-v=ujian]').click();$('view').scrollIntoView({behavior:'smooth',block:'start'})};
+$('tpDl').onclick=async()=>{
+  const t=testPat(),files=[],n='corak-ujian';
+  const fmts=[['dxf',$('fDXF').checked,SK.writeDXF],['svg',$('fSVG').checked,SK.writeSVG],['plt',$('fPLT').checked,SK.writePLT]].filter(x=>x[1]);
+  fmts.forEach(([ext,,fn])=>files.push({name:n+'.'+ext,text:fn(t.layers)}));
+  if($('fGC').checked)files.push({name:n+'.gcode',text:SK.writeGCODE(t.layers,{smax:num('gcSmax',1000),mode:$('gcMode').value,
+    pad:{p:num('gcPadP',40),f:num('gcPadF',1500),iv:num('gcPadIv',0.1),passes:num('gcPadN',1),outline:$('gcPadOut').checked},
+    cut:{p:num('gcMicaP',80),f:num('gcMicaF',600),passes:num('gcMicaN',1)},ref:{on:true,p:15,f:2000},title:'StensilKu '+VERSION+' - corak ujian'})});
+  if(!files.length){msg('Pilih sekurang-kurangnya satu format fail.');return}
+  files.push({name:'BACA.txt',text:['StensilKu '+VERSION+' — corak ujian','','Plat 90 x 64 mm, filem mika. Pad TIDAK dikecilkan: saiz sebenar seperti dilabel.',
+    'Baris atas: pad segi empat 0.2-1.0 mm. Baris kedua: pad bulat. Label hijau = saiz (mm).','Kiri bawah: 10 pin pada pic 0.4 / 0.5 / 0.65 / 0.8 mm (lebar 0.2 / 0.25 / 0.3 / 0.4 mm).',
+    'Kanan bawah: segi empat dan bulatan 10 mm untuk ujian kerf. kerf = (lubang - kepingan) / 2.','',
+    'Merah PAD_SCAN -> Scan | Biru POTONG -> Cut | Hijau RUJUKAN_PCB -> Scan ringan (label)'].join('\r\n')+'\r\n'});
+  await saveFile(n+'.zip',new Blob([SK.zip(files)],{type:'application/zip'}));
+};
 $('setOut').onclick=()=>{
   const o={};KEYS.forEach(k=>o[k]=val(k));
   const data={app:'StensilKu',version:VERSION,saved:today(),settings:o,exclude:[...exclude],pipKeys:[...pipKeys]};
