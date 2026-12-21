@@ -1,8 +1,7 @@
 {
-  "version": "v2.1.0",
+  "version": "v2.1.1",
   "date": "2026-12-21",
   "notes": [
-    "Cetak PDF skala 1:1 untuk semak atas PCB",
-    "Senarai projek terkini dalam pelayar"
+    "Tajuk kad kini dalam kad pada telefon (iPhone)"
   ]
 }

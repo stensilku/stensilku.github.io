@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.1.1 — 2026-12-21
+- Betulkan paparan telefon: tajuk setiap bahagian kini berada di dalam kad (sebelum ini terkeluar di Safari iPhone).
+- Kotak pilihan di sebelah label lebih lebar supaya teks tidak terpotong.
+
 ## v2.1.0 — 2026-12-21
 - Cetak 1:1 (PDF): satu halaman setiap plat yang dipilih, saiz kertas A4/A3/Letter, pilihan hitam putih, dan pembaris 50 mm untuk semak skala cetakan.
 - Projek terkini: 8 projek terakhir disimpan dalam pelayar (fail PCB, peranan layer, tetapan, pad dibuang, pin-in-paste). Klik Buka untuk sambung kerja.

@@ -82,11 +82,11 @@ main{padding:18px 0 10px;display:grid;gap:20px;grid-template-columns:minmax(0,1f
 #warn li.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
 
 #ctl{display:flex;flex-direction:column;gap:14px}
-fieldset{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 18px;margin:0;display:grid;gap:12px}
-legend{float:left;width:100%;padding:0;margin-bottom:2px;font:600 20px/1.2 var(--display);display:flex;align-items:center;gap:10px}
-legend::before{content:attr(data-n);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:600 15px/1 var(--display)}
-legend small{font:500 13px var(--font);color:var(--faint)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px 18px;margin:0;display:grid;gap:12px}
+.ct{margin:0 0 2px;padding:0;font:600 20px/1.2 var(--display);display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.ct::before{content:attr(data-n);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font:600 15px/1 var(--display)}
+.ct small{font:500 13px var(--font);color:var(--faint)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%);gap:10px;align-items:center}
 .row label{font-size:14.5px}
 .row label small{display:block;color:var(--faint);font-size:12.5px;line-height:1.3}
 input[type=number],input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
@@ -179,7 +179,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.1.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.1.1</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
 
 <main class="wrap">
@@ -215,8 +215,8 @@ document.documentElement.setAttribute('data-theme',t)})();
 </section>
 
 <section id="ctl" aria-label="Tetapan">
-  <fieldset>
-    <legend data-n="1">Import PCB</legend>
+  <section class="card">
+    <h2 class="ct" data-n="1">Import PCB</h2>
     <label id="drop" for="fileIn"><b>Pilih atau seret fail .kicad_pcb</b><span>Atau fail DXF F.Paste dan Edge.Cuts yang dieksport dari KiCad</span></label>
     <input type="file" id="fileIn" accept=".kicad_pcb,.dxf" multiple>
     <div id="files"></div>
@@ -225,13 +225,13 @@ document.documentElement.setAttribute('data-theme',t)})();
       <ul id="recent"></ul>
       <p class="rnote">Disimpan dalam pelayar ini sahaja, bersama tetapannya.</p>
     </div>
-    <div class="row"><label for="units">Unit fail DXF<small>tidak digunakan untuk .kicad_pcb</small></label><select id="units"><option value="auto">Auto (mm)</option><option value="mm">mm</option><option value="in">inci</option></select></div>
+    <div class="row"><label for="units">Unit fail DXF<small>Auto = mm; tidak digunakan untuk .kicad_pcb</small></label><select id="units"><option value="auto">Auto</option><option value="mm">mm</option><option value="in">inci</option></select></div>
     <label class="chk"><input type="checkbox" id="mirror"> Cermin (untuk B.Paste)</label>
     <details><summary>Fail yang disokong</summary><ul><li><b>.kicad_pcb</b> (KiCad 6–9): pad F.Paste, B.Paste dan Edge.Cuts dibaca terus, termasuk margin solder paste dalam KiCad. Untuk sisi bawah, pilih B.Paste sebagai Pad.</li><li><b>DXF</b>: File → Plot, format DXF, unit mm, layer F.Paste dan Edge.Cuts. Import kedua-dua fail.</li></ul></details>
-  </fieldset>
+  </section>
 
-  <fieldset>
-    <legend data-n="2">Kecilkan pad</legend>
+  <section class="card">
+    <h2 class="ct" data-n="2">Kecilkan pad</h2>
     <div class="seg" role="radiogroup" aria-label="Cara kecilkan">
       <label><input type="radio" name="sm" id="smMm" value="mm" checked> Ikut jarak (mm)</label>
       <label><input type="radio" name="sm" id="smPct" value="pct"> Ikut peratus</label>
@@ -262,10 +262,10 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="row"><label for="pipGrow">Besarkan bukaan<small>mm setiap sisi, dari saiz pad</small></label><input type="number" id="pipGrow" value="0.1" step="0.05" min="0" max="1"></div>
       <p id="pipInfo" class="exinfo"></p>
     </div>
-  </fieldset>
+  </section>
 
-  <fieldset>
-    <legend data-n="3">Saiz stensil <small>ikut Edge.Cuts</small></legend>
+  <section class="card">
+    <h2 class="ct" data-n="3">Saiz stensil <small>ikut Edge.Cuts</small></h2>
     <div class="seg" role="radiogroup" aria-label="Saiz plat">
       <label><input type="radio" name="sz" id="szMargin" value="margin" checked> PCB + margin</label>
       <label><input type="radio" name="sz" id="szFixed" value="fixed"> Saiz tetap</label>
@@ -291,10 +291,10 @@ document.documentElement.setAttribute('data-theme',t)})();
       <p id="panelInfo" class="exinfo"></p>
     </div>
     <label class="chk"><input type="checkbox" id="refStencil"> Garisan rujukan PCB pada stensil</label>
-  </fieldset>
+  </section>
 
-  <fieldset>
-    <legend data-n="4">Tapak &amp; locator <small>perspeks</small></legend>
+  <section class="card">
+    <h2 class="ct" data-n="4">Tapak &amp; locator <small>perspeks</small></h2>
     <label class="chk"><input type="checkbox" id="holes" checked> Lubang penjajaran (4 bucu)</label>
     <div class="row"><label for="holeD">Diameter lubang<small>mm, 3.2 untuk pin/skru M3</small></label><input type="number" id="holeD" value="3.2" step="0.1" min="0.5"></div>
     <div class="row"><label for="holeInset">Jarak lubang dari tepi (mm)</label><input type="number" id="holeInset" value="6" step="0.5" min="1"></div>
@@ -310,10 +310,10 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="row"><label for="notchR">Jejari takuk (mm)</label><input type="number" id="notchR" value="5" step="0.5" min="1"></div>
     <label class="chk"><input type="checkbox" id="refBase" checked> Garisan rujukan PCB pada tapak</label>
     <div class="row"><label for="kerf">Kerf laser<small>mm, untuk garisan potong sahaja</small></label><input type="number" id="kerf" value="0.1" step="0.01" min="0"></div>
-  </fieldset>
+  </section>
 
-  <fieldset>
-    <legend data-n="5">Export</legend>
+  <section class="card">
+    <h2 class="ct" data-n="5">Export</h2>
     <div class="row"><label for="pname">Nama projek</label><input type="text" id="pname" value="stensil" autocomplete="off"></div>
     <div class="fmts" role="group" aria-label="Fail untuk dimuat turun">
       <span class="ctitle">Plat untuk dimuat turun<small>pilih yang perlu sahaja</small></span>
@@ -362,9 +362,9 @@ document.documentElement.setAttribute('data-theme',t)})();
       <input type="file" id="setIn" accept=".json,application/json" class="vh">
     </div>
     <details><summary>Tetapan layer RDWorks</summary><ul><li><b style="color:var(--pad)">Merah · PAD_SCAN</b> → Scan (stensil mika)</li><li><b style="color:var(--cut)">Biru · POTONG</b> → Cut (bingkai, lubang, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
-  </fieldset>
-  <fieldset>
-    <legend data-n="6">Corak ujian</legend>
+  </section>
+  <section class="card">
+    <h2 class="ct" data-n="6">Corak ujian</h2>
     <p class="lead2">Potong sekali pada mika untuk mencari tetapan terbaik mesin anda, sebelum membuat stensil sebenar.</p>
     <ul class="tlist">
       <li><b>Saiz pad:</b> segi empat dan bulat 0.2 hingga 1.0 mm. Pilih saiz terkecil yang tembus bersih sebagai <i>bukaan minimum</i>.</li>
@@ -372,11 +372,11 @@ document.documentElement.setAttribute('data-theme',t)})();
       <li><b>Ujian kerf:</b> segi empat dan bulatan 10 mm. Ukur lubang dan kepingan: kerf = lubang − kepingan ÷ 2.</li>
     </ul>
     <div class="btns"><button type="button" class="btn" id="tpView">Lihat corak ujian</button><button type="button" class="btn primary" id="tpDl">Muat turun corak ujian</button></div>
-  </fieldset>
+  </section>
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v2.1.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v2.1.1 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1479,7 +1479,7 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v2.1.0';
+const VERSION = 'v2.1.1';
 const KEYS = ['prPaper','prBW','wpOn','wpMin','wpCov','wpCell','pCols','pRows','pGap','pSt','pTp','pLc','pAll','fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}

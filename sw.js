@@ -1,6 +1,6 @@
 /* StensilKu service worker: simpan aplikasi untuk kegunaan tanpa internet.
    Setiap kali VERSION ditukar, pelayar mengesan sw.js baharu dan halaman memaparkan notifikasi kemas kini. */
-const VERSION = 'v2.1.0';
+const VERSION = 'v2.1.1';
 const CACHE = 'stensilku-' + VERSION;
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'favicon.ico',
   'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
