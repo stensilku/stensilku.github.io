@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.6.0 — 2026-12-21
+- 8 langkah panduan kini menggunakan ilustrasi lukisan tangan (imej JPG dalam `img/panduan/`): potong, pasang jig, engsel, masukkan PCB, sapu paste, angkat stensil, reflow, cuci.
+- `img/panduan/PROMPT.md`: prompt untuk menghasilkan 10 imej yang tinggal dalam gaya yang sama.
+
 ## v2.5.0 — 2026-12-21
 - Semua 18 ilustrasi panduan dilukis semula dalam gaya isometrik 3D: plat berketebalan dan berbayang, mika lutsinar, PCB dengan komponen, pin dowel, kepala laser, penyapu, dan label penunjuk bergaris.
 
