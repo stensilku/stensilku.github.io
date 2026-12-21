@@ -1,7 +1,8 @@
 {
-  "version": "v2.9.1",
+  "version": "v2.10.0",
   "date": "2026-12-21",
   "notes": [
-    "Tempahan: stensil Mylar 6 mil (0.15 mm), tapak dan locator perspeks 1 mm untuk PCB 1.2 mm"
+    "DXF/SVG: pad kini biru (Scan), Edge.Cuts dan lubang merah (Cut)",
+    "Pilihan Warna layer untuk mesin yang menggunakan susunan sebaliknya"
   ]
 }

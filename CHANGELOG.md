@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.10.0 — 2026-12-21
+- Warna layer DXF/SVG ditukar: PAD_SCAN kini **biru** (Scan), POTONG (Edge.Cuts/bingkai, lubang pin, poket) kini **merah** (Cut). Susunan lama menyebabkan RDWorks memotong pad dan scan bingkai.
+- Tetapan baharu **Warna layer** di bahagian Export untuk memilih susunan lama (pad merah, potong biru).
+- BACA.txt, nota layer RDWorks, panduan langkah 5 dan ilustrasi `layer.jpg` dikemas kini.
+- Nota: DXF tidak membawa mod Scan/Cut; RDWorks menetapkannya mengikut warna layer.
+
 ## v2.9.1 — 2026-12-21
 - Tempahan: spesifikasi bahan dinyatakan. Stensil Mylar 6 mil (0.15 mm); tapak dan locator perspeks 1 mm, sesuai untuk PCB 1.2 mm. Ketebalan PCB lain dinyatakan dalam Catatan.
 - Baris harga dan emel tempahan kini menyebut ketebalan bahan.
