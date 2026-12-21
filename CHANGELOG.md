@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.9.0 — 2026-12-21
+- Bahan stensil dinamakan semula: "mika" ditukar kepada **Mylar** (PET separa lutsinar) dalam app, panduan, fail export (nota dan PDF) dan tempahan.
+- Butang pantas export: Mylar / Perspeks / Semua.
+- Tips bahan: Mylar 0.1–0.15 mm; polyimide (Kapton) juga boleh.
+- Ilustrasi `bahan.jpg` dilukis semula dengan label Mylar.
+
 ## v2.8.2 — 2026-12-21
 - Harga tempahan tapak dan locator perspeks ditukar kepada RM2 + RM0.05 × luas (cm²). Sebelum ini RM8 + RM0.08 × luas.
 

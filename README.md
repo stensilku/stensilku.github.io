@@ -8,7 +8,7 @@ Alat web untuk menjana stensil solder paste dan jig daripada PCB KiCad, untuk me
 
 1. Import fail `.kicad_pcb` (KiCad 6–9) atau DXF F.Paste dan Edge.Cuts.
 2. Kecilkan pad (dengan window-pane untuk pad besar), sama ada ikut jarak (mm setiap sisi) atau ikut peratus, dengan had bukaan minimum.
-3. Jana stensil (filem mika) yang saiznya mengikut Edge.Cuts ditambah margin, atau saiz tetap.
+3. Jana stensil (filem Mylar) yang saiznya mengikut Edge.Cuts ditambah margin, atau saiz tetap.
 4. Jana tapak perspeks dan locator PCB yang sama saiz, dengan lubang penjajaran, poket PCB dan takuk jari.
 5. Panel N × M untuk berbilang PCB, dan corak ujian kalibrasi.
 6. Cetak PDF 1:1 untuk semak, dan senarai projek terkini dalam pelayar.

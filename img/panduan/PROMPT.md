@@ -10,13 +10,13 @@ Simpan setiap imej sebagai JPG dengan nama fail di bawah, kemudian hantar kepada
 
 | Fail | Prompt |
 |---|---|
-| `import.jpg` | Komputer riba memaparkan PCB hijau dalam KiCad, anak panah ke helaian stensil mika lutsinar dengan bukaan pad merah. Label: ".kicad_pcb", "StensilKu". |
-| `pad.jpg` | Helaian mika lutsinar dekat-dekat dengan tiga kumpulan pad merah: satu pad dikecilkan dengan garis putus-putus hijau saiz asal, deretan pin pic halus, dan pad besar dipecahkan kepada grid 3×3. Label: "Kecilkan setiap sisi", "Pic halus", "Window-pane 60%". |
-| `kalibrasi.jpg` | Helaian ujian mika dengan deretan pad kecil berbeza saiz dan lubang segi empat 10 mm, kepingan segi empat yang tercabut, dan angkup digital mengukurnya. Label: "Pad 0.2–1.0 mm", "Lubang 10 mm", "Kepingan", "kerf = (lubang − kepingan) ÷ 2". |
-| `plat.jpg` | Plat stensil mika isometrik dengan bucu atas tajam dan bucu bawah bulat, empat lubang pin di bucu (satu dianjak), kawasan PCB bergaris putus-putus di tengah. Label: "Bucu atas tajam", "Lubang pin 3.2 mm", "Satu lubang dianjak", "Margin". |
+| `import.jpg` | Komputer riba memaparkan PCB hijau dalam KiCad, anak panah ke helaian stensil Mylar lutsinar dengan bukaan pad merah. Label: ".kicad_pcb", "StensilKu". |
+| `pad.jpg` | Helaian Mylar lutsinar dekat-dekat dengan tiga kumpulan pad merah: satu pad dikecilkan dengan garis putus-putus hijau saiz asal, deretan pin pic halus, dan pad besar dipecahkan kepada grid 3×3. Label: "Kecilkan setiap sisi", "Pic halus", "Window-pane 60%". |
+| `kalibrasi.jpg` | Helaian ujian Mylar dengan deretan pad kecil berbeza saiz dan lubang segi empat 10 mm, kepingan segi empat yang tercabut, dan angkup digital mengukurnya. Label: "Pad 0.2–1.0 mm", "Lubang 10 mm", "Kepingan", "kerf = (lubang − kepingan) ÷ 2". |
+| `plat.jpg` | Plat stensil Mylar isometrik dengan bucu atas tajam dan bucu bawah bulat, empat lubang pin di bucu (satu dianjak), kawasan PCB bergaris putus-putus di tengah. Label: "Bucu atas tajam", "Lubang pin 3.2 mm", "Satu lubang dianjak", "Margin". |
 | `layer.jpg` | Skrin perisian laser (seperti RDWorks/LightBurn) dengan senarai layer berwarna: merah "Scan", biru "Cut", hijau "Scan ringan", dengan slider kuasa dan laju. Label: "Merah = Scan", "Biru = Cut". |
-| `bahan.jpg` | Filem mika dilekat rata dengan pita kuning di keempat-empat bucu pada katil laser sarang lebah, kepala laser di atas dengan anak panah jarak fokus. Label: "Pita di bucu", "Jarak fokus", "Mika 0.1–0.15 mm". |
-| `semak.jpg` | Tangan mengangkat stensil mika ke arah lampu terang, cahaya tembus melalui setiap bukaan pad. Label: "Setiap bukaan tembus cahaya". |
+| `bahan.jpg` | Filem Mylar dilekat rata dengan pita kuning di keempat-empat bucu pada katil laser sarang lebah, kepala laser di atas dengan anak panah jarak fokus. Label: "Pita di bucu", "Jarak fokus", "Mika 0.1–0.15 mm". |
+| `semak.jpg` | Tangan mengangkat stensil Mylar ke arah lampu terang, cahaya tembus melalui setiap bukaan pad. Label: "Setiap bukaan tembus cahaya". |
 
 ## Panduan 2: Guna stensil
 
