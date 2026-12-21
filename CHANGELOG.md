@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.9.0 — 2026-12-21
+- Pilih plat untuk dimuat turun (stensil, tapak, locator, semua-dalam-satu) dengan butang pantas Mika / Perspeks / Semua.
+- Jika hanya satu fail dipilih, ia dimuat turun terus tanpa ZIP.
+
 ## v1.8.0 — 2026-12-21
 - Export G-code untuk laser GRBL (LaserGRBL, LightBurn): scan pad dengan sela boleh diubah, kemudian lubang dan poket, bingkai luar terakhir.
 - Tetapan kuasa %, laju mm/min dan bilangan laluan berasingan untuk scan pad, potong mika dan potong perspeks; mod M4/M3 dan S maksimum.
