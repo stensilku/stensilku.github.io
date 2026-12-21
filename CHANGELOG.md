@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.8.0 — 2026-12-21
+- Panduan dipecahkan kepada dua halaman: `panduan-buat.html` (Panduan 1) dan `panduan-guna.html` (Panduan 2). Halaman utama hanya memaparkan dua kad pautan.
+- Setiap halaman panduan ada pautan ke aplikasi dan ke panduan yang satu lagi.
+- Service worker menyimpan kedua-dua halaman panduan dan 18 imej untuk kegunaan tanpa internet, dan setiap halaman disimpan di bawah namanya sendiri.
+
 ## v2.7.3 — 2026-12-21
 - Panduan 2, langkah 4 (sapu paste): ilustrasi baharu — stensil, locator dan tapak sama saiz; pita kapton hanya di tepi atas sebagai engsel.
 - Panduan 2, langkah 5 (angkat stensil): ilustrasi baharu — stensil dibuka pada engsel pita yang dilekat pada stensil dan locator, PCB dalam locator.

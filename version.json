@@ -1,7 +1,8 @@
 {
-  "version": "v2.7.3",
+  "version": "v2.8.0",
   "date": "2026-12-21",
   "notes": [
-    "Panduan guna stensil: ilustrasi langkah 4 dan 5 dibetulkan (engsel pita antara stensil dan locator)"
+    "Panduan 1 dan Panduan 2 kini di halaman berasingan",
+    "Panduan boleh dibaca tanpa internet"
   ]
 }

@@ -1,9 +1,11 @@
 /* StensilKu service worker: simpan aplikasi untuk kegunaan tanpa internet.
    Setiap kali VERSION ditukar, pelayar mengesan sw.js baharu dan halaman memaparkan notifikasi kemas kini. */
-const VERSION = 'v2.7.3';
+const VERSION = 'v2.8.0';
 const CACHE = 'stensilku-' + VERSION;
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'favicon.ico',
-  'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const IMG = ['import', 'pad', 'kalibrasi', 'plat', 'layer', 'bahan', 'semak', 'potong', 'jig',
+  'paste', 'masuk', 'engsel', 'sapu', 'angkat', 'kanta', 'letak', 'reflow', 'cuci'].map(n => 'img/panduan/' + n + '.jpg');
+const CORE = ['./', 'index.html', 'panduan-buat.html', 'panduan-guna.html', 'manifest.webmanifest', 'favicon.svg', 'favicon.ico',
+  'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', ...IMG];
 const CDN = ['https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js'];
 
 self.addEventListener('install', e => {
@@ -29,9 +31,10 @@ self.addEventListener('fetch', e => {
   if (url.pathname.endsWith('/version.json')) return;
   // Halaman: rangkaian dahulu, jatuh balik ke cache bila tiada internet
   if (req.mode === 'navigate') {
+    const page = /\/panduan-(buat|guna)\.html$/.test(url.pathname) ? url.pathname.split('/').pop() : 'index.html';
     e.respondWith(fetch(req).then(r => {
-      const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r;
-    }).catch(() => caches.match('index.html').then(r => r || caches.match('./'))));
+      const copy = r.clone(); caches.open(CACHE).then(c => c.put(page, copy)); return r;
+    }).catch(() => caches.match(page).then(r => r || caches.match('index.html')).then(r => r || caches.match('./'))));
     return;
   }
   // Fail lain: cache dahulu, kemudian rangkaian (dan simpan)
