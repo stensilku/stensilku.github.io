@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.0 — 2026-12-21
+- Pin-in-paste untuk pad THT (cth kaki shield USB-C): pilih semua, ikut rujukan (`J1, USB*`), atau klik pad THT bergaris biru pada pratonton.
+- Bukaan pin-in-paste ikut saiz pad tembaga dan boleh dibesarkan (lalai 0.1 mm setiap sisi); ia tidak dikecilkan bersama pad SMD.
+
 ## v1.3.0 — 2026-12-21
 - Buang pad yang tidak perlu: klik pad pada pratonton Stensil atau Susunan untuk buang/pulihkan, dengan butang "Pulihkan semua pad".
 - Abaikan komponen ikut rujukan KiCad, contohnya `J1, J2, TP*` (sokong `*`).

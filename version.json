@@ -1,8 +1,8 @@
 {
-  "version": "v1.3.0",
+  "version": "v1.4.0",
   "date": "2026-12-21",
   "notes": [
-    "Klik pad pada pratonton untuk buang daripada stensil",
-    "Abaikan komponen ikut rujukan (cth J1, TP*)"
+    "Pin-in-paste: isi solder paste pada lubang THT (cth kaki USB-C)",
+    "Klik pad THT bergaris biru untuk isi"
   ]
 }
