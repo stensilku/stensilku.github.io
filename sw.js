@@ -1,6 +1,6 @@
 /* StensilKu service worker: simpan aplikasi untuk kegunaan tanpa internet.
    Setiap kali VERSION ditukar, pelayar mengesan sw.js baharu dan halaman memaparkan notifikasi kemas kini. */
-const VERSION = 'v2.10.2';
+const VERSION = 'v2.10.3';
 const CACHE = 'stensilku-' + VERSION;
 const IMG = ['import', 'pad', 'kalibrasi', 'plat', 'layer', 'bahan', 'semak', 'potong', 'jig',
   'paste', 'masuk', 'engsel', 'sapu', 'angkat', 'kanta', 'letak', 'reflow', 'cuci'].map(n => 'img/panduan/' + n + '.jpg');

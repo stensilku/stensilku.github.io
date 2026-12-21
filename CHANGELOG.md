@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.10.3 — 2026-12-21
+- Berdasarkan tangkapan skrin RDWorks V8.01.54 (RDC6442S): layer merah = Laser Scan, biru = Laser Cut. Lalai kini pad **merah** dan ditulis dahulu; POTONG (Edge.Cuts, lubang, poket) **biru**.
+- Tetapan Warna layer yang tersimpan daripada v2.10.0–v2.10.2 ditukar sekali kepada lalai baharu.
+
 ## v2.10.2 — 2026-12-21
 - DXF dan PLT: susunan layer ditukar. POTONG (Edge.Cuts/bingkai, lubang, poket) kini layer pertama, diikuti PAD_SCAN dan RUJUKAN_PCB. RDWorks membaca layer pertama sebagai Cut dan layer seterusnya sebagai Scan.
 
