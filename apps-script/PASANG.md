@@ -12,7 +12,7 @@ Butang **Hantar tempahan** di StensilKu menghantar ZIP dan butiran pesanan ke sk
    - *Execute as*: **Me**
    - *Who has access*: **Anyone**
    - Tekan **Deploy** dan salin **Web app URL** (berakhir dengan `/exec`).
-6. Dalam `index.html`, cari `const ORDER_URL = '';` dan tampal URL itu di antara tanda petik. Push ke GitHub.
+6. Dalam `index.html`, set `const ORDER_URL` kepada URL itu dan push ke GitHub. (Sudah ditetapkan sejak v2.11.3.)
 
 > Jika akaun sekolah (kusess.edu.my) tidak membenarkan *Anyone* bagi web app, buat langkah 1–5 dengan akaun Gmail peribadi. Emel tetap dihantar ke alamat dalam `EMAIL`.
 

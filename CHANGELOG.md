@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.11.3 — 2026-12-21
+- `ORDER_URL` ditetapkan kepada web app Apps Script; butang **Hantar tempahan** kini aktif.
+
 ## v2.11.2 — 2026-12-21
 - Pendekkan sahaja: arah dibetulkan. Pad kini dipendekkan dari **hujung dalam** (arah ke badan komponen); hujung luar dan lebar kekal.
 
