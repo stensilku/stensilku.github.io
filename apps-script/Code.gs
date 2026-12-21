@@ -5,7 +5,11 @@
  *
  * Cara pasang: lihat apps-script/PASANG.md
  */
-const EMAIL = 'ibrahim.kadri@kusess.edu.my';   // emel penerima tempahan
+// Emel penerima tempahan. Tambah seberapa banyak alamat, satu dalam setiap petikan.
+const EMAILS = [
+  'ibrahim.kadri@kusess.edu.my',
+  // 'emel.kedua@gmail.com',
+];
 const SHEET_NAME = 'Tempahan';                  // nama tab dalam Google Sheet
 const FOLDER_NAME = 'StensilKu Tempahan';       // folder Drive untuk fail ZIP
 const MAX_BYTES = 15 * 1024 * 1024;             // had saiz ZIP (15 MB)
@@ -52,7 +56,7 @@ function doPost(e) {
       '<tr><td><b>Jumlah</b></td><td style="text-align:right"><b>RM ' + esc_(o.total) + '</b></td></tr></table>' +
       '<p style="font-family:sans-serif">Fail ZIP dilampirkan dan juga disimpan di Drive: ' + file.getUrl() + '</p>';
 
-    const mail = { to: EMAIL, subject: 'Tempahan StensilKu ' + id + ' - ' + clip_(o.name, 60), htmlBody: html, attachments: [zip] };
+    const mail = { to: EMAILS.filter(String).join(','), subject: 'Tempahan StensilKu ' + id + ' - ' + clip_(o.name, 60), htmlBody: html, attachments: [zip] };
     if (isEmail_(o.email)) mail.replyTo = o.email;
     MailApp.sendEmail(mail);
 
