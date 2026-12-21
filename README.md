@@ -11,7 +11,8 @@ Alat web untuk menjana stensil solder paste dan jig daripada PCB KiCad, untuk me
 3. Jana stensil (filem mika) yang saiznya mengikut Edge.Cuts ditambah margin, atau saiz tetap.
 4. Jana tapak perspeks dan locator PCB yang sama saiz, dengan lubang penjajaran, poket PCB dan takuk jari.
 5. Panel N × M untuk berbilang PCB, dan corak ujian kalibrasi.
-6. Export ZIP dalam format DXF, SVG, PLT (HPGL) dan/atau G-code (GRBL): stensil, tapak, locator, satu fail semua-dalam-satu, dan `BACA.txt`.
+6. Cetak PDF 1:1 untuk semak, dan senarai projek terkini dalam pelayar.
+7. Export ZIP dalam format DXF, SVG, PLT (HPGL) dan/atau G-code (GRBL): stensil, tapak, locator, satu fail semua-dalam-satu, dan `BACA.txt`.
 
 ## Layer dalam RDWorks
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.1.0 — 2026-12-21
+- Cetak 1:1 (PDF): satu halaman setiap plat yang dipilih, saiz kertas A4/A3/Letter, pilihan hitam putih, dan pembaris 50 mm untuk semak skala cetakan.
+- Projek terkini: 8 projek terakhir disimpan dalam pelayar (fail PCB, peranan layer, tetapan, pad dibuang, pin-in-paste). Klik Buka untuk sambung kerja.
+
 ## v2.0.0 — 2026-12-21
 - Window-pane: pad besar (lalai ≥ 2 mm) dipecahkan kepada grid petak ikut liputan % (lalai 60%) dan saiz petak.
 - Panel: susun N × M salinan PCB dengan jarak boleh diubah dalam satu stensil, tapak dan locator.
