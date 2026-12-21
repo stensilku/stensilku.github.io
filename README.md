@@ -22,4 +22,15 @@ Alat web untuk menjana stensil solder paste dan jig daripada PCB KiCad, untuk me
 
 Import dengan unit mm dan skala 1:1.
 
+## Keluarkan versi baharu
+
+Tukar nombor versi di **empat** tempat, kemudian push:
+
+1. `index.html`: lencana di header dan footer (`v1.x.x`)
+2. `index.html`: `const VERSION = 'v1.x.x'`
+3. `sw.js`: `const VERSION = 'v1.x.x'`
+4. `version.json`: `version` dan `notes` (ringkasan yang dipaparkan dalam notifikasi)
+
+Pengguna yang sedang membuka StensilKu akan nampak notifikasi "Versi baharu tersedia" dengan butang **Muat semula**.
+
 Dibina oleh 9M2IBR.

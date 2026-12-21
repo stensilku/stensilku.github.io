@@ -71,6 +71,7 @@ main{padding:18px 0 10px;display:grid;gap:20px;grid-template-columns:minmax(0,1f
 .zoom button.fit{font-size:13px;font-weight:600}
 #sample{position:absolute;left:10px;bottom:10px;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted)}
+.legend .gh{min-height:32px;font-weight:600;color:var(--text);margin-right:6px}.legend .gh input{width:18px;height:18px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}@media(max-width:600px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px 12px}}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow)}
@@ -120,6 +121,13 @@ details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";color:var(--accent);font:600 20px/1 var(--display)}
 details[open] summary::after{content:"\2212"}
 details ol,details ul{padding-left:20px;margin:0 0 12px}
+#toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:50;width:min(460px,calc(100% - 24px));background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);padding:14px 14px 14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#toast.on{transform:translate(-50%,0)}
+#toast b{font:600 16px/1.3 var(--display)}
+#toast p{grid-column:1;color:var(--muted);font-size:13.5px;line-height:1.45}
+#toast .acts{grid-column:2;grid-row:1/span 2;display:flex;gap:6px;align-items:center}
+#toast .btn{min-height:44px;padding:0 14px;font-size:14px}
+#toast .x{width:40px;min-height:40px;padding:0;font-size:18px;border:0;background:none;color:var(--faint)}
 .foot{margin-top:30px;border-top:1px solid var(--line);padding:20px 0 28px;color:var(--faint);font-size:13.5px}
 .foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
@@ -130,7 +138,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.0.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.1.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
 
 <main class="wrap">
@@ -147,9 +155,10 @@ document.documentElement.setAttribute('data-theme',t)})();
     <span id="sample">Contoh — import PCB anda</span>
   </div>
   <div class="legend">
+    <label class="chk gh"><input type="checkbox" id="ghost" checked> Bayang PCB</label>
     <span><i style="background:var(--pad)"></i>Pad (Scan)</span>
     <span><i style="background:var(--cut)"></i>Potong (Cut)</span>
-    <span><i style="background:var(--ok)"></i>Rujukan PCB</span>
+    <span><i style="background:var(--ok)"></i>Rujukan / bayang PCB</span>
     <span><i style="background:var(--warn)"></i>Pad dihadkan</span>
     <span><i style="border:1.5px dashed var(--muted)"></i>Saiz pad asal</span>
   </div>
@@ -221,7 +230,8 @@ document.documentElement.setAttribute('data-theme',t)})();
   </fieldset>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><span>StensilKu v1.0.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
+<footer class="foot"><div class="wrap"><span>StensilKu v1.1.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1015,8 +1025,8 @@ const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v1.0.0';
-const KEYS = ['units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
+const VERSION = 'v1.1.0';
+const KEYS = ['ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
@@ -1120,6 +1130,10 @@ function draw(){
   const stroke={'vector-effect':'non-scaling-stroke'};
   const holesD=r.holes.map(h=>`M${h.x+h.r} ${h.y}a${h.r} ${h.r} 0 1 0 ${-2*h.r} 0a${h.r} ${h.r} 0 1 0 ${2*h.r} 0Z`).join('');
   const plate=(fill,extra)=>el('path',Object.assign({d:d(r.frame)+(extra||'')+holesD,fill,'fill-rule':'evenodd',stroke:C('--cut'),'stroke-width':1.5},stroke),g);
+  const ghost=()=>{if(!r.outline||!$('ghost').checked)return;
+    el('path',Object.assign({d:d(r.outline),fill:C('--ok'),'fill-opacity':.16,stroke:C('--ok'),'stroke-width':1,'stroke-dasharray':'4 3'},stroke),g);
+    const o=[];r.pads.forEach(p=>o.push(p.orig.map(d).join('')));
+    el('path',{d:o.join(''),fill:C('--ok'),'fill-opacity':.35,'fill-rule':'evenodd'},g)};
   const ref=()=>r.outline&&el('path',Object.assign({d:d(r.outline),fill:'none',stroke:C('--ok'),'stroke-width':1.2,'stroke-dasharray':'5 4'},stroke),g);
   const pads=(op)=>{
     const norm=[],lim=[],orig=[];
@@ -1128,9 +1142,9 @@ function draw(){
     el('path',{d:norm.join(''),fill:C('--pad'),'fill-rule':'evenodd',opacity:op},g);
     if(lim.length)el('path',{d:lim.join(''),fill:C('--warn'),'fill-rule':'evenodd',opacity:op},g);
   };
-  if(view==='stensil'){plate(C('--mica'));if($('refStencil').checked)ref();pads(1)}
-  else if(view==='tapak'){plate(C('--acr'));if($('refBase').checked)ref()}
-  else if(view==='locator'){plate(C('--acr'),r.pocket?d(r.pocket):'')}
+  if(view==='stensil'){plate(C('--mica'));ghost();if($('refStencil').checked)ref();pads(1)}
+  else if(view==='tapak'){plate(C('--acr'));ghost();if($('refBase').checked)ref()}
+  else if(view==='locator'){plate(C('--acr'),r.pocket?d(r.pocket):'');ghost()}
   else{
     plate(C('--acr'));
     if(r.pocket)el('path',Object.assign({d:d(r.pocket),fill:'none',stroke:C('--cut'),'stroke-width':1},stroke),g);
@@ -1218,7 +1232,49 @@ fi.onchange=()=>{readFiles(fi.files);fi.value=''};
 drop.addEventListener('drop',e=>readFiles(e.dataTransfer.files));
 $('demo').onclick=loadDemo;
 document.querySelectorAll('#ctl input:not([type=file]),#ctl select').forEach(e=>{e.addEventListener('input',()=>rebuild(e.id==='units'||e.id==='mirror'||e.name==='sz'));e.addEventListener('change',()=>rebuild(e.name==='sz'))});
-$('showOrig').addEventListener('change',draw);
+$('showOrig').addEventListener('change',draw);$('ghost').addEventListener('change',()=>{save();draw()});
+
+// ---- kemas kini & tanpa talian ----
+const toastEl=$('toast');let toastAct=null,toastTimer=0;
+function toast(title,text,btn,act,ms){
+  $('tTitle').textContent=title;$('tText').textContent=text||'';$('tText').hidden=!text;
+  $('tBtn').textContent=btn||'';$('tBtn').hidden=!btn;toastAct=act||null;
+  toastEl.hidden=false;requestAnimationFrame(()=>toastEl.classList.add('on'));
+  clearTimeout(toastTimer);if(ms)toastTimer=setTimeout(hideToast,ms);
+}
+function hideToast(){toastEl.classList.remove('on');setTimeout(()=>{if(!toastEl.classList.contains('on'))toastEl.hidden=true},400)}
+$('tX').onclick=hideToast;$('tBtn').onclick=()=>{toastAct&&toastAct()};
+const vnum=v=>String(v||'').replace(/^v/,'').split('.').map(n=>parseInt(n,10)||0);
+const newer=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+let swReg=null,shown='';
+async function checkVersion(){
+  let info=null;
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok)info=await r.json()}catch(e){}
+  if(!info||!newer(info.version,VERSION)||shown===info.version)return;
+  shown=info.version;
+  const notes=Array.isArray(info.notes)?info.notes.slice(0,3).join(' · '):'';
+  toast('Versi baharu '+info.version+' tersedia',(notes?notes+'. ':'')+'Tetapan anda kekal; fail PCB perlu diimport semula.','Muat semula',()=>{
+    const w=swReg&&swReg.waiting;
+    if(w){toast('Mengemas kini…','','',null);w.addEventListener('statechange',()=>{if(w.state==='activated')location.reload()});w.postMessage('SKIP_WAITING');setTimeout(()=>location.reload(),4000)}else location.reload();
+  });
+}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude\.ai|claudeusercontent/.test(location.hostname)){
+  const hadCtl=!!navigator.serviceWorker.controller;
+  if(!hadCtl)navigator.serviceWorker.ready.then(()=>toast('Sedia digunakan tanpa internet','StensilKu telah disimpan dalam pelayar ini.','',null,5000));
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    swReg=reg;
+    const watch=w=>w&&w.addEventListener('statechange',()=>{
+      if(w.state!=='installed')return;
+      if(navigator.serviceWorker.controller)checkVersion();
+    });
+    if(reg.installing)watch(reg.installing);
+    if(reg.waiting&&navigator.serviceWorker.controller)checkVersion();
+    reg.addEventListener('updatefound',()=>watch(reg.installing));
+    setInterval(()=>{reg.update().catch(()=>{});checkVersion()},30*60*1000);
+  }).catch(()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){swReg&&swReg.update().catch(()=>{});checkVersion()}});
+setTimeout(checkVersion,1500);
 
 $('theme').onclick=()=>{const r=document.documentElement,t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);try{localStorage.setItem('stensilku.theme',t)}catch(e){}draw()};
 load();toggles();
