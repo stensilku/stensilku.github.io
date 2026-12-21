@@ -1,9 +1,8 @@
 {
-  "version": "v1.1.0",
+  "version": "v1.2.0",
   "date": "2026-12-21",
   "notes": [
-    "Bayang PCB dalam pratonton",
-    "Notifikasi versi baharu",
-    "Boleh digunakan tanpa internet"
+    "Kelegaan poket locator boleh dilaraskan dengan slider dan pratetap",
+    "Saiz poket dipaparkan dalam mm"
   ]
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.0 — 2026-12-21
+- Kelegaan poket locator lebih mudah dilaraskan: slider, pratetap Ketat 0.1 / Sederhana 0.2 / Longgar 0.35 mm, dan paparan saiz poket sebenar.
+- Kelegaan lalai dinaikkan kepada 0.2 mm setiap sisi supaya PCB lebih mudah masuk.
+
 ## v1.1.0 — 2026-12-21
 - Notifikasi bila ada versi baharu, dengan butang Muat semula.
 - Service worker: StensilKu boleh digunakan tanpa internet selepas dibuka sekali.
