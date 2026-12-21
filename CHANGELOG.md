@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.7.2 — 2026-12-21
+- Panduan 2, langkah 3: ilustrasi dan teks dibetulkan. Stensil diturunkan lurus ke pin dowel dan tepi atas dilekat dengan pita kapton (bukan engsel buka-tutup).
+- Teks lain yang menyebut engsel dikemas kini.
+
 ## v2.7.1 — 2026-12-21
 - Panduan 2, langkah 3 (Turunkan stensil): ilustrasi engsel dilukis semula — stensil separuh terbuka dengan pita kapton di tepi atas, diturunkan ke atas PCB.
 
