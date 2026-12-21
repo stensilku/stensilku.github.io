@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.7.3 — 2026-12-21
+- Panduan 2, langkah 4 (sapu paste): ilustrasi baharu — stensil, locator dan tapak sama saiz; pita kapton hanya di tepi atas sebagai engsel.
+- Panduan 2, langkah 5 (angkat stensil): ilustrasi baharu — stensil dibuka pada engsel pita yang dilekat pada stensil dan locator, PCB dalam locator.
+- Teks engsel dipulihkan: tepi atas stensil dilekat pada locator dengan pita kapton sebagai engsel.
+
 ## v2.7.2 — 2026-12-21
 - Panduan 2, langkah 3: ilustrasi dan teks dibetulkan. Stensil diturunkan lurus ke pin dowel dan tepi atas dilekat dengan pita kapton (bukan engsel buka-tutup).
 - Teks lain yang menyebut engsel dikemas kini.
