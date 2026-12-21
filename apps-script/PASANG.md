@@ -25,7 +25,7 @@ Selepas mengubah `Code.gs`: **Deploy → Manage deployments → Edit (pensel) �
 Harga dikira dalam pelayar, dalam `index.html` pada objek `PRICE`:
 
 ```js
-const PRICE = { stensil:{base:10, cm2:0.10, pad:0.05}, tapak:{base:8, cm2:0.08}, locator:{base:8, cm2:0.08}, min:15, pos:8 };
+const PRICE = { stensil:{base:10, cm2:0.10, pad:0.05}, tapak:{base:2, cm2:0.05}, locator:{base:2, cm2:0.05}, min:15, pos:8 };
 ```
 
 Harga itu anggaran untuk pelanggan; sahkan harga akhir semasa menghubungi mereka.

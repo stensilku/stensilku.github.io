@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.8.2 — 2026-12-21
+- Harga tempahan tapak dan locator perspeks ditukar kepada RM2 + RM0.05 × luas (cm²). Sebelum ini RM8 + RM0.08 × luas.
+
 ## v2.8.1 — 2026-12-21
 - Panduan 1: bahagian baharu "Kenapa buat stensil sendiri?" dengan 10 sebab, diletakkan sebelum langkah-langkah.
 
