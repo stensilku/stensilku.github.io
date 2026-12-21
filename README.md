@@ -14,6 +14,10 @@ Alat web untuk menjana stensil solder paste dan jig daripada PCB KiCad, untuk me
 6. Cetak PDF 1:1 untuk semak, dan senarai projek terkini dalam pelayar.
 7. Export ZIP dalam format DXF, SVG, PLT (HPGL) dan/atau G-code (GRBL): stensil, tapak, locator, satu fail semua-dalam-satu, dan `BACA.txt`.
 
+## Tempahan
+
+Pelanggan tanpa mesin laser boleh menempah plat dari bahagian 7. Penerima tempahan ialah skrip Google Apps Script dalam `apps-script/`; lihat `apps-script/PASANG.md` untuk memasangnya dan menetapkan `ORDER_URL`.
+
 ## Layer dalam RDWorks
 
 | Warna | Layer | Mod |

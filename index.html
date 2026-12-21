@@ -54,6 +54,7 @@ button,input,select{font:inherit;color:inherit}
 .hero h1{font:700 clamp(32px,5vw,46px)/1.05 var(--display)}
 .lead{margin-top:8px;color:var(--muted);font-size:16px;max-width:720px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:600;font-size:13px;margin-bottom:12px}
+.tlink{color:var(--accent);font-weight:600;text-decoration:none}.tlink:hover{text-decoration:underline}
 .pill i{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 
 main{padding:18px 0 10px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
@@ -89,7 +90,7 @@ section.card{background:var(--surface);border:1px solid var(--line);border-radiu
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,38%);gap:10px;align-items:center}
 .row label{font-size:14.5px}
 .row label small{display:block;color:var(--faint);font-size:12.5px;line-height:1.3}
-input[type=number],input[type=text],select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+input[type=number],input[type=text],input[type=tel],input[type=email],select{width:100%;min-height:44px;padding:8px 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
 input:focus,select:focus{border-color:var(--accent)}
 .chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14.5px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--accent)}
@@ -139,6 +140,14 @@ label.btn:has(+ .vh:focus-visible),label.btn:focus-visible{outline:2px solid var
 #recent .nm{font-weight:600;font-size:14px;overflow-wrap:anywhere}#recent .nm small{display:block;font-weight:400;color:var(--faint);font-size:12.5px}
 #recent .btn{min-height:40px;padding:0 12px;font-size:13.5px}#recent .x{width:40px;min-height:40px;padding:0;border:0;background:none;color:var(--faint);font-size:18px;cursor:pointer}
 .rnote{font-size:12.5px;color:var(--faint)}
+.price{width:100%;border-collapse:collapse;font-size:14px}
+.price td{padding:7px 0;border-bottom:1px solid var(--line)}.price td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:10px}
+.price td small{display:block;color:var(--faint);font-size:12.5px}
+.price tfoot td{border:0;padding-top:10px;font:600 20px/1.2 var(--display);color:var(--accent)}
+.pnote{font-size:12.5px;color:var(--faint)}
+.ofields{display:grid;gap:10px}.ofields label{display:grid;gap:4px;font-size:14px;font-weight:600}
+textarea{width:100%;padding:8px 10px;font:inherit;font-size:16px;font-weight:400;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);resize:vertical}
+.omsg{font-size:14px;font-weight:600}.omsg.ok{color:var(--ok)}.omsg.err{color:var(--pad)}
 #drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;display:block;background:var(--surface-2)}
 #drop.over,#drop:hover{border-color:var(--accent);background:var(--accent-soft)}
 #drop b{color:var(--accent);font-family:var(--display);font-size:17px;font-weight:600}
@@ -179,8 +188,8 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.1.1</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
-<section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.2.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p><p class="lead"><a href="#tempah" class="tlink">Tiada mesin laser? Tempah stensil &rarr;</a></p></div></section>
 
 <main class="wrap">
 <section id="view" aria-label="Pratonton">
@@ -373,10 +382,33 @@ document.documentElement.setAttribute('data-theme',t)})();
     </ul>
     <div class="btns"><button type="button" class="btn" id="tpView">Lihat corak ujian</button><button type="button" class="btn primary" id="tpDl">Muat turun corak ujian</button></div>
   </section>
+  <section class="card" id="tempah">
+    <h2 class="ct" data-n="7">Tempah stensil <small>dibuat oleh 9M2IBR</small></h2>
+    <p class="lead2">Tiada mesin laser? Tempah plat untuk PCB yang sedang dibuka. Fail DXF dihantar terus kepada pembuat bersama tempahan anda.</p>
+    <div class="fmts" role="group" aria-label="Item tempahan">
+      <span class="ctitle">Item</span>
+      <label class="chk"><input type="checkbox" id="oSt" checked><span><b>Stensil</b> · filem mika</span></label>
+      <label class="chk"><input type="checkbox" id="oTp"><span><b>Tapak</b> · perspeks</span></label>
+      <label class="chk"><input type="checkbox" id="oLc"><span><b>Locator</b> · perspeks setebal PCB</span></label>
+    </div>
+    <div class="row"><label for="oQty">Kuantiti set</label><input type="number" id="oQty" value="1" min="1" max="20" step="1"></div>
+    <table class="price" aria-label="Anggaran harga"><tbody id="priceRows"></tbody><tfoot><tr><td>Jumlah anggaran</td><td id="priceTotal">–</td></tr></tfoot></table>
+    <p class="pnote" id="priceNote"></p>
+    <div class="ofields">
+      <label>Nama<input type="text" id="oName" autocomplete="name" required></label>
+      <label>No. telefon / WhatsApp<input type="tel" id="oPhone" autocomplete="tel" required></label>
+      <label>Emel<input type="email" id="oEmail" autocomplete="email"></label>
+      <label>Alamat pos<textarea id="oAddr" rows="3" autocomplete="street-address" required></textarea></label>
+      <label>Catatan<textarea id="oNotes" rows="2" placeholder="cth ketebalan perspeks, tarikh perlu"></textarea></label>
+    </div>
+    <p class="pnote">Nama, telefon, alamat dan fail PCB anda dihantar kepada pembuat stensil untuk memproses tempahan. Harga akhir disahkan sebelum pembayaran.</p>
+    <div class="btns"><button type="button" class="btn primary" id="oSend">Hantar tempahan</button></div>
+    <p id="oMsg" class="omsg" role="status" aria-live="polite"></p>
+  </section>
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v2.1.1 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v2.2.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1479,8 +1511,11 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v2.1.1';
-const KEYS = ['prPaper','prBW','wpOn','wpMin','wpCov','wpCell','pCols','pRows','pGap','pSt','pTp','pLc','pAll','fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
+const VERSION = 'v2.2.0';
+// ---- tempahan: tetapan pembuat ----
+const ORDER_URL = '';   // URL web app Google Apps Script (berakhir /exec). Lihat apps-script/PASANG.md
+const PRICE = { stensil:{base:10, cm2:0.10, pad:0.05}, tapak:{base:8, cm2:0.08}, locator:{base:8, cm2:0.08}, min:15, pos:8 };
+const KEYS = ['oSt','oTp','oLc','oQty','prPaper','prBW','wpOn','wpMin','wpCov','wpCell','pCols','pRows','pGap','pSt','pTp','pLc','pAll','fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
@@ -1614,7 +1649,7 @@ function rebuild(fit){
     const prevWH=result?result.W+'x'+result.H:'';
     try{result=SK.build(pad,edge,settings());if(prevWH&&prevWH!==result.W+'x'+result.H&&view!=='ujian')vb=null;result.refHits=refHits;result.pads.forEach(p=>{p.bb=SK.bboxP(p.orig)})}catch(e){result=null;msg('Ralat: '+e.message)}
     if(fit)vb=null;
-    draw();stats();
+    draw();stats();renderQuote();
   },fit?0:120);
 }
 
@@ -1799,6 +1834,68 @@ document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{
   const q=b.dataset.q;$('pSt').checked=q!=='perspek';$('pTp').checked=q!=='mika';$('pLc').checked=q!=='mika';$('pAll').checked=q==='semua';save();
   msg(q==='mika'?'Dipilih: stensil mika sahaja.':q==='perspek'?'Dipilih: tapak dan locator perspeks sahaja.':'Dipilih: semua plat.');
 });
+// ---- tempahan ----
+const rm=v=>v.toFixed(2);
+function quote(){
+  const r=result;if(!r)return null;
+  const area=r.W*r.H/100,qty=Math.max(1,Math.min(20,Math.round(num('oQty',1)))),lines=[];
+  if($('oSt').checked)lines.push(['Stensil mika',PRICE.stensil.base+PRICE.stensil.cm2*area+PRICE.stensil.pad*r.padCount,'RM'+PRICE.stensil.base+' + '+area.toFixed(0)+' cm² + '+r.padCount+' pad']);
+  if($('oTp').checked)lines.push(['Tapak perspeks',PRICE.tapak.base+PRICE.tapak.cm2*area,'RM'+PRICE.tapak.base+' + '+area.toFixed(0)+' cm²']);
+  if($('oLc').checked)lines.push(['Locator perspeks',PRICE.locator.base+PRICE.locator.cm2*area,'RM'+PRICE.locator.base+' + '+area.toFixed(0)+' cm²']);
+  let sub=lines.reduce((a,l)=>a+l[1],0)*qty,minAdj=0;
+  if(lines.length&&sub<PRICE.min){minAdj=PRICE.min-sub;sub=PRICE.min}
+  const total=lines.length?sub+PRICE.pos:0;
+  return {lines,qty,minAdj,total,area};
+}
+function renderQuote(){
+  const q=quote(),tb=$('priceRows');tb.textContent='';
+  if(!q||!q.lines.length){$('priceTotal').textContent='–';$('priceNote').textContent=q?'Pilih sekurang-kurangnya satu item.':'Import PCB dahulu.';return}
+  const row=(a,b,c)=>{const tr=document.createElement('tr'),t1=document.createElement('td'),t2=document.createElement('td');t1.textContent=a;if(c){const s=document.createElement('small');s.textContent=c;t1.append(s)}t2.textContent=b;tr.append(t1,t2);tb.append(tr)};
+  q.lines.forEach(l=>row(l[0]+(q.qty>1?' × '+q.qty:''),'RM '+rm(l[1]*q.qty),l[2]));
+  if(q.minAdj>0)row('Pelarasan caj minimum','RM '+rm(q.minAdj),'Minimum RM'+PRICE.min+' sebelum pos');
+  row('Pos','RM '+rm(PRICE.pos));
+  $('priceTotal').textContent='RM '+rm(q.total);
+  $('priceNote').textContent='Plat '+result.W.toFixed(1)+' × '+result.H.toFixed(1)+' mm ('+q.area.toFixed(1)+' cm²), '+result.padCount+' pad'+(result.panel.n>1?', panel '+result.panel.n+' PCB':'')+'.';
+}
+['oSt','oTp','oLc','oQty'].forEach(id=>$(id).addEventListener('input',renderQuote));
+function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+function omsg(t,c){$('oMsg').textContent=t;$('oMsg').className='omsg'+(c?' '+c:'')}
+$('oSend').onclick=async()=>{
+  const q=quote();
+  if(!q){omsg('Import fail PCB dahulu.','err');return}
+  if(files.some(f=>f.isSample)){omsg('Ini contoh. Import PCB anda sendiri dahulu.','err');return}
+  if(!q.lines.length){omsg('Pilih sekurang-kurangnya satu item.','err');return}
+  const name=$('oName').value.trim(),phone=$('oPhone').value.trim(),email=$('oEmail').value.trim(),addr=$('oAddr').value.trim();
+  if(!name||!phone||!addr){omsg('Isi nama, no. telefon dan alamat pos.','err');(!name?$('oName'):!phone?$('oPhone'):$('oAddr')).focus();return}
+  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){omsg('Alamat emel tidak sah.','err');$('oEmail').focus();return}
+  if(!ORDER_URL){omsg('Tempahan dalam talian belum diaktifkan. Hubungi 9M2IBR terus.','err');return}
+  if(/claude\.ai|claudeusercontent/.test(location.hostname)){omsg('Tempahan hanya boleh dihantar dari stensilku.github.io.','err');return}
+  const st=settings(),r=result,d=new Date(),p=x=>String(x).padStart(2,'0');
+  const id='SK-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const items=[$('oSt').checked&&'Stensil',$('oTp').checked&&'Tapak',$('oLc').checked&&'Locator'].filter(Boolean);
+  const zf=[];
+  if($('oSt').checked)zf.push({name:id+'_stensil.dxf',text:SK.writeDXF(SK.layersFor(r,'stensil',st))});
+  if($('oTp').checked)zf.push({name:id+'_tapak.dxf',text:SK.writeDXF(SK.layersFor(r,'tapak',st))});
+  if($('oLc').checked)zf.push({name:id+'_locator.dxf',text:SK.writeDXF(SK.layersFor(r,'locator',st))});
+  const tset={};KEYS.forEach(k=>tset[k]=val(k));
+  zf.push({name:'tetapan.json',text:JSON.stringify({app:'StensilKu',version:VERSION,saved:today(),settings:tset,exclude:[...exclude],pipKeys:[...pipKeys]},null,2)});
+  zf.push({name:'BACA.txt',text:readme(r,st)});
+  const lines=q.lines.map(l=>[l[0]+(q.qty>1?' x '+q.qty:''),rm(l[1]*q.qty)]);
+  if(q.minAdj>0)lines.push(['Pelarasan caj minimum',rm(q.minAdj)]);lines.push(['Pos',rm(PRICE.pos)]);
+  const order={id,name,phone,email,address:addr,notes:$('oNotes').value.trim(),items:items.join(', '),qty:q.qty,
+    plate:r.W.toFixed(1)+' x '+r.H.toFixed(1),pads:r.padCount,total:rm(q.total),lines,pcb:files.map(f=>f.name).join(', '),version:VERSION};
+  zf.push({name:'TEMPAHAN.txt',text:['Tempahan '+id,'Nama: '+name,'Telefon: '+phone,'Emel: '+email,'Alamat: '+addr,'Item: '+order.items+' x '+q.qty,'Plat: '+order.plate+' mm, '+order.pads+' pad','PCB: '+order.pcb,'Catatan: '+order.notes,'']
+    .concat(lines.map(l=>l[0]+': RM '+l[1]),['Jumlah: RM '+order.total]).join('\r\n')});
+  const btn=$('oSend');btn.disabled=true;omsg('Menghantar tempahan…');
+  try{
+    const res=await fetch(ORDER_URL,{method:'POST',body:JSON.stringify({order,zip:b64(SK.zip(zf))})});
+    const j=await res.json();
+    if(!j.ok)throw new Error(j.error||'Gagal');
+    omsg('Tempahan '+j.id+' dihantar. Terima kasih! Anda akan dihubungi untuk pengesahan dan pembayaran.','ok');
+    $('oNotes').value='';
+  }catch(e){omsg('Tempahan gagal dihantar: '+(e.message||e)+'. Cuba lagi, atau hubungi 9M2IBR.','err')}
+  finally{btn.disabled=false}
+};
 $('prPdf').onclick=async()=>{
   if(!result){msg('Import fail PCB dahulu.');return}
   const st=settings(),r=result,n=safeName(),pages=[];

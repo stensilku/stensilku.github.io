@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.2.0 — 2026-12-21
+- Bahagian 7 "Tempah stensil": pilih stensil, tapak dan/atau locator, kuantiti, anggaran harga langsung (saiz plat, bilangan pad, item, caj minimum, pos), dan borang pelanggan.
+- Tempahan dihantar ke Google Apps Script (apps-script/Code.gs): ZIP DXF disimpan ke Drive, direkod dalam Google Sheet dan diemel dengan lampiran. Pasang: apps-script/PASANG.md.
+
 ## v2.1.1 — 2026-12-21
 - Betulkan paparan telefon: tajuk setiap bahagian kini berada di dalam kad (sebelum ini terkeluar di Safari iPhone).
 - Kotak pilihan di sebelah label lebih lebar supaya teks tidak terpotong.
