@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.8.1 — 2026-12-21
+- Panduan 1: bahagian baharu "Kenapa buat stensil sendiri?" dengan 10 sebab, diletakkan sebelum langkah-langkah.
+
 ## v2.8.0 — 2026-12-21
 - Panduan dipecahkan kepada dua halaman: `panduan-buat.html` (Panduan 1) dan `panduan-guna.html` (Panduan 2). Halaman utama hanya memaparkan dua kad pautan.
 - Setiap halaman panduan ada pautan ke aplikasi dan ke panduan yang satu lagi.
