@@ -190,7 +190,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.10.0</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.10.1</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil Mylar (PET separa lutsinar) serta tapak dan locator perspeks untuk mesin laser.</p><p class="lead"><a href="#panduan-buat" class="tlink">Panduan buat stensil &rarr;</a> &nbsp;·&nbsp; <a href="#panduan-guna" class="tlink">Panduan guna stensil &rarr;</a> &nbsp;·&nbsp; <a href="#tempah" class="tlink">Tiada mesin laser? Tempah stensil &rarr;</a></p></div></section>
 
 <main class="wrap">
@@ -335,6 +335,7 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="quick"><button type="button" class="btn" data-q="mika">Mylar</button><button type="button" class="btn" data-q="perspek">Perspeks</button><button type="button" class="btn" data-q="semua">Semua</button></div>
     </div>
     <div class="row"><label for="lc">Warna layer<small>DXF dan SVG. Pilih ikut tetapan layer mesin anda.</small></label><select id="lc"><option value="b">Pad biru (Scan) · potong merah (Cut)</option><option value="a">Pad merah (Scan) · potong biru (Cut)</option></select></div>
+    <label class="chk"><input type="checkbox" id="lcSplit"><span><b>Pisahkan Scan dan Cut</b> · stensil jadi dua fail: <code>_SCAN</code> (pad sahaja) dan <code>_CUT</code> (Edge.Cuts dan lubang sahaja)</span></label>
     <div class="fmts" role="group" aria-label="Format fail">
       <span class="ctitle">Format fail<small>pilih satu atau lebih; semua dalam satu ZIP</small></span>
       <label class="chk"><input type="checkbox" id="fDXF" checked><span><b>DXF</b> · RDWorks, LaserCAD, AutoCAD</span></label>
@@ -373,7 +374,7 @@ document.documentElement.setAttribute('data-theme',t)})();
       <div class="btns"><button type="button" class="btn" id="setOut">Export tetapan</button><label class="btn" for="setIn">Import tetapan</label></div>
       <input type="file" id="setIn" accept=".json,application/json" class="vh">
     </div>
-    <details><summary>Tetapan layer RDWorks</summary><ul><li><b class="lcPad">Biru</b> · PAD_SCAN → <b>Scan</b> (stensil Mylar)</li><li><b class="lcCut">Merah</b> · POTONG → <b>Cut</b> (Edge.Cuts/bingkai, lubang pin, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>DXF tidak membawa mod Scan/Cut; RDWorks menetapkan mod mengikut warna layer. Selepas import, semak mod setiap layer dalam panel Layer. Jika terbalik, tukar <b>Warna layer</b> di atas.</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
+    <details><summary>Tetapan layer RDWorks</summary><ul><li><b class="lcPad">Biru</b> · PAD_SCAN → <b>Scan</b> (stensil Mylar)</li><li><b class="lcCut">Merah</b> · POTONG → <b>Cut</b> (Edge.Cuts/bingkai, lubang pin, poket)</li><li><b style="color:var(--ok)">Hijau · RUJUKAN_PCB</b> → Scan ringan, atau padam</li><li>Jika pad dan bingkai masih masuk mod yang salah, tandakan <b>Pisahkan Scan dan Cut</b>: import fail <code>_SCAN</code>, pilih semua, tetapkan layer itu <b>Scan</b>; kemudian import <code>_CUT</code> dan tetapkan <b>Cut</b>.</li><li>DXF tidak membawa mod Scan/Cut; RDWorks menetapkan mod mengikut warna layer. Selepas import, semak mod setiap layer dalam panel Layer. Jika terbalik, tukar <b>Warna layer</b> di atas.</li><li>Semasa import, pastikan unit mm dan skala 1:1.</li></ul></details>
   </section>
   <section class="card">
     <h2 class="ct" data-n="6">Corak ujian</h2>
@@ -464,7 +465,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v2.10.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v2.10.1 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1571,11 +1572,11 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v2.10.0';
+const VERSION = 'v2.10.1';
 // ---- tempahan: tetapan pembuat ----
 const ORDER_URL = '';   // URL web app Google Apps Script (berakhir /exec). Lihat apps-script/PASANG.md
 const PRICE = { stensil:{base:10, cm2:0.10, pad:0.05}, tapak:{base:2, cm2:0.05}, locator:{base:2, cm2:0.05}, min:15, pos:8 };
-const KEYS = ['lc','oSt','oTp','oLc','oQty','prPaper','prBW','wpOn','wpMin','wpCov','wpCell','pCols','pRows','pGap','pSt','pTp','pLc','pAll','fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
+const KEYS = ['lc','lcSplit','oSt','oTp','oLc','oQty','prPaper','prBW','wpOn','wpMin','wpCov','wpCell','pCols','pRows','pGap','pSt','pTp','pLc','pAll','fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
@@ -1862,14 +1863,17 @@ $('dl').onclick=async()=>{
   if($('pLc').checked)sets.locator=SK.layersFor(r,'locator',st);
   if($('pAll').checked)sets.semua=SK.mergeLayers([].concat(SK.layersFor(r,'stensil',st,0),SK.layersFor(r,'tapak',st,r.W+gap),SK.layersFor(r,'locator',st,2*(r.W+gap))));
   if(!Object.keys(sets).length){msg('Pilih sekurang-kurangnya satu plat.');return}
+  const orig=Object.assign({},sets);
+  if($('lcSplit').checked)['stensil','semua'].forEach(k=>{if(!sets[k])return;const L=sets[k];
+    sets[k+'_SCAN']=L.filter(l=>l.name!=='POTONG');sets[k+'_CUT']=L.filter(l=>l.name==='POTONG');delete sets[k]});
   const files=[];
   const multi=fmts.length+($('fGC').checked?1:0)>1;
   fmts.forEach(([ext,,fn])=>Object.keys(sets).forEach(k=>files.push({name:(multi?ext.toUpperCase()+'/':'')+n+'_'+k+'.'+ext,text:fn(sets[k])})));
   if($('fGC').checked){
     const base={smax:num('gcSmax',1000),mode:$('gcMode').value,pad:{p:num('gcPadP',40),f:num('gcPadF',1500),iv:num('gcPadIv',0.1),passes:num('gcPadN',1),outline:$('gcPadOut').checked},ref:{on:$('gcRef').checked,p:15,f:2000}};
     const mica={p:num('gcMicaP',80),f:num('gcMicaF',600),passes:num('gcMicaN',1)},acr={p:num('gcAcrP',100),f:num('gcAcrF',150),passes:num('gcAcrN',6)};
-    [['stensil',mica],['tapak',acr],['locator',acr]].filter(([k])=>sets[k]).forEach(([k,cut])=>files.push({name:(multi?'GCODE/':'')+n+'_'+k+'.gcode',
-      text:SK.writeGCODE(sets[k],Object.assign({},base,{cut,title:'StensilKu '+VERSION+' - '+n+' - '+k})) }));
+    [['stensil',mica],['tapak',acr],['locator',acr]].filter(([k])=>orig[k]).forEach(([k,cut])=>files.push({name:(multi?'GCODE/':'')+n+'_'+k+'.gcode',
+      text:SK.writeGCODE(orig[k],Object.assign({},base,{cut,title:'StensilKu '+VERSION+' - '+n+' - '+k})) }));
   }
   if(!files.length){msg('Fail G-code hanya untuk stensil, tapak dan locator. Pilih salah satu plat itu.');return}
   // satu fail sahaja: muat turun terus jika pelayar membenarkan (cth GitHub Pages)

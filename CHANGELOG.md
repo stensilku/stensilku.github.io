@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.10.1 — 2026-12-21
+- Pilihan baharu **Pisahkan Scan dan Cut** di bahagian Export: plat stensil dieksport sebagai dua fail, `_SCAN` (pad sahaja) dan `_CUT` (Edge.Cuts/bingkai dan lubang sahaja), supaya mod setiap fail boleh ditetapkan berasingan dalam RDWorks.
+
 ## v2.10.0 — 2026-12-21
 - Warna layer DXF/SVG ditukar: PAD_SCAN kini **biru** (Scan), POTONG (Edge.Cuts/bingkai, lubang pin, poket) kini **merah** (Cut). Susunan lama menyebabkan RDWorks memotong pad dan scan bingkai.
 - Tetapan baharu **Warna layer** di bahagian Export untuk memilih susunan lama (pad merah, potong biru).
