@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.7.0 — 2026-12-21
+- Format export baharu: SVG (LightBurn, LaserGRBL, Inkscape; unit mm) dan PLT/HPGL (RDWorks; pen 1 = pad, 2 = potong, 3 = rujukan). Pilih satu atau lebih; setiap format dalam folder sendiri dalam ZIP.
+
 ## v1.6.0 — 2026-12-21
 - Butang Export tetapan dan Import tetapan (fail `.json`): semua tetapan, pad yang dibuang dan pilihan pin-in-paste.
 
