@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.11.2 — 2026-12-21
+- Pendekkan sahaja: arah dibetulkan. Pad kini dipendekkan dari **hujung dalam** (arah ke badan komponen); hujung luar dan lebar kekal.
+
 ## v2.11.1 — 2026-12-21
 - Pendekkan sahaja: pad kini dipendekkan dari **hujung luar** sahaja (arah keluar dari pusat komponen); hujung dalam dan lebar kekal.
 - Tetapan baharu **Pendekkan (%)** khusus untuk komponen ini, lalai 20% panjang pad, berasingan daripada nilai pengecilan umum.
