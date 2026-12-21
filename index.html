@@ -190,7 +190,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.9.0</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v2.9.1</span><div class="tools"><a class="chip navl" href="#panduan">Panduan</a><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil Mylar (PET separa lutsinar) serta tapak dan locator perspeks untuk mesin laser.</p><p class="lead"><a href="#panduan-buat" class="tlink">Panduan buat stensil &rarr;</a> &nbsp;·&nbsp; <a href="#panduan-guna" class="tlink">Panduan guna stensil &rarr;</a> &nbsp;·&nbsp; <a href="#tempah" class="tlink">Tiada mesin laser? Tempah stensil &rarr;</a></p></div></section>
 
 <main class="wrap">
@@ -389,10 +389,11 @@ document.documentElement.setAttribute('data-theme',t)})();
     <p class="lead2">Tiada mesin laser? Tempah plat untuk PCB yang sedang dibuka. Fail DXF dihantar terus kepada pembuat bersama tempahan anda.</p>
     <div class="fmts" role="group" aria-label="Item tempahan">
       <span class="ctitle">Item</span>
-      <label class="chk"><input type="checkbox" id="oSt" checked><span><b>Stensil</b> · filem Mylar</span></label>
-      <label class="chk"><input type="checkbox" id="oTp"><span><b>Tapak</b> · perspeks</span></label>
-      <label class="chk"><input type="checkbox" id="oLc"><span><b>Locator</b> · perspeks setebal PCB</span></label>
+      <label class="chk"><input type="checkbox" id="oSt" checked><span><b>Stensil</b> · Mylar 6 mil (0.15 mm)</span></label>
+      <label class="chk"><input type="checkbox" id="oTp"><span><b>Tapak</b> · perspeks 1 mm</span></label>
+      <label class="chk"><input type="checkbox" id="oLc"><span><b>Locator</b> · perspeks 1 mm</span></label>
     </div>
+    <p class="pnote ospec"><b>Bahan:</b> stensil dipotong daripada filem Mylar 6 mil (0.15 mm). Tapak dan locator daripada perspeks 1 mm, sesuai untuk PCB setebal 1.2 mm. Untuk PCB dengan ketebalan lain, nyatakan dalam Catatan.</p>
     <div class="row"><label for="oQty">Kuantiti set</label><input type="number" id="oQty" value="1" min="1" max="20" step="1"></div>
     <table class="price" aria-label="Anggaran harga"><tbody id="priceRows"></tbody><tfoot><tr><td>Jumlah anggaran</td><td id="priceTotal">–</td></tr></tfoot></table>
     <p class="pnote" id="priceNote"></p>
@@ -401,7 +402,7 @@ document.documentElement.setAttribute('data-theme',t)})();
       <label>No. telefon / WhatsApp<input type="tel" id="oPhone" autocomplete="tel" required></label>
       <label>Emel<input type="email" id="oEmail" autocomplete="email"></label>
       <label>Alamat pos<textarea id="oAddr" rows="3" autocomplete="street-address" required></textarea></label>
-      <label>Catatan<textarea id="oNotes" rows="2" placeholder="cth ketebalan perspeks, tarikh perlu"></textarea></label>
+      <label>Catatan<textarea id="oNotes" rows="2" placeholder="cth ketebalan PCB jika bukan 1.2 mm, tarikh perlu"></textarea></label>
     </div>
     <p class="pnote">Nama, telefon, alamat dan fail PCB anda dihantar kepada pembuat stensil untuk memproses tempahan. Harga akhir disahkan sebelum pembayaran.</p>
     <div class="btns"><button type="button" class="btn primary" id="oSend">Hantar tempahan</button></div>
@@ -462,7 +463,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </div>
 </section>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v2.9.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v2.9.1 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1565,7 +1566,7 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v2.9.0';
+const VERSION = 'v2.9.1';
 // ---- tempahan: tetapan pembuat ----
 const ORDER_URL = '';   // URL web app Google Apps Script (berakhir /exec). Lihat apps-script/PASANG.md
 const PRICE = { stensil:{base:10, cm2:0.10, pad:0.05}, tapak:{base:2, cm2:0.05}, locator:{base:2, cm2:0.05}, min:15, pos:8 };
@@ -1893,9 +1894,9 @@ const rm=v=>v.toFixed(2);
 function quote(){
   const r=result;if(!r)return null;
   const area=r.W*r.H/100,qty=Math.max(1,Math.min(20,Math.round(num('oQty',1)))),lines=[];
-  if($('oSt').checked)lines.push(['Stensil Mylar',PRICE.stensil.base+PRICE.stensil.cm2*area+PRICE.stensil.pad*r.padCount,'RM'+PRICE.stensil.base+' + '+area.toFixed(0)+' cm² + '+r.padCount+' pad']);
-  if($('oTp').checked)lines.push(['Tapak perspeks',PRICE.tapak.base+PRICE.tapak.cm2*area,'RM'+PRICE.tapak.base+' + '+area.toFixed(0)+' cm²']);
-  if($('oLc').checked)lines.push(['Locator perspeks',PRICE.locator.base+PRICE.locator.cm2*area,'RM'+PRICE.locator.base+' + '+area.toFixed(0)+' cm²']);
+  if($('oSt').checked)lines.push(['Stensil Mylar 0.15 mm',PRICE.stensil.base+PRICE.stensil.cm2*area+PRICE.stensil.pad*r.padCount,'RM'+PRICE.stensil.base+' + '+area.toFixed(0)+' cm² + '+r.padCount+' pad']);
+  if($('oTp').checked)lines.push(['Tapak perspeks 1 mm',PRICE.tapak.base+PRICE.tapak.cm2*area,'RM'+PRICE.tapak.base+' + '+area.toFixed(0)+' cm²']);
+  if($('oLc').checked)lines.push(['Locator perspeks 1 mm',PRICE.locator.base+PRICE.locator.cm2*area,'RM'+PRICE.locator.base+' + '+area.toFixed(0)+' cm²']);
   let sub=lines.reduce((a,l)=>a+l[1],0)*qty,minAdj=0;
   if(lines.length&&sub<PRICE.min){minAdj=PRICE.min-sub;sub=PRICE.min}
   const total=lines.length?sub+PRICE.pos:0;

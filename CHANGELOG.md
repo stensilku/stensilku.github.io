@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.9.1 — 2026-12-21
+- Tempahan: spesifikasi bahan dinyatakan. Stensil Mylar 6 mil (0.15 mm); tapak dan locator perspeks 1 mm, sesuai untuk PCB 1.2 mm. Ketebalan PCB lain dinyatakan dalam Catatan.
+- Baris harga dan emel tempahan kini menyebut ketebalan bahan.
+
 ## v2.9.0 — 2026-12-21
 - Bahan stensil dinamakan semula: "mika" ditukar kepada **Mylar** (PET separa lutsinar) dalam app, panduan, fail export (nota dan PDF) dan tempahan.
 - Butang pantas export: Mylar / Perspeks / Semua.
