@@ -1,8 +1,8 @@
 {
-  "version": "v1.4.0",
+  "version": "v1.5.0",
   "date": "2026-12-21",
   "notes": [
-    "Pin-in-paste: isi solder paste pada lubang THT (cth kaki USB-C)",
-    "Klik pad THT bergaris biru untuk isi"
+    "Pilih bucu plat yang dibulatkan",
+    "Bucu atas tajam secara lalai untuk lekatan pita"
   ]
 }

@@ -110,6 +110,14 @@ input:focus,select:focus{border-color:var(--accent)}
 .exinfo:empty{display:none}.exinfo{color:var(--text)!important;font-weight:600}
 #hov{position:absolute;left:10px;top:10px;max-width:calc(100% - 80px);font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 10px;box-shadow:var(--shadow);pointer-events:none}
 #hov:empty{display:none}
+.corners{display:grid;gap:8px}
+.ctitle{font-size:14.5px}.ctitle small{display:block;color:var(--faint);font-size:12.5px;line-height:1.3}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 56px auto;gap:6px;position:relative}
+.cc{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:13.5px;font-weight:600;cursor:pointer}
+.cc input{width:20px;height:20px;accent-color:var(--accent)}
+.cc.tr,.cc.br{justify-content:flex-end;flex-direction:row-reverse}
+.cc:has(input:checked){border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.cplate{grid-column:1/-1;border:2px solid var(--cut);background:var(--mica);border-radius:var(--rtl,0) var(--rtr,0) var(--rbr,0) var(--rbl,0);margin:0 18%}
 #drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;display:block;background:var(--surface-2)}
 #drop.over,#drop:hover{border-color:var(--accent);background:var(--accent-soft)}
 #drop b{color:var(--accent);font-family:var(--display);font-size:17px;font-weight:600}
@@ -150,7 +158,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.4.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.5.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
 
 <main class="wrap">
@@ -232,6 +240,16 @@ document.documentElement.setAttribute('data-theme',t)})();
     <div class="row hid" id="rowFixW"><label for="fixW">Lebar plat (mm)</label><input type="number" id="fixW" value="100" step="1" min="10"></div>
     <div class="row hid" id="rowFixH"><label for="fixH">Tinggi plat (mm)</label><input type="number" id="fixH" value="80" step="1" min="10"></div>
     <div class="row"><label for="cornerR">Jejari bucu plat (mm)</label><input type="number" id="cornerR" value="3" step="0.5" min="0"></div>
+    <div class="corners" role="group" aria-label="Bucu yang dibulatkan">
+      <span class="ctitle">Bucu yang dibulatkan<small>bucu atas tajam memudahkan stensil dilekat dengan pita</small></span>
+      <div class="cgrid">
+        <label class="cc tl"><input type="checkbox" id="cTL"><span>Atas kiri</span></label>
+        <label class="cc tr"><input type="checkbox" id="cTR"><span>Atas kanan</span></label>
+        <i class="cplate" aria-hidden="true"></i>
+        <label class="cc bl"><input type="checkbox" id="cBL" checked><span>Bawah kiri</span></label>
+        <label class="cc br"><input type="checkbox" id="cBR" checked><span>Bawah kanan</span></label>
+      </div>
+    </div>
     <label class="chk"><input type="checkbox" id="refStencil"> Garisan rujukan PCB pada stensil</label>
   </fieldset>
 
@@ -264,7 +282,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v1.4.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v1.5.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -625,15 +643,20 @@ var SK = (function () {
   }
 
   // ---------- plates ----------
-  function roundRect(x0, y0, x1, y1, r) {
+  // c: which corners are rounded {tl,tr,bl,br} (y up, so top = y1); omitted = all
+  function roundRect(x0, y0, x1, y1, r, c) {
     r = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2));
+    c = c || { tl: true, tr: true, bl: true, br: true };
     if (r < 1e-6) return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
     var o = [];
-    function corner(cx, cy, a0) { arcPts(cx, cy, r, a0, a0 + Math.PI / 2).forEach(function (p) { o.push(p); }); }
-    corner(x1 - r, y0 + r, -Math.PI / 2);
-    corner(x1 - r, y1 - r, 0);
-    corner(x0 + r, y1 - r, Math.PI / 2);
-    corner(x0 + r, y0 + r, Math.PI);
+    function corner(on, cx, cy, a0, px, py) {
+      if (!on) { o.push([px, py]); return; }
+      arcPts(cx, cy, r, a0, a0 + Math.PI / 2).forEach(function (p) { o.push(p); });
+    }
+    corner(c.br, x1 - r, y0 + r, -Math.PI / 2, x1, y0);
+    corner(c.tr, x1 - r, y1 - r, 0, x1, y1);
+    corner(c.tl, x0 + r, y1 - r, Math.PI / 2, x0, y1);
+    corner(c.bl, x0 + r, y0 + r, Math.PI, x0, y0);
     return o;
   }
   function offsetPts(pts, d, round) {
@@ -690,7 +713,7 @@ var SK = (function () {
     var bx0 = W / 2 - bw / 2, by0 = H / 2 - bh / 2;
 
     var k = st.kerf / 2;
-    var frame = roundRect(-k, -k, W + k, H + k, st.cornerR + k);
+    var frame = roundRect(-k, -k, W + k, H + k, st.cornerR + k, st.corners);
     var e = st.holeInset, hr = Math.max(0.1, st.holeD / 2 - k);
     var holes = [[e, e], [W - e, e], [e, H - e], [W - e - (st.asym ? st.asymOff : 0), H - e]]
       .map(function (p) { return { x: p[0], y: p[1], r: hr }; });
@@ -1093,8 +1116,8 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v1.4.0';
-const KEYS = ['pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
+const VERSION = 'v1.5.0';
+const KEYS = ['cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
@@ -1105,11 +1128,12 @@ function settings(){
   const mm=$('smMm').checked;
   return {shrinkMode:mm?'mm':'pct',shrink:mm?num('shrinkMm',0):num('shrinkPct',100),minOpen:num('minOpen',0),
     sizeMode:$('szFixed').checked?'fixed':'margin',margin:num('margin',20),fixW:num('fixW',100),fixH:num('fixH',80),
-    cornerR:num('cornerR',0),mirror:$('mirror').checked,kerf:num('kerf',0),holes:$('holes').checked,holeD:num('holeD',3.2),
+    cornerR:num('cornerR',0),corners:{tl:$('cTL').checked,tr:$('cTR').checked,bl:$('cBL').checked,br:$('cBR').checked},mirror:$('mirror').checked,kerf:num('kerf',0),holes:$('holes').checked,holeD:num('holeD',3.2),
     holeInset:num('holeInset',6),asym:$('asym').checked,asymOff:num('asymOff',6),clearance:num('clearance',0.15),
     notch:$('notch').checked,notchR:num('notchR',5),exclude,pipKeys,pipAll:$('pipAll').checked,pipRe:refRegex('pipRefs'),pipGrow:num('pipGrow',0),refStencil:$('refStencil').checked,refBase:$('refBase').checked};
 }
 function toggles(){
+  const pl=document.querySelector('.cplate');if(pl)[['tl','cTL'],['tr','cTR'],['bl','cBL'],['br','cBR']].forEach(([k,id])=>pl.style.setProperty('--r'+k,$(id).checked?'14px':'0'));
   const mm=$('smMm').checked,fx=$('szFixed').checked;
   $('rowMm').classList.toggle('hid',!mm);$('rowPct').classList.toggle('hid',mm);
   $('rowMargin').classList.toggle('hid',fx);$('rowFixW').classList.toggle('hid',!fx);$('rowFixH').classList.toggle('hid',!fx);

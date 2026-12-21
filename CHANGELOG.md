@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.0 — 2026-12-21
+- Pilih bucu plat yang dibulatkan (atas kiri/kanan, bawah kiri/kanan). Lalai: bucu atas tajam supaya stensil mudah dilekat dengan pita, bucu bawah bulat.
+
 ## v1.4.0 — 2026-12-21
 - Pin-in-paste untuk pad THT (cth kaki shield USB-C): pilih semua, ikut rujukan (`J1, USB*`), atau klik pad THT bergaris biru pada pratonton.
 - Bukaan pin-in-paste ikut saiz pad tembaga dan boleh dibesarkan (lalai 0.1 mm setiap sisi); ia tidak dikecilkan bersama pad SMD.
