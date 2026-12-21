@@ -6,3 +6,4 @@
 - Jana stensil, tapak dan locator perspeks dengan lubang penjajaran, poket PCB dan takuk jari.
 - Export ZIP dengan DXF untuk RDWorks (PAD_SCAN, POTONG, RUJUKAN_PCB).
 - Tema ala Murai Net dalam warna tembaga, dengan mod terang/gelap.
+- Favicon dan ikon aplikasi (PWA manifest, ikon iPhone/Android).
