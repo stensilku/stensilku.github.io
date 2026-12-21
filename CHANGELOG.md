@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.8.0 — 2026-12-21
+- Export G-code untuk laser GRBL (LaserGRBL, LightBurn): scan pad dengan sela boleh diubah, kemudian lubang dan poket, bingkai luar terakhir.
+- Tetapan kuasa %, laju mm/min dan bilangan laluan berasingan untuk scan pad, potong mika dan potong perspeks; mod M4/M3 dan S maksimum.
+- Anggaran masa dalam setiap fail .gcode.
+
 ## v1.7.0 — 2026-12-21
 - Format export baharu: SVG (LightBurn, LaserGRBL, Inkscape; unit mm) dan PLT/HPGL (RDWorks; pen 1 = pad, 2 = potong, 3 = rujukan). Pilih satu atau lebih; setiap format dalam folder sendiri dalam ZIP.
 

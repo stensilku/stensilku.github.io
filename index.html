@@ -123,6 +123,11 @@ input:focus,select:focus{border-color:var(--accent)}
 .vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 label.btn:has(+ .vh:focus-visible),label.btn:focus-visible{outline:2px solid var(--accent)}
 .fmts{display:grid;gap:0}
+.gcbox{display:grid;gap:8px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.gcbox b{font:600 15.5px/1.3 var(--display)}.gcbox p{font-size:13.5px;color:var(--muted)}
+.gch{font-weight:600;font-size:14px;margin-top:6px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g3 label{display:grid;gap:4px;font-size:12.5px;color:var(--muted)}.g3 input{color:var(--text)}
 #drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;cursor:pointer;display:block;background:var(--surface-2)}
 #drop.over,#drop:hover{border-color:var(--accent);background:var(--accent-soft)}
 #drop b{color:var(--accent);font-family:var(--display);font-size:17px;font-weight:600}
@@ -163,7 +168,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.7.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M140 104h232a36 36 0 0 1 36 36v232a36 36 0 0 1-36 36H140a36 36 0 0 1-36-36V140a36 36 0 0 1 36-36ZM212 212h88v88h-88ZM190 146h24v44h-24ZM190 322h24v44h-24ZM146 190h44v24h-44ZM322 190h44v24h-44ZM226 146h24v44h-24ZM226 322h24v44h-24ZM146 226h44v24h-44ZM322 226h44v24h-44ZM262 146h24v44h-24ZM262 322h24v44h-24ZM146 262h44v24h-44ZM322 262h44v24h-44ZM298 146h24v44h-24ZM298 322h24v44h-24ZM146 298h44v24h-44ZM322 298h44v24h-44Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.8.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
 
 <main class="wrap">
@@ -285,6 +290,22 @@ document.documentElement.setAttribute('data-theme',t)})();
       <label class="chk"><input type="checkbox" id="fDXF" checked><span><b>DXF</b> · RDWorks, LaserCAD, AutoCAD</span></label>
       <label class="chk"><input type="checkbox" id="fSVG"><span><b>SVG</b> · LightBurn, LaserGRBL, Inkscape</span></label>
       <label class="chk"><input type="checkbox" id="fPLT"><span><b>PLT</b> (HPGL) · RDWorks, pemotong plotter</span></label>
+      <label class="chk"><input type="checkbox" id="fGC"><span><b>G-code</b> · laser diod GRBL, LaserGRBL</span></label>
+    </div>
+    <div class="gcbox hid" id="gcBox">
+      <b>Tetapan G-code</b>
+      <p>Nilai permulaan sahaja. Uji pada sisa bahan dahulu. Laser diod biru tidak boleh memotong perspeks lutsinar.</p>
+      <div class="row"><label for="gcMode">Mod laser<small>M4 dinamik (disyorkan), M3 tetap</small></label><select id="gcMode"><option value="M4">M4</option><option value="M3">M3</option></select></div>
+      <div class="row"><label for="gcSmax">S maksimum<small>$30 dalam GRBL</small></label><input type="number" id="gcSmax" value="1000" step="1" min="1"></div>
+      <span class="gch">Scan pad (stensil)</span>
+      <div class="g3"><label>Kuasa %<input type="number" id="gcPadP" value="40" min="0" max="100" step="1"></label><label>Laju mm/min<input type="number" id="gcPadF" value="1500" min="10" step="10"></label><label>Sela mm<input type="number" id="gcPadIv" value="0.1" min="0.02" step="0.01"></label></div>
+      <div class="g3"><label>Laluan<input type="number" id="gcPadN" value="1" min="1" max="20" step="1"></label></div>
+      <label class="chk"><input type="checkbox" id="gcPadOut" checked><span>Garis luar setiap pad selepas scan</span></label>
+      <span class="gch">Potong mika (stensil)</span>
+      <div class="g3"><label>Kuasa %<input type="number" id="gcMicaP" value="80" min="0" max="100" step="1"></label><label>Laju mm/min<input type="number" id="gcMicaF" value="600" min="10" step="10"></label><label>Laluan<input type="number" id="gcMicaN" value="1" min="1" max="50" step="1"></label></div>
+      <span class="gch">Potong perspeks (tapak &amp; locator)</span>
+      <div class="g3"><label>Kuasa %<input type="number" id="gcAcrP" value="100" min="0" max="100" step="1"></label><label>Laju mm/min<input type="number" id="gcAcrF" value="150" min="10" step="10"></label><label>Laluan<input type="number" id="gcAcrN" value="6" min="1" max="50" step="1"></label></div>
+      <label class="chk"><input type="checkbox" id="gcRef"><span>Ukir garis rujukan PCB (kuasa 15%)</span></label>
     </div>
     <div class="btns"><button class="btn primary" id="dl">Muat turun ZIP</button><button class="btn" id="demo">Muat contoh</button></div>
     <p id="msg">ZIP mengandungi stensil, tapak, locator, semua-dalam-satu dan BACA.txt, dalam format yang dipilih.</p>
@@ -299,7 +320,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </section>
 </main>
 <div id="toast" role="status" aria-live="polite" hidden><b id="tTitle"></b><p id="tText"></p><div class="acts"><button class="btn primary" id="tBtn">Muat semula</button><button class="btn x" id="tX" aria-label="Tutup">×</button></div></div>
-<footer class="foot"><div class="wrap"><span>StensilKu v1.7.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v1.8.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -844,6 +865,85 @@ var SK = (function () {
     return o.join('\n') + '\n';
   }
 
+  // ---------- G-code (GRBL laser) ----------
+  // o: {title, smax, mode:'M4'|'M3', pad:{p,f,iv,passes,outline}, cut:{p,f,passes}, ref:{on,p,f}}
+  function hatch(polys, iv) {
+    var edges = [];
+    polys.forEach(function (p) {
+      for (var i = 0, n = p.length; i < n; i++) {
+        var a = p[i], b = p[(i + 1) % n];
+        if (a[1] === b[1]) continue;
+        var lo = a[1] < b[1] ? a : b, hi = a[1] < b[1] ? b : a;
+        edges.push({ y0: lo[1], y1: hi[1], x0: lo[0], k: (hi[0] - lo[0]) / (hi[1] - lo[1]) });
+      }
+    });
+    if (!edges.length) return [];
+    edges.sort(function (e1, e2) { return e1.y0 - e2.y0; });
+    var ymin = edges[0].y0, ymax = -Infinity;
+    edges.forEach(function (e) { if (e.y1 > ymax) ymax = e.y1; });
+    var lines = [], active = [], ei = 0, dir = 0;
+    for (var y = ymin + iv / 2; y < ymax; y += iv) {
+      while (ei < edges.length && edges[ei].y0 <= y) active.push(edges[ei++]);
+      active = active.filter(function (e) { return e.y1 > y; });
+      var xs = [];
+      active.forEach(function (e) { if (e.y0 <= y) xs.push(e.x0 + (y - e.y0) * e.k); });
+      if (xs.length < 2) continue;
+      xs.sort(function (a, b) { return a - b; });
+      var segs = [];
+      for (var j = 0; j + 1 < xs.length; j += 2) if (xs[j + 1] - xs[j] > 1e-4) segs.push([xs[j], xs[j + 1]]);
+      if (!segs.length) continue;
+      if (dir) { segs.reverse(); segs = segs.map(function (sg) { return [sg[1], sg[0]]; }); }
+      lines.push({ y: y, segs: segs }); dir ^= 1;
+    }
+    return lines;
+  }
+  function writeGCODE(layers, o) {
+    var b = layerBounds(layers), out = [], cur = [0, 0], tCut = 0, tMove = 0;
+    var smax = o.smax || 1000, sp = function (pct) { return Math.round(Math.max(0, Math.min(100, pct)) / 100 * smax); };
+    function f(n) { return (Math.round(n * 1000) / 1000).toFixed(3).replace(/\.?0+$/, ''); }
+    function X(x, dx) { return x + dx - b[0]; } function Y(y) { return y - b[1]; }
+    function g0(x, y) { tMove += Math.hypot(x - cur[0], y - cur[1]) / 6000; out.push('G0 X' + f(x) + ' Y' + f(y)); cur = [x, y]; }
+    function g1(x, y, s, feed) { tCut += Math.hypot(x - cur[0], y - cur[1]) / feed; out.push('G1 X' + f(x) + ' Y' + f(y) + ' S' + s + ' F' + feed); cur = [x, y]; }
+    function path(p, dx, s, feed) {
+      if (p.length < 2) return;
+      g0(X(p[0][0], dx), Y(p[0][1]));
+      for (var i = 1; i <= p.length; i++) { var q = p[i % p.length]; g1(X(q[0], dx), Y(q[1]), s, feed); }
+    }
+    var L = {}; layers.forEach(function (l) { L[l.color] = L[l.color] || []; L[l.color].push(l); });
+    out.push('; ' + (o.title || 'StensilKu'), '; Unit mm. Asal (0,0) = bucu kiri bawah plat. GRBL mod laser ($32=1) disyorkan.',
+      '; Uji tetapan kuasa/kelajuan pada sisa bahan dahulu.', 'G21', 'G90', 'G0 X0 Y0', o.mode === 'M3' ? 'M3 S0' : 'M4 S0');
+    (L[1] || []).forEach(function (l) {
+      var dx = l.dx || 0, polys = l.polys || [];
+      if (!polys.length) return;
+      var s = sp(o.pad.p), feed = o.pad.f;
+      out.push('; --- PAD_SCAN: isi pad (sela ' + o.pad.iv + ' mm) ---');
+      for (var pass = 0; pass < Math.max(1, o.pad.passes); pass++) {
+        hatch(polys, Math.max(0.02, o.pad.iv)).forEach(function (ln) {
+          ln.segs.forEach(function (sg) { g0(X(sg[0], dx), Y(ln.y)); g1(X(sg[1], dx), Y(ln.y), s, feed); });
+        });
+        if (o.pad.outline) polys.forEach(function (p) { path(p, dx, s, feed); });
+      }
+    });
+    if (o.ref && o.ref.on) (L[3] || []).forEach(function (l) {
+      out.push('; --- RUJUKAN_PCB: garis rujukan ---');
+      (l.polys || []).forEach(function (p) { path(p, l.dx || 0, sp(o.ref.p), o.ref.f); });
+    });
+    (L[5] || []).forEach(function (l) {
+      var dx = l.dx || 0, polys = (l.polys || []).slice();
+      var areas = polys.map(function (p) { return Math.abs(areaP(p)); }), maxA = Math.max.apply(null, areas.concat([0]));
+      var inner = polys.filter(function (p, i) { return areas[i] < maxA; }), frame = polys.filter(function (p, i) { return areas[i] === maxA; });
+      (l.circles || []).forEach(function (c) { inner.unshift(circlePts(c.x, c.y, c.r)); });
+      var s = sp(o.cut.p), feed = o.cut.f, n = Math.max(1, o.cut.passes);
+      out.push('; --- POTONG: lubang & poket dahulu, bingkai luar terakhir (' + n + ' laluan) ---');
+      for (var pass = 0; pass < n; pass++) inner.forEach(function (p) { path(p, dx, s, feed); });
+      for (var pass2 = 0; pass2 < n; pass2++) frame.forEach(function (p) { path(p, dx, s, feed); });
+    });
+    out.push('M5', 'G0 X0 Y0', 'M2');
+    var mins = tCut + tMove;
+    out.splice(3, 0, '; Anggaran masa: ' + (mins < 1 ? Math.max(1, Math.round(mins * 60)) + ' saat' : mins.toFixed(1) + ' minit') + ' (tanpa pecutan)');
+    return out.join('\n') + '\n';
+  }
+
   function padPolys(r) { var a = []; r.pads.forEach(function (pd) { if (pd.excluded || pd.cand) return; pd.paths.forEach(function (q) { a.push(q); }); }); return a; }
 
   function layersFor(r, which, st, dx) {
@@ -1174,7 +1274,7 @@ var SK = (function () {
 
   return {
     parseDXF: parseDXF, extract: extract, build: build, writeDXF: writeDXF, layersFor: layersFor,
-    mergeLayers: mergeLayers, zip: zip, writeSVG: writeSVG, writePLT: writePLT, parseKicad: parseKicad, sampleDXF: sampleDXF, padPolys: padPolys, bboxP: bboxP, areaP: areaP
+    mergeLayers: mergeLayers, zip: zip, writeSVG: writeSVG, writePLT: writePLT, writeGCODE: writeGCODE, hatch: hatch, parseKicad: parseKicad, sampleDXF: sampleDXF, padPolys: padPolys, bboxP: bboxP, areaP: areaP
   };
 })();
 if (typeof module !== 'undefined') module.exports = SK;
@@ -1187,8 +1287,8 @@ const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let exclude = new Set(), pipKeys = new Set();
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
-const VERSION = 'v1.7.0';
-const KEYS = ['fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
+const VERSION = 'v1.8.0';
+const KEYS = ['fGC','gcMode','gcSmax','gcPadP','gcPadF','gcPadIv','gcPadN','gcPadOut','gcMicaP','gcMicaF','gcMicaN','gcAcrP','gcAcrF','gcAcrN','gcRef','fDXF','fSVG','fPLT','cTL','cTR','cBL','cBR','pipAll','pipRefs','pipGrow','exRefs','ghost','units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
@@ -1204,6 +1304,7 @@ function settings(){
     notch:$('notch').checked,notchR:num('notchR',5),exclude,pipKeys,pipAll:$('pipAll').checked,pipRe:refRegex('pipRefs'),pipGrow:num('pipGrow',0),refStencil:$('refStencil').checked,refBase:$('refBase').checked};
 }
 function toggles(){
+  $('gcBox').classList.toggle('hid',!$('fGC').checked);
   const pl=document.querySelector('.cplate');if(pl)[['tl','cTL'],['tr','cTR'],['bl','cBL'],['br','cBR']].forEach(([k,id])=>pl.style.setProperty('--r'+k,$(id).checked?'14px':'0'));
   const mm=$('smMm').checked,fx=$('szFixed').checked;
   $('rowMm').classList.toggle('hid',!mm);$('rowPct').classList.toggle('hid',mm);
@@ -1399,7 +1500,7 @@ function readme(r,st){
   'Lubang: '+(st.holes?st.holeD+' mm, '+st.holeInset+' mm dari tepi'+(st.asym?', satu dianjak '+st.asymOff+' mm':''):'tiada'),
   'Kelegaan poket: '+st.clearance+' mm, kerf: '+st.kerf+' mm'+(st.mirror?', DICERMIN':''),'',
   'Layer / warna:','  Merah  PAD_SCAN    -> Scan (stensil mika)   [PLT: pen 1]','  Biru   POTONG      -> Cut                   [PLT: pen 2]','  Hijau  RUJUKAN_PCB -> Scan ringan atau padam [PLT: pen 3]','',
-  'Format:','  DXF -> RDWorks, LaserCAD, AutoCAD','  SVG -> LightBurn, LaserGRBL, Inkscape (unit mm)','  PLT -> RDWorks / plotter (HPGL, 40 unit = 1 mm)','',
+  'Format:','  DXF -> RDWorks, LaserCAD, AutoCAD','  SVG -> LightBurn, LaserGRBL, Inkscape (unit mm)','  PLT -> RDWorks / plotter (HPGL, 40 unit = 1 mm)','  GCODE -> laser GRBL: scan pad dahulu, lubang/poket, bingkai luar terakhir.','           Asal (0,0) = bucu kiri bawah plat. Uji kuasa/laju pada sisa bahan.','',
   'Fail:','  _stensil  -> filem mika','  _tapak    -> perspeks tapak','  _locator  -> perspeks setebal PCB (cth 1.6 mm)','  _semua    -> ketiga-tiga plat sebelah-menyebelah',
   'Import dengan unit mm dan skala 1:1.'].join('\r\n')+'\r\n';
 }
@@ -1407,11 +1508,18 @@ $('dl').onclick=async()=>{
   if(!result){msg('Import fail PCB dahulu.');return}
   const st=settings(),r=result,n=safeName(),gap=10;
   const fmts=[['dxf',$('fDXF').checked,SK.writeDXF],['svg',$('fSVG').checked,SK.writeSVG],['plt',$('fPLT').checked,SK.writePLT]].filter(x=>x[1]);
-  if(!fmts.length){msg('Pilih sekurang-kurangnya satu format fail.');return}
+  if(!fmts.length&&!$('fGC').checked){msg('Pilih sekurang-kurangnya satu format fail.');return}
   const sets={stensil:SK.layersFor(r,'stensil',st),tapak:SK.layersFor(r,'tapak',st),locator:SK.layersFor(r,'locator',st),
     semua:SK.mergeLayers([].concat(SK.layersFor(r,'stensil',st,0),SK.layersFor(r,'tapak',st,r.W+gap),SK.layersFor(r,'locator',st,2*(r.W+gap))))};
   const files=[];
-  fmts.forEach(([ext,,fn])=>Object.keys(sets).forEach(k=>files.push({name:(fmts.length>1?ext.toUpperCase()+'/':'')+n+'_'+k+'.'+ext,text:fn(sets[k])})));
+  const multi=fmts.length+($('fGC').checked?1:0)>1;
+  fmts.forEach(([ext,,fn])=>Object.keys(sets).forEach(k=>files.push({name:(multi?ext.toUpperCase()+'/':'')+n+'_'+k+'.'+ext,text:fn(sets[k])})));
+  if($('fGC').checked){
+    const base={smax:num('gcSmax',1000),mode:$('gcMode').value,pad:{p:num('gcPadP',40),f:num('gcPadF',1500),iv:num('gcPadIv',0.1),passes:num('gcPadN',1),outline:$('gcPadOut').checked},ref:{on:$('gcRef').checked,p:15,f:2000}};
+    const mica={p:num('gcMicaP',80),f:num('gcMicaF',600),passes:num('gcMicaN',1)},acr={p:num('gcAcrP',100),f:num('gcAcrF',150),passes:num('gcAcrN',6)};
+    [['stensil',mica],['tapak',acr],['locator',acr]].forEach(([k,cut])=>files.push({name:(multi?'GCODE/':'')+n+'_'+k+'.gcode',
+      text:SK.writeGCODE(sets[k],Object.assign({},base,{cut,title:'StensilKu '+VERSION+' - '+n+' - '+k})) }));
+  }
   files.push({name:'BACA.txt',text:readme(r,st)});
   await saveFile(n+'.zip',new Blob([SK.zip(files)],{type:'application/zip'}));
 };
