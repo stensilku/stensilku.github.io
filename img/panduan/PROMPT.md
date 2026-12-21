@@ -26,4 +26,4 @@ Simpan setiap imej sebagai JPG dengan nama fail di bawah, kemudian hantar kepada
 | `kanta.jpg` | Kanta pembesar di atas PCB hijau yang baru disapu paste kelabu pada setiap pad, dengan tanda semak hijau. Label: "Paste penuh, bentuk tepat, tiada jambatan". |
 | `letak.jpg` | Penyepit meletakkan cip IC hitam di atas pad yang berpaste pada PCB hijau. Label: "Letak lurus, tekan sedikit". |
 
-Imej yang sudah ada (dari gambar contoh anda): `potong.jpg`, `jig.jpg`, `engsel.jpg`, `masuk.jpg`, `sapu.jpg`, `angkat.jpg`, `reflow.jpg`, `cuci.jpg`.
+Semua 18 imej sudah dihasilkan (v2.7.0).
