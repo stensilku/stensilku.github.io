@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.5.0 — 2026-12-21
+- Semua 18 ilustrasi panduan dilukis semula dalam gaya isometrik 3D: plat berketebalan dan berbayang, mika lutsinar, PCB dengan komponen, pin dowel, kepala laser, penyapu, dan label penunjuk bergaris.
+
 ## v2.4.0 — 2026-12-21
 - Panduan dipecahkan kepada dua, setiap satu dengan 9 langkah bergambar, tips dan jadual masalah sendiri:
   - Panduan 1: Buat stensil sendiri (fail, laraskan pad, kalibrasi, plat, layer laser, bahan, potong, semak, pasang jig) dengan nota keselamatan.
