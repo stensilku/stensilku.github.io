@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.7.1 — 2026-12-21
+- Panduan 2, langkah 3 (Turunkan stensil): ilustrasi engsel dilukis semula — stensil separuh terbuka dengan pita kapton di tepi atas, diturunkan ke atas PCB.
+
 ## v2.7.0 — 2026-12-21
 - 10 ilustrasi vektor yang tinggal diganti dengan imej lukisan tangan: import, pad, kalibrasi, plat, layer, bahan, semak, paste, kanta, letak. Kesemua 18 langkah panduan kini dalam satu gaya.
 
