@@ -39,6 +39,7 @@ button,input,select{font:inherit;color:inherit}
 .brand svg{width:32px;height:32px;border-radius:8px;flex:none}
 .wordmark{font:700 25px/1 var(--display)}
 .badge{font:600 12px/1 var(--font);letter-spacing:.1em;color:var(--accent);border:1.5px solid var(--accent);border-radius:6px;padding:3px 6px}
+.ver{font:600 12.5px/1 var(--font);color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tools{margin-left:auto;display:flex;gap:6px}
 .chip{display:grid;place-items:center;min-width:44px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;cursor:pointer}
 .chip:hover{border-color:var(--accent);color:var(--accent)}
@@ -123,7 +124,7 @@ document.documentElement.setAttribute('data-theme',t)})();
 </script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M120 136h272a24 24 0 0 1 24 24v192a24 24 0 0 1-24 24H120a24 24 0 0 1-24-24V160a24 24 0 0 1 24-24ZM150 186v40h40v-40ZM236 186v40h40v-40ZM322 186v40h40v-40ZM150 286v40h40v-40ZM236 286v40h40v-40ZM322 286v40h40v-40Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
+<header class="top"><div class="wrap bar"><a class="brand" href="#atas"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" style="fill:var(--accent)"/><path style="fill:var(--accent-ink)" fill-rule="evenodd" d="M120 136h272a24 24 0 0 1 24 24v192a24 24 0 0 1-24 24H120a24 24 0 0 1-24-24V160a24 24 0 0 1 24-24ZM150 186v40h40v-40ZM236 186v40h40v-40ZM322 186v40h40v-40ZM150 286v40h40v-40ZM236 286v40h40v-40ZM322 286v40h40v-40Z"/></svg><span class="wordmark">stensilku</span><span class="badge">PCB</span></a><span class="ver" id="ver" title="Versi StensilKu">v1.0.0</span><div class="tools"><button type="button" class="chip" id="theme" aria-label="Tukar tema"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button></div></div></header>
 <section class="hero" id="atas"><div class="wrap"><span class="pill"><i></i>KiCad &rarr; RDWorks</span><h1>Stensil solder paste</h1><p class="lead">Import PCB KiCad, kecilkan pad, dan dapatkan DXF stensil mika serta tapak dan locator perspeks untuk mesin laser.</p></div></section>
 
 <main class="wrap">
@@ -214,7 +215,7 @@ document.documentElement.setAttribute('data-theme',t)})();
   </fieldset>
 </section>
 </main>
-<footer class="foot"><div class="wrap"><span>StensilKu &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
+<footer class="foot"><div class="wrap"><span>StensilKu v1.0.0 &middot; 9M2IBR</span><span>Semua pemprosesan berlaku dalam pelayar anda. Tiada fail dimuat naik.</span></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
 <script>
@@ -1008,6 +1009,7 @@ const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 let files = [];      // {id,name,groups:[{layer,data,role}] , isSample}
 let result = null, view = 'stensil', vb = null, fid = 0, timer = 0;
+const VERSION = 'v1.0.0';
 const KEYS = ['units','mirror','shrinkMm','shrinkPct','minOpen','showOrig','margin','fixW','fixH','cornerR','refStencil','holes','holeD','holeInset','asym','asymOff','clearance','notch','notchR','refBase','kerf','pname','smMm','smPct','szMargin','szFixed'];
 
 function val(id){const e=$(id);return e.type==='checkbox'||e.type==='radio'?e.checked:e.value}
@@ -1170,7 +1172,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
 function msg(t){$('msg').textContent=t}
 function safeName(){return ($('pname').value||'stensil').replace(/[^A-Za-z0-9 _.-]/g,'').trim().replace(/\s+/g,'_')||'stensil'}
 function readme(r,st){
-  return ['StensilKu — '+safeName(),'Dijana: '+new Date().toLocaleString('ms-MY'),'',
+  return ['StensilKu '+VERSION+' — '+safeName(),'Dijana: '+new Date().toLocaleString('ms-MY'),'',
   'Saiz PCB: '+r.board.w.toFixed(2)+' x '+r.board.h.toFixed(2)+' mm',
   'Saiz plat: '+r.W.toFixed(2)+' x '+r.H.toFixed(2)+' mm',
   'Pad: '+r.pads.length+' (dihadkan '+r.limited+')',
